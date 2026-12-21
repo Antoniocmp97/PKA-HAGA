@@ -115,6 +115,23 @@
     color: var(--ink); font-family: "IBM Plex Mono", ui-monospace, monospace; font-size: 16px; font-weight: 500; text-align: right; }
   .conv-campo input:focus-visible { outline: 2px solid var(--focus); outline-offset: 1px; border-color: var(--focus); }
   .conv-campo input.dano-ruim { border-color: var(--neg); box-shadow: inset 0 0 0 1px var(--neg); }
+  /* v143.1.0: copia de seguranca (janela) e o aviso "Desfazer" no pe da tela */
+  .copia-acoes { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  .copia-acoes .rel-btn { padding: 10px 12px; }
+  .conversor .sec { background: transparent; color: var(--accent); }
+  .conversor .sec.conf { border-color: var(--neg); color: var(--neg); }
+  .copia-msg { margin: 12px 0 0; font-size: 12.5px; line-height: 1.5; color: var(--ink-2); }
+  .copia-msg:empty { display: none; }
+  .copia-msg.ruim { color: var(--neg); }
+  #copia-aplicar { width: 100%; margin-top: 12px; }
+  .desfazer { position: fixed; left: 50%; bottom: calc(24px + env(safe-area-inset-bottom, 0px)); z-index: 70; transform: translateX(-50%); display: flex; align-items: center; gap: 14px;
+    box-sizing: border-box; width: max-content; max-width: calc(100vw - 32px); padding: 10px 12px 10px 16px; background: var(--surface); border: 1px solid var(--accent); border-radius: 10px;
+    box-shadow: 0 10px 26px rgba(0, 0, 0, .35); font-size: 13.5px; color: var(--ink); }
+  .desfazer[hidden] { display: none; }
+  .desfazer button { flex: 0 0 auto; padding: 7px 12px; background: var(--accent-soft); border: 1px solid var(--accent); border-radius: 7px; color: var(--accent); font: inherit; font-weight: 600; cursor: pointer; }
+  .desfazer button:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
+  @media (max-width: 900px) { .desfazer { bottom: calc(64px + env(safe-area-inset-bottom, 0px)); } }
+  .hint .mini-add { margin: 4px 4px 0 0; }
   .conv-compra { margin: 12px 0 0; font-size: 12px; color: var(--ink-2); line-height: 1.5; }
   .conv-cot { margin: 8px 0 0; padding-top: 8px; border-top: 1px solid var(--line-soft); font-size: 11px; color: var(--muted); line-height: 1.45; }
   .btn-topo[data-done="1"], .btn-topo[data-done="1"]:hover { color: var(--pos); border-color: var(--pos); }
@@ -538,7 +555,7 @@
     header.topo .menu-topo .tab[aria-selected="true"]::after { transform: scaleY(1); }
     header.topo .menu-topo .tab:hover::after { transform: scaleY(1); }
     header.topo .menu-topo .tab b { font-size: 14px; }
-    header.topo .menu-topo .acoes-topo { display: flex; gap: 4px; padding-top: 6px; border-top: 1px solid var(--line-soft); grid-column: auto; grid-row: auto; }
+    header.topo .menu-topo .acoes-topo { display: grid; grid-template-columns: 1fr 1fr; gap: 4px; padding-top: 6px; border-top: 1px solid var(--line-soft); grid-column: auto; grid-row: auto; }
     header.topo .menu-topo .btn-topo { flex: 1 1 0; justify-content: center; display: inline-flex; align-items: center; gap: 6px; padding: 10px 6px; }
     header.topo .menu-topo .bt-txt, header.topo .menu-topo #mod-restaurar .bt-txt { display: inline; }
   }
@@ -798,15 +815,15 @@
   /* v85: avisos que evitam erro de configuracao (medalha contada duas vezes, dummy errado) */
   .hint.ambar { color: var(--gold); font-weight: 500; }
   .input-wrap { position: relative; display: flex; align-items: center; }
-  input[type="number"], select {
+  input[type="number"], input.inteiro, select {
     width: 100%; box-sizing: border-box; padding: 8px 11px; background: var(--surface-2);
     border: 1px solid var(--line); border-radius: 7px; color: var(--ink);
     font-family: "IBM Plex Mono", ui-monospace, monospace; font-size: 14.5px; font-weight: 500;
   }
   select { font-family: "IBM Plex Sans", system-ui, sans-serif; }
-  input[type="number"] { padding-right: 44px; }
+  input[type="number"], input.inteiro { padding-right: 44px; }
   input[type="number"][readonly] { background: transparent; color: var(--ink-2); cursor: default; }
-  input[type="number"]:focus-visible, select:focus-visible { outline: 2px solid var(--focus); outline-offset: 1px; border-color: var(--focus); }
+  input[type="number"]:focus-visible, input.inteiro:focus-visible, select:focus-visible { outline: 2px solid var(--focus); outline-offset: 1px; border-color: var(--focus); }
   .unit { position: absolute; right: 10px; font-size: 10.5px; font-weight: 600; letter-spacing: .05em; color: var(--muted); pointer-events: none; }
   .unit-sel {
     position: absolute; right: 5px; width: auto; padding: 3px 4px; border: 1px solid transparent;
@@ -1234,7 +1251,7 @@
 <body>
 <div class="wrap">
   <header class="topo">
-    <div class="marca"><img class="marca-ic" src="data:image/png;base64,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" alt="" width="48" height="48"><h1>Hagarmofis</h1> <span class="selo">v142.1.8</span><span class="salvo" id="salvo" role="status" aria-live="polite"><span class="gira" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span><svg class="ok-ic" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3.2 3.2L13 4.8"/></svg><span class="txt"></span></span></div>
+    <div class="marca"><img class="marca-ic" src="data:image/png;base64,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" alt="" width="48" height="48"><h1>Hagarmofis</h1> <span class="selo">v143.1.0</span><span class="salvo" id="salvo" role="status" aria-live="polite"><span class="gira" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span><svg class="ok-ic" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3.2 3.2L13 4.8"/></svg><span class="txt"></span></span></div>
     <!-- v139.1.0: no celular (ate 720 px) abas e botoes viram um menu que abre pelo botao de tres riscos -->
     <button type="button" class="btn-menu" id="btn-menu" aria-label="Abrir o menu" aria-expanded="false" aria-controls="menu-topo"><span class="menu-atual" id="menu-atual"></span><span class="menu-ic" aria-hidden="true"><i></i><i></i><i></i></span></button>
     <div class="menu-topo" id="menu-topo">
@@ -1248,6 +1265,7 @@
     </div>
     <div class="acoes-topo" role="group" aria-label="Configuração das abas de hunt">
       <button type="button" class="btn-topo btn-conv" id="abrir-conversor" aria-label="Conversor de KK, Diamond e reais" title="Conversor: KK, Diamond e reais"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 4 3 8l4 4"/><path d="M3 8h13"/><path d="m17 12 4 4-4 4"/><path d="M21 16H8"/></svg><span class="bt-txt bt-menu-txt">Conversor</span></button>
+      <button type="button" class="btn-topo btn-conv" id="abrir-copia" aria-label="Cópia de segurança" title="Cópia de segurança: baixar ou restaurar tudo"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v11"/><path d="m8 10 4 4 4-4"/><path d="M4 17v3h16v-3"/></svg><span class="bt-txt bt-menu-txt">Cópia</span></button>
       <button type="button" class="btn-topo" id="mod-restaurar" title="Voltar os quadros das hunts (parâmetros, elenco, resultado, rotação) ao lugar padrão" aria-label="Restaurar os quadros ao lugar padrão"><svg class="bt-ico" viewBox="0 0 24 24" width="15" height="15" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg><span class="bt-txt">Restaurar</span></button>
       <button type="button" class="btn-topo" id="limpar-config" title="Apagar a configuração salva e voltar as abas de hunt ao padrão">Limpar</button>
     </div>
@@ -1284,6 +1302,21 @@
     <p class="conv-cot" id="conv-cot">&nbsp;</p>
   </dialog>
 
+  <!-- v143.1.0: copia de seguranca de tudo o que o site guarda neste navegador -->
+  <dialog class="conversor" id="copia" aria-labelledby="copia-tit">
+    <div class="conv-cab"><h2 id="copia-tit">Cópia de segurança</h2>
+      <button type="button" class="conv-x" id="copia-fechar" aria-label="Fechar">&times;</button></div>
+    <p class="conv-dica">Um arquivo com tudo: hunts, relatórios, cotações, mérito e base de pokémons.</p>
+    <div class="copia-acoes">
+      <button type="button" class="rel-btn" id="copia-baixar">Baixar cópia</button>
+      <button type="button" class="rel-btn sec" id="copia-abrir">Abrir arquivo</button>
+    </div>
+    <input type="file" id="copia-arq" accept=".json,application/json" hidden>
+    <p class="copia-msg" id="copia-msg" role="status"></p>
+    <button type="button" class="rel-btn sec" id="copia-aplicar" hidden>Restaurar</button>
+  </dialog>
+  <div class="desfazer" id="desfazer" role="status" hidden><span></span><button type="button">Desfazer</button></div>
+
   <!-- ============ ABA: COTACOES (v119.1.0) ============ -->
   <div id="view-cot" role="tabpanel" aria-labelledby="tab-cot" hidden>
   <section class="cotacoes panel">
@@ -1316,7 +1349,7 @@
           <select class="unit-sel" id="p-preys-un" aria-label="Moeda do pacote de preys"><option value="kk">KK</option><option value="dd" selected>DD</option><option value="brl">R$</option></select></div>
         <p class="hint" id="p-preys-hint">&nbsp;</p></div>
       <div class="field"><label for="p-mitico">Teto do mítico</label>
-        <div class="input-wrap"><input type="number" id="p-mitico" value="0" min="0" step="100"><span class="unit">balls</span></div>
+        <div class="input-wrap"><input type="text" inputmode="numeric" autocomplete="off" class="inteiro" id="p-mitico" value="0" data-passo="100"><span class="unit">balls</span></div>
         <p class="hint">O jogo não dá referência — deixe 0 para não estimar.</p></div>
     </div>
   </section>
@@ -1329,7 +1362,7 @@
         <section class="panel mer-cab">
           <h2><span>Sealed</span></h2>
           <div class="panel-body campos-grid">
-            <div class="field"><label for="mer-meta">Meta do mérito</label><div class="input-wrap"><input type="number" id="mer-meta" value="12000" min="1" step="100"><span class="unit">megas</span></div><p class="hint">&nbsp;</p></div>
+            <div class="field"><label for="mer-meta">Meta do mérito</label><div class="input-wrap"><input type="text" inputmode="numeric" autocomplete="off" class="inteiro" id="mer-meta" value="12.000" data-passo="100"><span class="unit">megas</span></div><p class="hint">&nbsp;</p></div>
             <div class="field"><label for="mer-min">Megas por Sealed, no mínimo</label><div class="input-wrap"><input type="number" id="mer-min" value="5" min="1" step="1"><span class="unit">megas</span></div><p class="hint" id="mer-min-hint">&nbsp;</p></div>
             <div class="field"><label for="mer-max">Megas por Sealed, no máximo</label><div class="input-wrap"><input type="number" id="mer-max" value="8" min="1" step="1"><span class="unit">megas</span></div><p class="hint" id="mer-max-hint">&nbsp;</p></div>
           </div>
@@ -1742,6 +1775,54 @@
     setTimeout(function () { elem.classList.remove('card-entra'); }, 400);
   }
 
+  // v143.1.0: "Desfazer" depois de apagar. Um aviso por vez, 10 segundos; fn desfaz e pode devolver um texto
+  // quando nao der. fragil = some assim que se digita algo (o desfazer troca a lista inteira)
+  var desfazT = null, desfazFn = null, desfazFragil = false;
+  function desfazFecha() { clearTimeout(desfazT); desfazFn = null; el('desfazer').hidden = true; }
+  function desfazer(txt, fn, fragil) {
+    var d = el('desfazer');
+    clearTimeout(desfazT);
+    d.querySelector('span').textContent = txt;
+    d.querySelector('button').hidden = !fn;
+    desfazFn = fn || null; desfazFragil = !!fragil;
+    d.hidden = false;
+    desfazT = setTimeout(desfazFecha, fn ? 10000 : 4000);
+  }
+  el('desfazer').querySelector('button').addEventListener('click', function () {
+    var fn = desfazFn, r;
+    desfazFecha();
+    r = fn && fn();
+    if (r) { desfazer(r); }
+  });
+  document.addEventListener('input', function () { if (desfazFn && desfazFragil) { desfazFecha(); } });
+
+  // v143.1.0: campos de quantidade (balls, megas, merito): so inteiros, com o ponto de milhar. "1.500" e "1500" sao
+  // mil e quinhentos; so um ou dois algarismos depois do ultimo sinal sao casas ("1500,5" = 1500). Ler sempre com vl().
+  function leInt(t) {
+    t = String(t).replace(/[^\d.,]/g, '').replace(/[.,]\d{0,2}$/, '').replace(/\D/g, '');
+    return t === '' ? '' : String(parseInt(t, 10));
+  }
+  function mostraInt(v) { return v === '' || v === undefined || v === null ? '' : n0.format(Math.round(num(v))); }
+  function vl(c) { return c.classList.contains('inteiro') ? leInt(c.value) : c.value; }
+  function eInteiro(c) { return !!(c && c.classList && c.classList.contains('inteiro')); }
+  document.addEventListener('input', function (e) {
+    var c = e.target;
+    if (!eInteiro(c) || !/[^\d.,]/.test(c.value)) { return; }
+    var pos = c.value.slice(0, c.selectionStart || 0).replace(/[^\d.,]/g, '').length;
+    c.value = c.value.replace(/[^\d.,]/g, '');
+    try { c.setSelectionRange(pos, pos); } catch (er) { /* sem cursor */ }
+  }, true);
+  ['change', 'focusout'].forEach(function (ev) {
+    document.addEventListener(ev, function (e) { if (eInteiro(e.target)) { e.target.value = mostraInt(leInt(e.target.value)); } });
+  });
+  // setas do teclado somam e tiram, como nos campos numericos
+  document.addEventListener('keydown', function (e) {
+    if (!eInteiro(e.target) || (e.key !== 'ArrowUp' && e.key !== 'ArrowDown')) { return; }
+    e.preventDefault();
+    e.target.value = mostraInt(Math.max(0, num(leInt(e.target.value)) + (e.key === 'ArrowUp' ? 1 : -1) * (+e.target.dataset.passo || 1)));
+    e.target.dispatchEvent(new Event('input', { bubbles: true }));
+  });
+
   // v127.1.1: aviso de gravacao. Toda gravacao do site passa pelo localStorage com chave "alliance-...":
   // ela mostra a bolinha ("Salvando…") e, um instante depois da ultima, "Salvo", que some em fade. Se o
   // navegador recusar (sem armazenamento, cheio), mostra "Nao salvou". Nao avisa o que nao e escolha do
@@ -1815,7 +1896,7 @@
   // dano acima disso e quase certamente um numero sem a virgula (95353 em vez de 95,353)
   var DANO_GRANDE = 1000;
   function teto(id) {
-    if (id === 'mitico') { var m = num(el('p-mitico').value); return m > 0 ? m : null; }
+    if (id === 'mitico') { var m = num(vl(el('p-mitico'))); return m > 0 ? m : null; }
     for (var i = 0; i < RARIDADES.length; i++) { if (RARIDADES[i].id === id) { return RARIDADES[i].balls; } }
     return null;
   }
@@ -1840,7 +1921,7 @@
   function emKK(v, un, t) {
     if (un === 'dd') { return num(v) * t.ddKK; }
     if (un === 'brl') { return num(v) / t.kkBRL; }
-    if (un === 'k') { return num(v) / 1000; }   // v142.1.3: mil gold (so nos precos dos itens dos Relatorios)
+    if (un === 'k') { return num(v) / 1000; }   // v142.1.3: mil gold (precos dos itens dos Relatorios e loot da hunt)
     return num(v);
   }
   // mostra o mesmo valor nas outras duas moedas
@@ -1870,6 +1951,8 @@
     // v127.1.5: sem cotacao do Diamond em gold nao ha como converter de/para DD: o numero fica como esta
     // (antes virava 0 e o valor digitado se perdia)
     if ((unAntiga === 'dd' || unNova === 'dd') && !(t.ddKK > 0)) { return num(valorAtual); }
+    // de K para outra moeda o numero pode ficar bem pequeno: guarda 6 algarismos em vez de 4 casas
+    if (unAntiga === 'k') { return parseFloat(deKK(emKK(valorAtual, 'k', t), unNova, t).toPrecision(6)); }
     return arred(deKK(emKK(valorAtual, unAntiga, t), unNova, t));
   }
 
@@ -1913,10 +1996,10 @@
 
   // ---------- render ----------
   function campo(pre, i, f, rotulo, unidade, passo) {
-    var id = pre + i + '-' + f;
+    var id = pre + i + '-' + f, v = (pre === 'h' ? hunts : shinies)[i][f], int = f === 'balls' || f === 'abates';
     return '<div class="field"><label for="' + id + '">' + rotulo + '</label>' +
-      '<div class="input-wrap"><input type="number" id="' + id + '" data-i="' + i + '" data-f="' + f +
-      '" value="' + (pre === 'h' ? hunts : shinies)[i][f] + '" min="0" step="' + passo + '"><span class="unit">' + unidade + '</span></div>' +
+      '<div class="input-wrap"><input ' + (int ? 'type="text" inputmode="numeric" autocomplete="off" class="inteiro" data-passo="' + passo + '"' : 'type="number" min="0" step="' + passo + '"') +
+      ' id="' + id + '" data-i="' + i + '" data-f="' + f + '" value="' + (int ? mostraInt(v) : v) + '"><span class="unit">' + unidade + '</span></div>' +
       '<p class="hint" id="' + id + '-hint">&nbsp;</p></div>';
   }
 
@@ -1947,7 +2030,8 @@
     var obj = (pre === 'h' ? hunts : shinies)[i];
     var un = obj[f + 'Un'] || 'kk';
     var id = pre + i + '-' + f;
-    var opts = MOEDAS.map(function (m) {
+    // v143.1.0: o loot e os itens da hunt tambem em K (quem tem 500 mil nao lanca 500 KK)
+    var opts = (pre === 'h' ? [['k', 'K']].concat(MOEDAS) : MOEDAS).map(function (m) {
       return '<option value="' + m[0] + '"' + (m[0] === un ? ' selected' : '') + '>' + m[1] + '</option>';
     }).join('');
     return '<div class="field"><label for="' + id + '">' + rotulo + '</label>' +
@@ -2042,6 +2126,8 @@
 
     // ---- aba hunt ----
     var H = { boost: 0, balls: 0, preys: 0, berry: 0, qBerry: 0, qBalls: 0, qPreys: 0, blocos: 0, horas: 0, loot: 0, itens: 0, normais: 0, mortos: 0 };
+    // v143.1.0: loot por hora de cada hunt, para achar a moeda trocada (500 KK em vez de 500 K)
+    var lootsH = hunts.map(function (h) { return num(h.horas) > 0 ? emKK(h.loot, h.lootUn, t) / num(h.horas) : 0; }), semHoras = 0;
     hunts.forEach(function (h, i) {
       var blocos = Math.ceil(num(h.horas) / 2);
       // a prey só conta pokemon normal; o shiny não entra
@@ -2068,15 +2154,25 @@
         sum.textContent = vaz ? '—' : brl.format((receita - custo) * t.kkBRL);
         sum.className = 'row-sum ' + (vaz ? 'zero' : (receita - custo < 0 ? 'down' : 'up'));
       }
-      var dica = function (f, txt) { var n = el('h' + i + '-' + f + '-hint'); if (n) { n.innerHTML = txt; } };
-      dica('horas', blocos === 0 ? '&nbsp;' : blocos + (blocos > 1 ? ' blocos de boost.' : ' bloco de boost.'));
+      var dica = function (f, txt, ambar) { var n = el('h' + i + '-' + f + '-hint'); if (n) { n.innerHTML = txt; n.className = 'hint' + (ambar ? ' nivel nivel-atencao' : ''); } };
+      var faltaH = !(num(h.horas) > 0) && [h.balls, h.abates, h.berries, h.loot, h.itens].some(function (v) { return num(v) > 0; });
+      if (faltaH) { semHoras++; }
+      dica('horas', faltaH ? 'Falta a duração: o boost não entrou na conta.' : blocos === 0 ? '&nbsp;' : blocos + (blocos > 1 ? ' blocos de boost.' : ' bloco de boost.'), faltaH);
       dica('balls', num(h.horas) > 0 ? n0.format(num(h.balls) / num(h.horas)) + ' balls/h · ' + gold(cBalls) : '&nbsp;');
       dica('abates', normais > 0
         ? n0.format(normais) + ' normais · consome ' + n2.format(preys) + ' prey' + (preys === 1 ? '' : 's') + ' (shiny não conta)'
         : '&nbsp;');
       dica('berries', num(h.berries) > 6 ? 'No máximo 6 pokémons: contando 6.'
         : qBerry > 0 ? qBerry + ' berr' + (qBerry === 1 ? 'y' : 'ies') + ' (' + pokBerry + ' × ' + Math.ceil(num(h.horas)) + ' h) · ' + gold(cBerry) : '&nbsp;');
-      dica('loot', loot > 0 ? equiv(loot, h.lootUn || 'kk', t) : '&nbsp;');
+      // compara com as outras hunts da lista; sem outra, com o que os Relatorios registram
+      var outros = lootsH.filter(function (v, j) { return j !== i && v > 0; });
+      if (!outros.length && relLootHora) { outros = relLootHora(); }
+      outros.sort(function (a, b) { return a - b; });
+      var comum = outros.length ? outros[Math.floor((outros.length - 1) / 2)] : 0, vezes = comum > 0 ? lootsH[i] / comum : 0;
+      if (vezes >= 10) {
+        dica('loot', 'Loot por hora ' + n0.format(vezes) + ' vezes maior que o comum (' + gold(comum) + '/h): confira a moeda.' +
+          ((h.lootUn || 'kk') === 'kk' ? ' <button type="button" class="mini-add" data-loot-k="' + i + '">Trocar para K</button>' : ''), true);
+      } else { dica('loot', loot > 0 ? equiv(loot, h.lootUn || 'kk', t) : '&nbsp;'); }
       dica('itens', itens > 0 ? equiv(itens, h.itensUn || 'kk', t) : '&nbsp;');
     });
 
@@ -2131,6 +2227,7 @@
       hv.innerHTML = 'A hunt custa <strong>' + brl.format(Math.abs(hSaldo) * t.kkBRL) + ' a mais</strong> do que o loot devolve. ' +
         'É o que as capturas precisam cobrir na outra aba.';
     }
+    if (semHoras) { hv.innerHTML += ' <span class="nivel nivel-atencao">Falta a duração em ' + semHoras + (semHoras === 1 ? ' hunt' : ' hunts') + ': o custo está incompleto.</span>'; }
 
     // ---- aba shiny ----
     var S = { vendas: 0, custo: 0, balls: 0, n: 0, pctSoma: 0, pctN: 0, cBalls: 0, boost: 0, horas: 0, blocos: 0 };
@@ -2232,12 +2329,13 @@
   }
 
   // ---------- eventos ----------
+  var relLootHora = null;   // v143.1.0: a aba Relatorios preenche (loot por hora das sessoes, em KK)
   function ligarLista(boxId, arr, prefixo) {
     var box = el(boxId);
     box.addEventListener('input', function (e) {
       var f = e.target.getAttribute('data-f');
       if (!f) { return; }
-      arr()[+e.target.getAttribute('data-i')][f] = e.target.value;
+      arr()[+e.target.getAttribute('data-i')][f] = vl(e.target);
       calc();
     });
     box.addEventListener('change', function (e) {
@@ -2264,11 +2362,22 @@
         setTimeout(function () { if (b.parentNode) { b.classList.remove('conf'); b.textContent = '×'; } }, 3000);
         return;
       }
-      arr().splice(+d, 1);
-      if (!arr().length) { arr().push(prefixo === 'h' ? huntVazia() : shinyVazio()); }
+      var tirado = arr().splice(+d, 1)[0], novo = prefixo === 'h' ? huntVazia : shinyVazio;
+      if (!arr().length) { arr().push(novo()); }
       render();
+      desfazer(prefixo === 'h' ? 'Hunt apagada.' : 'Captura apagada.', function () {
+        var a = arr();
+        if (a.length === 1 && JSON.stringify(a[0]) === JSON.stringify(novo())) { a.length = 0; }   // a linha vazia que entrou no lugar
+        a.splice(Math.min(+d, a.length), 0, tirado);
+        render();
+      });
     });
   }
+  // v143.1.0: "Trocar para K": o numero fica, muda a moeda
+  el('hunts').addEventListener('click', function (e) {
+    var b = e.target.closest ? e.target.closest('[data-loot-k]') : null, h = b && hunts[+b.getAttribute('data-loot-k')];
+    if (h) { h.lootUn = 'k'; render(); }
+  });
   ligarLista('hunts', function () { return hunts; }, 'h');
   ligarLista('shinies', function () { return shinies; }, 's');
 
@@ -2297,13 +2406,13 @@
         if (!c || v === undefined || v === null) { return; }
         v = String(v);
         if (c.tagName === 'SELECT') { if (Array.prototype.some.call(c.options, function (o) { return o.value === v; })) { c.value = v; } }
-        else if (isFinite(parseFloat(v)) && parseFloat(v) >= 0) { c.value = v; }
+        else if (isFinite(parseFloat(v)) && parseFloat(v) >= 0) { c.value = eInteiro(c) ? mostraInt(v) : v; }
       });
     }
   } catch (e) { /* sem storage ou JSON invalido: ficam as cotacoes de fabrica */ }
   function salvarCot() {
     var o = {};
-    CAMPOS_COT.forEach(function (id) { o[id] = el(id).value; });
+    CAMPOS_COT.forEach(function (id) { o[id] = vl(el(id)); });
     try { localStorage.setItem(CHAVE_COT, JSON.stringify(o)); } catch (e) { /* vale so nesta sessao */ }
   }
   // v109: o preco da Brute Berry tambem refaz a conta enquanto se digita (faltava nesta lista)
@@ -2314,9 +2423,39 @@
     var sel = el(par[0]), inp = el(par[1]);
     sel.setAttribute('data-un', sel.value);
     sel.addEventListener('change', function () {
-      inp.value = converter(inp.value, sel.getAttribute('data-un') || 'kk', sel.value);
+      var unAntes = sel.getAttribute('data-un') || 'kk';
+      inp.value = converter(inp.value, unAntes, sel.value);
+      saltoRef[par[1]] = converter(saltoRef[par[1]], unAntes, sel.value); pintaSalto(par[1]);
       sel.setAttribute('data-un', sel.value);
       calc();
+    });
+  });
+  // v143.1.0: cotacao que muda mais de 3 vezes de uma vez (um zero a mais): avisa e oferece a anterior
+  var saltoRef = {}, SALTO = ['p-kk', 'p-ddgold', 'p-ddcash', 'p-boost', 'p-berry', 'p-balls', 'p-preys'];
+  function pintaSalto(id) {
+    var c = el(id), r = num(saltoRef[id]), v = num(c.value), campo = c.closest('.field'), p = campo.querySelector('.cot-salto');
+    var pulou = r > 0 && (v > r * 3 || v < r / 3), nr = String(arred(r)).replace('.', ',');
+    if (!p) {
+      if (!pulou) { return; }
+      p = document.createElement('p'); p.className = 'hint nivel nivel-atencao cot-salto'; campo.appendChild(p);
+    }
+    p.hidden = !pulou;
+    p.innerHTML = pulou ? 'Antes era ' + nr + '. Confira.<br><button type="button" class="mini-add" data-salto="volta">Voltar para ' + nr +
+      '</button><button type="button" class="mini-add" data-salto="certo">Está certo</button>' : '';
+  }
+  SALTO.forEach(function (id) {
+    var c = el(id);
+    saltoRef[id] = num(c.value);
+    c.addEventListener('change', function () {
+      pintaSalto(id);
+      var p = c.closest('.field').querySelector('.cot-salto');
+      if (!p || p.hidden) { saltoRef[id] = num(c.value); }
+    });
+    c.closest('.field').addEventListener('click', function (e) {
+      var b = e.target.closest ? e.target.closest('[data-salto]') : null;
+      if (!b) { return; }
+      if (b.getAttribute('data-salto') === 'volta') { c.value = arred(saltoRef[id]); c.dispatchEvent(new Event('input', { bubbles: true })); }
+      saltoRef[id] = num(c.value); pintaSalto(id); c.focus();
     });
   });
   // grava depois da conversao de moeda acima (por isso os ouvintes de gravar vem por ultimo)
@@ -2342,12 +2481,14 @@
       return;
     }
     if (b.classList.contains('conf')) { b.classList.remove('conf'); clearTimeout(timersLimpar[acao]); if (b.getAttribute('data-rotulo')) { b.textContent = b.getAttribute('data-rotulo'); } }
+    var antesH = hunts, antesS = shinies;
     if (acao === 'exemplo-hunt') { hunts = clone(EX_HUNTS); }
     else if (acao === 'limpar-hunt') { hunts = [huntVazia()]; }
     else if (acao === 'exemplo-shiny') { shinies = clone(EX_SHINIES); }
     else if (acao === 'limpar-shiny') { shinies = [shinyVazio()]; }
     else { return; }
     render();
+    desfazer(acao.indexOf('limpar') === 0 ? 'Lista apagada.' : 'Lista trocada pelo exemplo.', function () { hunts = antesH; shinies = antesS; render(); }, true);
     if (acao.indexOf('limpar') === 0) {
       if (!b.getAttribute('data-rotulo')) { b.setAttribute('data-rotulo', b.textContent); }
       b.setAttribute('data-done', '1');
@@ -4404,8 +4545,14 @@
           setTimeout(function () { if (b.parentNode) { b.classList.remove('conf'); b.textContent = 'Limpar dano'; } }, 3000);
           return;
         }
+        var danos = pk.skills.map(function (sk) { return { sk: sk, d: sk.d, ruim: sk.ruim }; });
         pk.skills.forEach(function (sk) { sk.d = ''; delete sk.ruim; });
         atualizar();
+        desfazer('Danos de ' + pk.nome + ' apagados.', function () {
+          // so onde continua vazio: o que ja foi digitado de novo fica
+          danos.forEach(function (o) { if (semDano(o.sk)) { o.sk.d = o.d; if (o.ruim !== undefined) { o.sk.ruim = o.ruim; } } });
+          atualizar();
+        });
         return;
       }
       // v99: apagar pede o segundo clique no proprio botao ("Apagar?"), como o fechar da aba
@@ -4414,8 +4561,23 @@
         setTimeout(function () { if (b.parentNode) { b.classList.remove('conf'); b.innerHTML = '&times;'; } }, 3000);
         return;
       }
-      if (acao === 'rm-poke') { POKES.splice(pi, 1); }
-      else if (acao === 'rm-skill') { pk.skills.splice(+b.getAttribute('data-s'), 1); }
+      if (acao === 'rm-poke') {
+        POKES.splice(pi, 1);
+        desfazer(pk.nome + ' apagado.', function () {
+          if (POKES.length >= MAX_ELENCO) { return 'Não deu para desfazer: o elenco já está cheio.'; }
+          POKES.splice(Math.min(pi, POKES.length), 0, pk);
+          atualizar();
+        });
+      }
+      else if (acao === 'rm-skill') {
+        var si = +b.getAttribute('data-s'), skT = pk.skills.splice(si, 1)[0];
+        desfazer((skT.n || 'Skill') + ' apagada.', function () {
+          if (POKES.indexOf(pk) < 0 || pk.skills.length >= MAX_SKILLS) { return 'Não deu para desfazer: não há lugar para a skill.'; }
+          if (skT.soApoio && pk.skills.some(function (o) { return o.soApoio; })) { delete skT.soApoio; }
+          pk.skills.splice(Math.min(si, pk.skills.length), 0, skT);
+          atualizar();
+        });
+      }
       else if ((acao === 'add-skill' || acao === 'add-fab') && pk.skills.length >= MAX_SKILLS) { return; }
       else if (acao === 'add-skill') { pk.skills.push({ n: 'Skill ' + (pk.skills.length + 1), d: '' }); }
       else if (acao === 'add-fab') {
@@ -4871,6 +5033,25 @@
   if (window.claude && typeof window.claude.use === 'function') {
     window.claude.use('downloads').then(function (ns) { downloadsNs = ns; }, function () { downloadsNs = null; });
   }
+  // no claude.ai o arquivo so sai pelo recurso de downloads da pagina (o visitante confirma);
+  // fora dele (GitHub, arquivo local), um link de download comum
+  function baixaArquivo(nome, dados, diz, saida) {
+    if (window.claude && typeof window.claude.use === 'function') {
+      if (!downloadsNs) { diz('Download indisponível aqui' + saida); return; }
+      downloadsNs.save({ filename: nome, data: dados }).then(function () { diz('Arquivo salvo.'); }, function (er) {
+        diz(er && er.code === 'declined' ? 'Download cancelado.' : 'Não deu para baixar aqui' + saida);
+      });
+      return;
+    }
+    try {
+      var a = document.createElement('a');
+      a.href = URL.createObjectURL(new Blob([dados], { type: 'application/json' }));
+      a.download = nome;
+      document.body.appendChild(a); a.click();
+      setTimeout(function () { URL.revokeObjectURL(a.href); a.parentNode.removeChild(a); }, 1000);
+      diz('Baixando ' + nome + '. Se não aparecer, o navegador bloqueou' + saida);
+    } catch (er) { diz('Não deu para baixar aqui' + saida); }
+  }
   function pacoteAba(chave) {
     var d = HUNTS[chave], conf = {}, fx = null;
     CAMPOS_CONFIG.forEach(function (f) { conf[f] = el(d.pre + '-' + f).value; });
@@ -5025,27 +5206,7 @@
       }
     } else if (acao === 'baixar') {
       var nome = painel.getAttribute('data-modo') === 'expb' ? 'base' : (el('tab-' + chave).querySelector('b').textContent || 'aba').replace(/[^A-Za-z0-9À-ú -]/g, '').trim().replace(/\s+/g, '-');
-      // no claude.ai o arquivo so sai pelo recurso de downloads da pagina (o visitante confirma);
-      // fora dele (GitHub, arquivo local), um link de download comum
-      if (window.claude && typeof window.claude.use === 'function') {
-        if (!downloadsNs) { msg.textContent = 'Download indisponível aqui: use Copiar.'; return; }
-        downloadsNs.save({ filename: 'hagarmofis-' + nome + '.json', data: txt.value }).then(function () {
-          msg.textContent = 'Arquivo salvo.';
-        }, function (er) {
-          msg.textContent = er && er.code === 'declined' ? 'Download cancelado.' : 'Não deu para baixar aqui: use Copiar.';
-        });
-        return;
-      }
-      try {
-        var a = document.createElement('a');
-        a.href = URL.createObjectURL(new Blob([txt.value], { type: 'application/json' }));
-        a.download = 'hagarmofis-' + nome + '.json';
-        document.body.appendChild(a); a.click();
-        setTimeout(function () { URL.revokeObjectURL(a.href); a.parentNode.removeChild(a); }, 1000);
-        msg.textContent = 'Se o navegador bloquear o download, use Copiar.';
-      } catch (er) {
-        msg.textContent = 'Não deu para baixar aqui: use Copiar.';
-      }
+      baixaArquivo('hagarmofis-' + nome + '.json', txt.value, function (m) { msg.textContent = m; }, ': use Copiar.');
     } else if (acao === 'aplicar') {
       // dois cliques: o primeiro pede confirmacao no proprio botao
       if (!b.classList.contains('conf')) {
@@ -5158,6 +5319,95 @@
     b.classList.remove('conf'); b.setAttribute('data-done', '1'); b.textContent = 'Limpo';
     timerLimpar = setTimeout(function () { b.removeAttribute('data-done'); b.textContent = 'Limpar'; atualizaLimpar(); }, 1600);
   });
+
+  // ---- v143.1.0: copia de seguranca de tudo (todas as chaves "alliance-...") num arquivo ----
+  // Restaurar troca tudo e recarrega; o que havia antes fica na sessao, para o Desfazer depois de recarregar.
+  (function () {
+    var FORA = /^alliance-(v84|backup-v84|abrir-aba|flygon-migrada)$|-(aviso|defeito)$/, K_ANTES = 'hagarmofis-antes-da-copia', pronto = null, tConf;
+    var ap = el('copia-aplicar'), arq = el('copia-arq'), d = el('copia');
+    function diz(m, ruim) { var p = el('copia-msg'); p.textContent = m; p.classList.toggle('ruim', !!ruim); }
+    function guardados() {
+      var o = {};
+      for (var i = 0; i < localStorage.length; i++) {
+        var k = localStorage.key(i);
+        if (/^alliance-/.test(k) && !FORA.test(k)) { o[k] = localStorage.getItem(k); }
+      }
+      return o;
+    }
+    function troca(novo) {
+      Object.keys(guardados()).forEach(function (k) { localStorage.removeItem(k); });
+      Object.keys(novo).forEach(function (k) { localStorage.setItem(k, novo[k]); });
+    }
+    function qtd(n, um, varios) { return n0.format(n) + ' ' + (n === 1 ? um : varios); }
+    function resumo(o) {
+      function le(k) { try { return JSON.parse(o[k]) || {}; } catch (e) { return {}; } }
+      var h = le('alliance-hunts-abas').extras, r = le('alliance-relatorios').s, m = le('alliance-merito').megas, out = [];
+      out.push(qtd(Array.isArray(h) ? h.length : 0, 'hunt', 'hunts'), qtd(Array.isArray(r) ? r.length : 0, 'relatório', 'relatórios'));
+      if (Array.isArray(m)) { out.push(qtd(m.length, 'pedra no mérito', 'pedras no mérito')); }
+      if (o['alliance-cotacoes']) { out.push('cotações'); }
+      return out.join(' · ');
+    }
+    function volta() { clearTimeout(tConf); ap.classList.remove('conf'); ap.textContent = 'Restaurar'; }
+    function limpa() { pronto = null; ap.hidden = true; volta(); diz(''); }
+    el('abrir-copia').addEventListener('click', function () { limpa(); if (d.showModal) { d.showModal(); } else { d.setAttribute('open', ''); } });
+    el('copia-fechar').addEventListener('click', function () { if (d.close) { d.close(); } else { d.removeAttribute('open'); } });
+    d.addEventListener('click', function (e) { if (e.target === d && d.close) { d.close(); } });
+    el('copia-baixar').addEventListener('click', function () {
+      limpa();
+      // mudanca de configuracao que ainda esperava a pausa para gravar
+      if (timerAutoConfig) { clearTimeout(timerAutoConfig); timerAutoConfig = null; salvarConfig(); atualizaLimpar(); }
+      var o, h = new Date(), dd = function (n) { return (n < 10 ? '0' : '') + n; };
+      try { o = guardados(); } catch (e) { diz('O navegador não deixou ler o que está salvo.', true); return; }
+      if (!Object.keys(o).length) { diz('Ainda não há nada salvo para copiar.', true); return; }
+      baixaArquivo('hagarmofis-copia-' + h.getFullYear() + '-' + dd(h.getMonth() + 1) + '-' + dd(h.getDate()) + '.json',
+        JSON.stringify({ hagarmofisCopia: 1, em: h.toISOString(), dados: o }), function (m) { diz(m + ' Nesta cópia: ' + resumo(o) + '.'); }, '.');
+    });
+    el('copia-abrir').addEventListener('click', function () { arq.click(); });
+    arq.addEventListener('change', function () {
+      var f = arq.files && arq.files[0], leitor = new FileReader();
+      if (!f) { return; }
+      limpa();
+      leitor.onerror = function () { diz('Não deu para ler esse arquivo.', true); };
+      leitor.onload = function () {
+        var c;
+        try { c = JSON.parse(String(leitor.result)); } catch (e) { diz('Esse arquivo não é uma cópia do Hagarmofis, ou está incompleto.', true); return; }
+        if (c && (c.elenco || c.hagarmofisBase)) { diz('Esse arquivo é de uma hunt ou da base, não a cópia de tudo. Use Editar elenco → Aba e base.', true); return; }
+        var ks = c && c.hagarmofisCopia && c.dados && typeof c.dados === 'object' ? Object.keys(c.dados) : [], o = {};
+        ks.forEach(function (k) { if (/^alliance-[\w-]+$/.test(k) && !FORA.test(k) && typeof c.dados[k] === 'string') { o[k] = c.dados[k]; } });
+        var ruim = Object.keys(o).some(function (k) { if (k === 'alliance-ultima-hunt') { return false; } try { JSON.parse(o[k]); return false; } catch (e) { return true; } });
+        if (!Object.keys(o).length || ruim) { diz('Esse arquivo não é uma cópia do Hagarmofis, ou está com defeito.', true); return; }
+        var q = new Date(c.em);
+        pronto = o; ap.hidden = false;
+        diz('Cópia' + (isFinite(q) ? ' de ' + q.toLocaleDateString('pt-BR') : '') + ': ' + resumo(o) + '. Restaurar troca tudo o que está neste navegador (hoje: ' + resumo(guardados()) + ').');
+      };
+      leitor.readAsText(f);
+      arq.value = '';
+    });
+    ap.addEventListener('click', function () {
+      if (!pronto) { return; }
+      if (!ap.classList.contains('conf')) {
+        ap.classList.add('conf'); ap.textContent = 'Trocar tudo?';
+        tConf = setTimeout(volta, 4000);
+        return;
+      }
+      if (timerAutoConfig) { clearTimeout(timerAutoConfig); timerAutoConfig = null; salvarConfig(); }
+      var antes = guardados();
+      try { troca(pronto); } catch (e) {
+        try { troca(antes); } catch (e2) { /* o que coube */ }
+        volta(); diz('O navegador não deixou gravar a cópia. O que estava aqui foi mantido.', true); return;
+      }
+      try { sessionStorage.setItem(K_ANTES, JSON.stringify(antes)); } catch (e) { /* grande demais: sem o Desfazer */ }
+      location.reload();
+    });
+    // depois de recarregar: avisa e oferece voltar ao que havia
+    try {
+      var cru = sessionStorage.getItem(K_ANTES);
+      if (cru !== null) {
+        sessionStorage.removeItem(K_ANTES);
+        setTimeout(function () { desfazer('Cópia restaurada.', function () { clearTimeout(timerAutoConfig); try { troca(JSON.parse(cru)); } catch (e) { return 'Não deu para desfazer.'; } location.reload(); }, true); }, 600);
+      }
+    } catch (e) { /* sem sessionStorage */ }
+  })();
 
   // ---- base de pokemon (v62), comum a todas as abas ----
   // um pokemon faz mais de uma hunt: a base guarda o que nao muda de uma para outra (nome, papel
@@ -5536,6 +5786,11 @@
     if (!x) { return; }
     var voltarPara = abaAtual === chave, ks = ordemHunts(), pos = ks.indexOf(chave);
     var vizinha = ks[pos + 1] || ks[pos - 1] || 'hunts';
+    // v143.1.0: guarda a aba inteira para o Desfazer
+    var iX = abasSalvas.extras.indexOf(x), conf = {}, cru = {}, chR = 'alliance-roster-' + chave;
+    var copia = JSON.parse(JSON.stringify(motores[chave].pokemons, function (k, v) { return k === 'm' || k === 'ruim' ? undefined : v; }));
+    CAMPOS_CONFIG.forEach(function (f) { conf[f] = el(HUNTS[chave].pre + '-' + f).value; });
+    ['', '-fixas', '-defeito'].forEach(function (s) { try { cru[s] = localStorage.getItem(chR + s); } catch (e) { cru[s] = null; } });
     try { localStorage.removeItem('alliance-roster-' + chave); localStorage.removeItem('alliance-roster-' + chave + '-fixas'); localStorage.removeItem('alliance-roster-' + chave + '-defeito'); } catch (e) { /* idem */ }
     el('view-' + chave).parentNode.removeChild(el('view-' + chave));
     var g = el('tab-' + chave).parentNode; g.parentNode.removeChild(g);
@@ -5544,6 +5799,17 @@
     abasSalvas.extras = abasSalvas.extras.filter(function (e) { return e.id !== chave; });
     salvarAbas(); atualizaMais();
     if (voltarPara) { mostrar(vizinha); }
+    desfazer('Hunt "' + x.nome + '" fechada.', function () {
+      if (abasSalvas.extras.length >= MAX_EXTRAS) { return 'Não deu para desfazer: já há ' + MAX_EXTRAS + ' hunts abertas.'; }
+      Object.keys(cru).forEach(function (s) { if (cru[s] !== null) { try { localStorage.setItem(chR + s, cru[s]); } catch (e) { /* vale so nesta sessao */ } } });
+      configSalva[chave] = conf; gravarConfig(configSalva);
+      abasSalvas.extras.splice(Math.min(iX, abasSalvas.extras.length), 0, x);
+      salvarAbas(); atualizaLimpar();
+      criarAbaHunt(huntExtra(x, copia));
+      var prox = abasSalvas.extras[abasSalvas.extras.indexOf(x) + 1];
+      el('tabs-hunts').insertBefore(el('tab-' + chave).parentNode, prox && el('tab-' + prox.id) ? el('tab-' + prox.id).parentNode : el('nova-hunt'));
+      atualizaMais(); mostrar(chave);
+    });
   }
 
   // v127.1.0: a base do jogo carrega logo depois da pagina (os icones dos cartoes vem dela)
@@ -5882,18 +6148,18 @@
           (M.megas.length > 1 ? '<button type="button" class="del" title="Tirar esta Sealed" aria-label="Tirar esta Sealed">&times;</button>' : '') + '</div>' +
           '<div class="mer-barra" role="img"><i></i><span></span></div>' +
           '<div class="row-grid">' +
-          '<div class="field"><label for="mer-atual-' + i + '">Mérito atual</label><div class="input-wrap"><input type="number" class="mer-atual" id="mer-atual-' + i +
-          '" min="0" step="1" placeholder="0"><span class="unit">megas</span></div><p class="hint">O número da esquerda na janela Mérito.</p></div>' +
-          '<div class="field"><label for="mer-tem-' + i + '">Sealed Bag</label><div class="input-wrap"><input type="number" class="mer-tem" id="mer-tem-' + i +
-          '" min="0" step="1" placeholder="0"><span class="unit">Sealed</span></div><p class="hint">Quantas você tem na Sealed Bag. Deixe vazio se não tiver.</p></div>' +
+          '<div class="field"><label for="mer-atual-' + i + '">Mérito atual</label><div class="input-wrap"><input type="text" inputmode="numeric" autocomplete="off" class="inteiro mer-atual" id="mer-atual-' + i +
+          '" placeholder="0"><span class="unit">megas</span></div><p class="hint">O número da esquerda na janela Mérito.</p></div>' +
+          '<div class="field"><label for="mer-tem-' + i + '">Sealed Bag</label><div class="input-wrap"><input type="text" inputmode="numeric" autocomplete="off" class="inteiro mer-tem" id="mer-tem-' + i +
+          '" placeholder="0"><span class="unit">Sealed</span></div><p class="hint">Quantas você tem na Sealed Bag. Deixe vazio se não tiver.</p></div>' +
           '<div class="field"><label for="mer-preco-' + i + '">Preço de cada Sealed</label><div class="input-wrap tem-sel"><input type="number" class="mer-preco" id="mer-preco-' + i +
           '" min="0" step="0.1" placeholder="0"><select class="unit-sel mer-preco-un" aria-label="Moeda do preço da Sealed">' +
           MOEDAS.map(function (mo) { return '<option value="' + mo[0] + '">' + mo[1] + '</option>'; }).join('') +
           '</select></div><p class="hint mer-preco-hint">&nbsp;</p></div>' +
           '</div><p class="mer-res"></p>';
         d.querySelector('.mer-nome').value = m.nome;
-        d.querySelector('.mer-atual').value = m.atual || '';
-        d.querySelector('.mer-tem').value = m.tem || '';
+        d.querySelector('.mer-atual').value = m.atual ? mostraInt(m.atual) : '';
+        d.querySelector('.mer-tem').value = m.tem ? mostraInt(m.tem) : '';
         d.querySelector('.mer-preco').value = m.preco || '';
         d.querySelector('.mer-preco-un').value = m.precoUn;
         lista.appendChild(d);
@@ -5961,8 +6227,8 @@
       var d = e.target.closest('.mer-row'); if (!d) { return; }
       var m = M.megas[+d.dataset.i];
       if (e.target.classList.contains('mer-nome')) { m.nome = e.target.value; }
-      else if (e.target.classList.contains('mer-atual')) { m.atual = num(e.target.value); }
-      else if (e.target.classList.contains('mer-tem')) { m.tem = num(e.target.value); }
+      else if (e.target.classList.contains('mer-atual')) { m.atual = num(vl(e.target)); }
+      else if (e.target.classList.contains('mer-tem')) { m.tem = num(vl(e.target)); }
       else if (e.target.classList.contains('mer-preco')) { m.preco = num(e.target.value); }
       else { return; }
       salva(); atualiza();
@@ -5978,8 +6244,13 @@
     });
     lista.addEventListener('click', function (e) {
       var b = e.target.closest('.del'); if (!b) { return; }
-      M.megas.splice(+b.closest('.mer-row').dataset.i, 1);
+      var iM = +b.closest('.mer-row').dataset.i, tirada = M.megas.splice(iM, 1)[0];
       salva(); monta();
+      desfazer((tirada.nome.trim() || 'Pedra ' + (iM + 1)) + ' apagada.', function () {
+        if (M.megas.length >= 30) { return 'Não deu para desfazer: a lista está cheia.'; }
+        M.megas.splice(Math.min(iM, M.megas.length), 0, tirada);
+        salva(); monta();
+      });
     });
     el('mer-add').addEventListener('click', function () {
       if (M.megas.length >= 30) { return; }
@@ -5989,8 +6260,8 @@
     });
     [['mer-meta', 'meta'], ['mer-min', 'min'], ['mer-max', 'max']].forEach(function (p) {
       var inp = el(p[0]);
-      inp.value = M[p[1]];
-      inp.addEventListener('input', function () { if (num(inp.value) > 0) { M[p[1]] = num(inp.value); salva(); atualiza(); } });
+      inp.value = eInteiro(inp) ? mostraInt(M[p[1]]) : M[p[1]];
+      inp.addEventListener('input', function () { if (num(vl(inp)) > 0) { M[p[1]] = num(vl(inp)); salva(); atualiza(); } });
     });
     // mudou a cotacao do KK ou do Diamond: o gasto em reais acompanha
     CAMPOS_COT.forEach(function (id) { el(id).addEventListener('input', atualiza); el(id).addEventListener('change', atualiza); });
@@ -6043,6 +6314,17 @@
     function salva() {
       try { localStorage.setItem(CHAVE_REL, JSON.stringify(R)); return true; }
       catch (e) { msg('<span class="ruim">O navegador não deixou guardar</span> (janela anônima ou armazenamento cheio): vale só até fechar a página.'); return false; }
+    }
+
+    // v143.1.0: loot por hora das sessoes (para conferir o loot digitado) e a volta das apagadas
+    relLootHora = function () { return R.s.filter(function (s) { return s.dur > 0 && s.loot > 0; }).map(function (s) { return s.loot / GOLD_KK / (s.dur / 3600); }); };
+    function devolve(lista) {
+      var tem = {};
+      R.s.forEach(function (s) { tem[s.ch + '|' + s.ini] = 1; });
+      R.s = R.s.concat(lista.filter(function (s) { return !tem[s.ch + '|' + s.ini]; })).sort(function (a, b) { return b.ini - a.ini; });
+      var ok = salva();
+      montaFiltros(); montaPrecos(); controles(); atualiza();
+      if (ok) { msg(lista.length === 1 ? 'A sessão voltou.' : 'Os relatórios voltaram.'); }
     }
 
     // ---- leitura do CSV: secoes "# Summary", "# Loot", "# Damage", cada uma com o cabecalho na linha seguinte
@@ -6652,11 +6934,12 @@
       }
       clearTimeout(timerLimparRel);
       b.classList.remove('conf'); b.textContent = 'Limpar relatórios';
-      var n = R.s.length;
+      var n = R.s.length, todas = R.s;
       R.s = []; R.f.ch = ''; R.f.hunt = ''; off = 0; aberta = ''; novas = {};
       var ok = salva();
       montaFiltros(); montaPrecos(); controles(); atualiza();
       if (ok) { msg(n + (n === 1 ? ' relatório apagado' : ' relatórios apagados') + '. Os preços dos itens ficaram guardados.'); }
+      if (n) { desfazer(n + (n === 1 ? ' relatório apagado.' : ' relatórios apagados.'), function () { devolve(todas); }); }
     });
     // v132.1.0 (v142.1.2: so pela seta): recolhe ou abre so ele (fe = os recolhidos, guardados)
     Array.prototype.forEach.call(document.querySelectorAll('#view-rel .rel-dobra'), function (sec) {
@@ -6720,8 +7003,7 @@
       if (!e.target.classList.contains('rel-pun')) { return; }
       var d = e.target.closest('.rel-preco'), nome = PRECO_NOMES[+d.dataset.i], p = R.p[nome], inp = d.querySelector('.rel-pv');
       if (p) {
-        // de K para outra moeda o numero pode ficar bem pequeno: guarda 6 algarismos em vez de 4 casas
-        p.v = p.un === 'k' && (e.target.value !== 'dd' || taxas().ddKK > 0) ? parseFloat(deKK(emKK(p.v, 'k', taxas()), e.target.value, taxas()).toPrecision(6)) : converter(p.v, p.un, e.target.value); p.un = e.target.value;
+        p.v = converter(p.v, p.un, e.target.value); p.un = e.target.value;
         inp.value = p.v || '';
         if (!(p.v > 0)) { delete R.p[nome]; }
         salva();
@@ -6738,11 +7020,12 @@
           setTimeout(function () { if (b.parentNode) { b.classList.remove('conf'); b.textContent = 'Apagar sessão'; } }, 3000);
           return;
         }
-        var id = b.dataset.sessao;
+        var id = b.dataset.sessao, tirada = R.s.filter(function (s) { return s.ch + '|' + s.ini === id; });
         R.s = R.s.filter(function (s) { return s.ch + '|' + s.ini !== id; });
         aberta = '';
         salva(); montaFiltros(); montaPrecos(); atualiza();
         msg('Sessão apagada.');
+        desfazer('Sessão apagada.', function () { devolve(tirada); });
         return;
       }
       var ab = e.target.closest('[data-abre]');
