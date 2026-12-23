@@ -621,7 +621,7 @@
   .col-elenco, .col-resposta { display: grid; grid-template-columns: minmax(0, 1fr); gap: 16px; align-content: start; min-width: 0; }
   .col-elenco .acoes-elenco { margin-top: 0; }
   /* celular e tablet (uma coluna): a resposta sobe para antes do elenco e uma barra no pe da tela mostra o veredito */
-  #barra-veredito { display: none; }
+  #barra-pe, #barra-dano { display: none; }
   @media (max-width: 900px) {
     /* v136.1.0: uma coluna so: os quadros das duas colunas viram uma lista; no padrao, parametros e resultado primeiro */
     .cols-dano > .col-elenco, .cols-dano > .col-resposta { display: contents; }
@@ -629,11 +629,18 @@
     .cols-dano.mod-padrao [data-mod="res"] { order: -2; }
     .cols-dano.mod-padrao [data-mod="rot"] { order: -1; }   /* v152.1.0: a rotacao antes do Elenco */
     .wrap { padding-bottom: calc(72px + env(safe-area-inset-bottom, 0px)); }
-    #barra-veredito { display: flex; align-items: baseline; justify-content: center; flex-wrap: wrap; gap: 0 4px; position: fixed; left: 0; right: 0; bottom: 0; z-index: 5;
-      width: 100%; margin: 0; padding: 10px 16px calc(10px + env(safe-area-inset-bottom, 0px)); background: var(--surface); border: 0; border-top: 1px solid var(--line);
-      color: var(--ink-2); font-family: "IBM Plex Sans", sans-serif; font-size: 12.5px; font-weight: 500; text-align: center; cursor: pointer; }
-    #barra-veredito:focus-visible { outline: 2px solid var(--focus); outline-offset: -3px; }
-    #barra-veredito .bv-val { font-family: "IBM Plex Mono", monospace; font-size: 14px; font-weight: 600; color: var(--ink); }
+    #barra-pe { display: flex; align-items: center; gap: 10px; position: fixed; left: 0; right: 0; bottom: 0; z-index: 5; box-sizing: border-box;
+      padding: 6px 14px calc(6px + env(safe-area-inset-bottom, 0px)); background: var(--surface); border-top: 1px solid var(--line); }
+    #barra-veredito { flex: 1 1 auto; min-width: 0; display: flex; flex-direction: column; justify-content: center; min-height: 46px; margin: 0; padding: 0; background: transparent; border: 0;
+      color: var(--muted); font-family: "IBM Plex Sans", sans-serif; font-size: 12.5px; text-align: left; cursor: pointer; }
+    #barra-veredito:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
+    #barra-veredito .bv-val { order: -1; font-family: "Archivo", sans-serif; font-size: 18px; font-weight: 700; line-height: 1.2; color: var(--ink); font-variant-numeric: tabular-nums; }
+    .bv-hz { flex: none; display: flex; align-items: center; gap: 4px; }
+    .bv-hz[hidden] { display: none; }
+    .bv-hz b { min-width: 42px; text-align: center; font-family: "Archivo", sans-serif; font-size: 17px; font-variant-numeric: tabular-nums; }
+    .bv-hz button { width: 46px; height: 46px; padding: 0; background: var(--surface-2); border: 1px solid var(--line); border-radius: 9px; color: var(--ink); font-size: 20px; line-height: 1; cursor: pointer; touch-action: manipulation; }
+    .bv-hz button:disabled { opacity: .35; }
+    .bv-hz button:focus-visible { outline: 2px solid var(--focus); outline-offset: 1px; }
     #barra-veredito .bv-val.up { color: var(--pos); }
     #barra-veredito .bv-val.down { color: var(--neg); }
     #barra-veredito .bv-val.zero { color: var(--muted); }
@@ -1339,12 +1346,211 @@
   .verdict { padding: 12px 16px; font-size: 12.5px; line-height: 1.45; border-top: 1px solid var(--line-soft); color: var(--ink-2); margin: 0; }
   .verdict strong { color: var(--ink); font-weight: 600; }
 
+  /* ===== v153.1.0: rodada do celular. .so-cel so existe ate 600 px; .so-pc so acima disso ===== */
+  @media (min-width: 601px) { .so-cel { display: none !important; } .bt-caca { display: none; } }
+  @media (min-width: 601px) and (max-width: 900px) { .bt-caca { display: inline-block; } }
+  .rel-perw { flex: 1 1 auto; min-width: 0; display: grid; text-align: center; }
+  .troca[data-modo="imp"][data-lido] .troca-txt, .troca[data-modo="imp"][data-lido] [data-troca-dica], .troca[data-modo="imp"][data-lido] [data-troca-abrir] { display: none; }
+  .troca[data-modo="imp"]:not([data-lido]) [data-troca="aplicar"], .troca:not([data-modo="imp"][data-lido]) [data-troca="aba-nova"] { display: none; }
+  .troca-acoes .usar, .ed-pe .usar, .cc-pe .usar, #barra-dano button { min-height: 32px; padding: 4px 14px; border: 0; border-radius: 8px; background: var(--accent); color: var(--surface);
+    font-family: "IBM Plex Sans", sans-serif; font-size: 13px; font-weight: 700; cursor: pointer; }
+  .troca-acoes .usar:disabled { opacity: .4; cursor: not-allowed; }
+  .troca-acoes .usar:focus-visible, .ed-pe .usar:focus-visible, .cc-pe .usar:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
+  .troca-res[hidden] { display: none; }
+  .troca-res { margin-bottom: 12px; }
+  .troca-res > b { font-family: "Archivo", sans-serif; font-size: 18px; }
+  .troca-res p { margin: 2px 0 10px; font-size: 13px; color: var(--ink-2); }
+  .troca-res ul { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 4px 10px; margin: 0 0 10px; padding: 0; list-style: none; font-size: 13px; }
+  .troca-res li { display: flex; align-items: center; gap: 6px; min-width: 0; }
+  .pop button.ambar { color: var(--gold); } .pop button.perigo { color: var(--neg); }
+  #menu-aba-cel { left: 16px; right: 16px; z-index: 35; }
+
+  /* modo caca */
+  #caca { width: 100%; max-width: 620px; height: 100%; max-height: none; box-sizing: border-box; margin: 0 auto; padding: 0; border: 0; background: var(--bg, var(--surface)); color: var(--ink); overscroll-behavior: contain; }
+  #caca[open] { display: grid; grid-template-rows: auto minmax(0, 1fr) auto; }
+  #caca::backdrop { background: rgba(0, 0, 0, .6); }
+  .cc-topo { display: flex; align-items: center; gap: 8px; padding: calc(8px + env(safe-area-inset-top, 0px)) 14px 8px; background: var(--surface); border-bottom: 1px solid var(--line); }
+  .cc-topo b { flex: 1; font-family: "Archivo", sans-serif; font-size: 16px; }
+  .cc-topo .mini-add { min-height: 44px; padding: 4px 12px; font-size: 13.5px; }
+  .cc-lista { overflow-y: auto; overscroll-behavior: contain; padding: 12px 14px; display: grid; gap: 10px; align-content: start; }
+  .cc-box { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; scroll-margin: 12px; }
+  .cc-box.atual { border-color: var(--accent); box-shadow: 0 0 0 1px var(--accent); }
+  .cc-cab { display: flex; align-items: center; gap: 8px; min-height: 54px; padding-right: 14px; }
+  .cc-cab .dobra-bt { width: 48px; height: 54px; margin: 0; color: var(--accent); }
+  .cc-box:not(.ab) .dobra-bt::before { transform: rotate(-90deg); }
+  .cc-n { font-family: "Archivo", sans-serif; font-size: 22px; }
+  .cc-nomes { min-width: 0; font-size: 14.5px; font-weight: 600; line-height: 1.3; }
+  .cc-nomes i { font-style: normal; color: var(--muted); }
+  .cc-box.ab .cc-nomes { font-size: 13px; font-weight: 400; color: var(--muted); }
+  .cc-box:not(.ab) .cc-corpo { display: none; }
+  .cc-corpo { display: grid; gap: 16px; padding: 4px 16px 18px; }
+  .cc-pk { display: grid; grid-template-columns: 40px minmax(0, 1fr); gap: 10px; align-items: start; }
+  .cc-pk > div > b { font-family: "Archivo", sans-serif; font-size: 21px; line-height: 1.2; }
+  .cc-pk > div > small { margin-left: 8px; font-size: 13.5px; color: var(--muted); }
+  .cc-pk ol { list-style: none; margin: 6px 0 0; padding: 0; }
+  .cc-pk li { display: flex; align-items: baseline; gap: 8px; padding: 4px 0; font-size: 19px; font-weight: 600; line-height: 1.25; }
+  .cc-pk li i { flex: none; min-width: 26px; font-style: normal; color: var(--muted); }
+  .cc-pk li span { flex: 1; min-width: 0; }
+  .cc-pk li small { flex: none; font-family: "IBM Plex Mono", monospace; font-size: 13px; font-weight: 500; color: var(--muted); }
+  .cc-pk li.st, .cc-pk li.st i { color: var(--gold); }
+  .cc-pk p { margin: 6px 0 0; color: var(--muted); }
+  .cc-pe { padding: 10px 14px calc(10px + env(safe-area-inset-bottom, 0px)); background: var(--surface); border-top: 1px solid var(--line); }
+  .cc-pe .usar { width: 100%; min-height: 56px; font-size: 18px; }
+
+  @media (max-width: 600px) {
+    .so-pc { display: none !important; }
+    /* iPhone: campo com letra menor que 16 px faz a pagina dar zoom sozinha ao tocar */
+    input:not([type="checkbox"]):not([type="radio"]), select, textarea { font-size: 16px !important; }
+    .unit-sel { font-size: 16px !important; transform: scale(.75); transform-origin: right center; }
+    /* parametros numa linha */
+    .par-linha { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 10px; width: 100%; min-height: 54px; padding: 7px 14px 7px 40px; background: transparent; border: 0;
+      color: var(--ink); font-family: "IBM Plex Sans", sans-serif; text-align: left; cursor: pointer; }
+    .par-linha b { display: block; font-size: 14.5px; font-weight: 600; }
+    .par-linha small { display: block; font-size: 12px; line-height: 1.35; color: var(--muted); }
+    .par-linha .pl-m { font-size: 13px; font-weight: 600; color: var(--accent); }
+    .par-linha.pend small { color: var(--gold); font-weight: 600; }
+    .par-linha:focus-visible { outline: 2px solid var(--focus); outline-offset: -2px; }
+    [data-mod].faixa-params > .mod-grip { height: 54px; }
+    .faixa-params:not(.par-ab) .cfg-grupo { display: none; }
+    .faixa-params.par-ab .cfg-grupo { border-top: 1px solid var(--line-soft); padding-top: 12px; }
+    .faixa-params .combate.combate { grid-template-columns: 1fr 1fr; gap: 10px 12px; } .faixa-params .combate .f-hazard { grid-column: 1 / -1; order: -2; } .faixa-params .combate .f-runa { grid-column: auto; order: -1; }
+    .faixa-params .alvo-box { display: none; }
+    .faixa-params.faixa-params.dobra .cfg-grupo > .cfg-tit { display: none !important; }
+    /* resultado direto ao ponto */
+    [data-mod="res"] { position: relative; }
+    .panel[data-mod="res"]:not(.fechado) > h2 { position: absolute; top: 6px; right: 6px; z-index: 1; width: auto; padding: 0 0 0 40px; border: 0; background: transparent; }
+    [data-mod="res"]:not(.fechado) > h2 > span { display: none; }
+    [data-mod="res"] .tag, [data-mod="res"] .conta-com, [data-mod="res"] .saida > small, [data-mod="res"] .saida.so-info { display: none; }
+    [data-mod="res"] .bottom-line { padding: 14px; }
+    [data-mod="res"] .big { margin: 0 84px 2px 0; font-size: 29px; }
+    .big::first-letter { text-transform: uppercase; }
+    .precisa-res { margin: 4px 0 0; font-size: 13.5px; color: var(--muted); }
+    .estilos { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; } .estilos button { padding: 6px 4px; }
+    .estilos button, .ir-teto .mini-add { min-height: 44px; }
+    .ir-teto .mini-add { width: 100%; }
+    .saida .med-resp { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+    .saida .escolha { width: auto; min-width: 0; min-height: 44px; }
+    .saida .escolha-d { display: none; }
+    .saida .usar, .saida .mini-add { min-height: 44px; }
+    /* elenco: titulo numa linha, um pokemon por vez na edicao */
+    .panel[data-mod="elenco"] > h2 { flex-wrap: nowrap; }
+    [data-mod="elenco"] > h2 .btn-tira-berry, [data-mod="elenco"] > h2 [id$="-abre-todos"], .barra-elenco .menu-aba { display: none; }
+    [data-mod="elenco"] > h2 .mini-add { min-height: 40px; }
+    [data-mod="elenco"] > h2 .pop { text-transform: none; letter-spacing: 0; top: calc(100% + 4px); left: 14px; right: 14px; scroll-margin: 60px 0 76px; }
+    .bt-mais { width: 44px; padding: 0; font-size: 20px; line-height: 1; }
+    .pop button { min-height: 44px; font-size: 14.5px; }
+    .barra-elenco { position: static; flex-wrap: nowrap; padding: 10px 14px; }
+    .barra-elenco .mini-add, .busca-in { min-height: 44px; }
+    .elenco.editando .ed-fora { display: none; }
+    .ed-nav { display: grid; grid-template-columns: 46px minmax(0, 1fr) 46px; align-items: center; gap: 8px; padding: 10px 14px 0; }
+    .ed-nav[hidden], .ed-pe[hidden] { display: none; }
+    .ed-nav > span { display: flex; align-items: center; justify-content: center; gap: 8px; min-width: 0; }
+    .ed-nav b, .ed-nav small { display: block; } .ed-nav b { font-size: 15px; line-height: 1.2; } .ed-nav small { font-size: 12px; color: var(--muted); }
+    .ed-seta { position: relative; height: 46px; padding: 0; background: var(--surface-2); border: 1px solid var(--line); border-radius: 9px; color: var(--ink); font-size: 22px; line-height: 1; cursor: pointer; }
+    .ed-seta:disabled { opacity: .3; }
+    .ed-seta.rev::after { content: ""; position: absolute; top: 6px; right: 6px; width: 9px; height: 9px; border-radius: 50%; background: var(--gold); }
+    .ed-pe { padding: 0 14px 14px; } .ed-pe .usar { width: 100%; min-height: 48px; font-size: 14.5px; }
+    .sk.sk-edit { grid-template-columns: minmax(0, 1fr) 106px 34px; gap: 6px 4px; padding-left: 4px; } .sk-edit .txt { padding: 4px 6px; letter-spacing: -.01em; }
+    .sk { grid-template-columns: minmax(0, 1fr) 108px; }
+    .sk .mini.dano { width: 100%; min-height: 42px; padding: 4px 20px 4px 4px; letter-spacing: -.03em; }
+    .sk-edit .sk-mais { width: 40px; height: 42px; }
+    .sk-edit .txt { min-height: 42px; }
+    .pc-l .txt, .pc-l .sel-mini, .pc-l .del { min-height: 42px; } .pc-l .del { width: 42px; }
+    .editando .pc-l2 > .chk:first-child { order: 1; } .editando .pc-l2 > .total { order: 2; margin-left: auto; } .editando .pc-l2 > * { order: 3; } .editando .pc-l2 > .limpa-dano { order: 4; margin-left: auto; }
+    .elenco:not(.editando) .pc-l2 .chk { min-height: 32px; margin-right: 0; font-size: 12px; } .elenco:not(.editando) .pc-l2 { padding-left: 34px; gap: 4px 6px; }
+    .editando .chk { min-height: 40px; } .poke .chk { font-size: 13px; } .chk input[type="checkbox"] { width: 20px; height: 20px; }
+    .poke .mini-add { min-height: 40px; }
+    #barra-dano:not([hidden]) { display: flex; align-items: center; gap: 10px; position: fixed; left: 0; right: 0; bottom: 0; z-index: 20; padding: 6px 14px; background: var(--surface); border-top: 1px solid var(--line); }
+    #barra-dano span { flex: 1; min-width: 0; font-size: 13px; color: var(--ink-2); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    #barra-dano button { min-height: 44px; font-size: 14.5px; }
+    .digitando #barra-pe { visibility: hidden; }
+    .troca-acoes { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; } .troca-acoes > * { min-height: 44px; box-sizing: border-box; }
+    .troca-acoes .usar { min-height: 44px; }
+    .troca-res ul { grid-template-columns: 1fr 1fr; }
+    .troca-acoes label { display: grid; place-items: center; margin: 0; } .troca-acoes .hint { grid-column: 1 / -1; min-height: 0; font-size: 13px; }
+    .troca[data-modo="imp"] .troca-txt { height: 84px; }
+    /* tabelas que cortavam viram lista: duplas e teto de balls */
+    .duplas-rec thead, .teto-lista thead { display: none; }
+    .duplas-rec table, .duplas-rec tbody, .teto-lista table, .teto-lista tbody { display: block; }
+    .duplas-rec tr, .teto-lista tr { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 0 12px; padding: 9px 14px; border-bottom: 1px solid var(--line-soft); }
+    .duplas-rec tr.top1 { background: var(--accent-soft); } .duplas-rec tr.top1 td { background: transparent; }
+    .duplas-rec td, .teto-lista td { padding: 0; border: 0; white-space: normal; }
+    .duplas-rec tr.tem-seq { padding-bottom: 3px; border-bottom: 0; } .duplas-rec tr.seq-row { display: block; padding-top: 0; }
+    .duplas-rec td:nth-child(1) { grid-row: 1 / 4; font-size: 14px; line-height: 1.35; }
+    .dp-ic { display: block; margin-bottom: 2px; }
+    .duplas-rec td:nth-child(3) { grid-column: 2; grid-row: 1; font-size: 15px; font-weight: 600; }
+    .duplas-rec td:nth-child(2) { grid-column: 2; grid-row: 2; font-size: 12px; color: var(--muted); }
+    .duplas-rec td:nth-child(4) { grid-column: 2; grid-row: 3; font-size: 12px; color: var(--muted); }
+    .duplas-rec td:nth-child(4)::before { content: "até H"; }
+    .duplas-rec td:nth-child(5) { display: none; }
+    .duplas-rec .tit { white-space: nowrap; }
+    .teto-lista td:nth-child(1) { font-size: 14.5px; font-weight: 600; }
+    .teto-lista td.piso { grid-column: 2; grid-row: 1; font-size: 15px; font-weight: 600; }
+    .teto-lista td:nth-child(2), .teto-lista td:nth-child(3), .teto-lista td:nth-child(4), .teto-lista td:nth-child(5), .teto-lista td:nth-child(7) { text-align: left; font-size: 12px; color: var(--muted); }
+    .teto-lista tr { grid-template-columns: auto auto minmax(0, 1fr); }
+    .teto-lista td:nth-child(1) { grid-column: 1 / 3; } .teto-lista td.piso { grid-column: 3; text-align: right; } .teto-lista td { font-family: "IBM Plex Sans", sans-serif; }
+    .teto-lista td:nth-child(4) { grid-column: 1 / 3; grid-row: 3; } .teto-lista td:nth-child(5) { grid-column: 3; grid-row: 3; } .teto-lista td:nth-child(3) { grid-column: 2 / 4; grid-row: 2; }
+    .teto-lista td:nth-child(2)::after { content: " balls"; } .teto-lista td:nth-child(4)::before { content: "gasto: "; } .teto-lista td:nth-child(4)::after { content: " em balls"; } .teto-lista td:nth-child(5)::before { content: "+ "; } .teto-lista td:nth-child(5)::after { content: " em boost"; }
+    .teto-lista td:nth-child(7) { grid-column: 1 / -1; } .teto-lista td:nth-child(7)::before { content: "suas capturas: "; }
+    .teto-lista tr.sem-teto td:nth-child(n+3), .teto-lista tr.sem-cap td:nth-child(7) { display: none; } .teto-lista tr.sem-teto td:nth-child(2)::after { content: ""; }
+    /* relatorios */
+    .rel-linha1 { flex-wrap: wrap; }
+    .rel-barrec .rel-linha1 select { flex: 1 0 100%; order: 2; min-height: 44px; }
+    .rel-barrec:not(.f-ab) select, .rel-barrec:not(.f-ab) .rel-extra, .rel-barrec:not(.f-ab) .rel-chips { display: none; }
+    .rel-perw { flex: 1 1 0; min-width: 0; display: grid; text-align: center; line-height: 1.25; }
+    .rel-perw b, .rel-perw small { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .rel-perw small { font-size: 12px; color: var(--muted); } .rel-perw small.on { color: var(--accent); font-weight: 600; }
+    .rel-seta { flex-basis: 44px; height: 44px; } #rel-filtrar { min-height: 44px; font-size: 13.5px; }
+    .rel-chip { min-height: 40px; }
+    .rel-card { padding: 9px 16px 9px 46px; gap: 1px 10px; font-size: 14px; }
+    .rel-card .dobra-bt { width: 44px; } .rel-card .mu { font-size: 12.5px; }
+    .rel-card .nt { grid-column: 1 / -1; text-align: left !important; font-family: inherit !important; } .rel-card .rel-nota-v { font-size: 12px; }
+    .rel-tops { gap: 0; padding: 0; }
+    .rel-top { grid-template-columns: minmax(0, 1fr) auto; gap: 1px 12px; padding: 10px 16px; background: transparent; border: 0; border-bottom: 1px solid var(--line-soft); border-radius: 0; }
+    .rel-top.sel { background: var(--accent-soft); }
+    .rel-top .t { font-size: 14px; grid-column: 1; grid-row: 1; } .rel-top .v { grid-column: 2; grid-row: 1; font-size: 15.5px; text-align: right; }
+    .rel-top .d { grid-column: 1; grid-row: 2; color: var(--muted); } .rel-top .rel-dif { grid-column: 2; grid-row: 2; text-align: right; font-family: "IBM Plex Sans", sans-serif; } .rel-top .rel-nota-v { grid-column: 1 / -1; }
+    /* nome e campo na mesma linha: Cotacoes, custos e Merito */
+    #view-cot .faixa-cot, #view-cot .cot-dica { display: none; }
+    :is(#view-cot, #view-merito, #view-hunt, #view-shiny) :is(.campos-grid, .row-grid) { display: block; padding: 0; }
+    :is(.campos-grid, .row-grid) > .field:not([class*="f-"]):not([hidden]) { display: grid; grid-template-columns: minmax(0, 1fr) 150px; grid-template-rows: auto; align-items: center; gap: 0 12px; min-height: 58px; padding: 7px 14px; box-sizing: border-box; border-top: 1px solid var(--line-soft); }
+    :is(.campos-grid, .row-grid) > .field:first-child { border-top: 0; }
+    :is(.campos-grid, .row-grid) > .field > label { grid-column: 1; align-self: end; min-height: 0; font-size: 14px; color: var(--ink); }
+    :is(.campos-grid, .row-grid) > .field:has(> .hint.vazia) > label { grid-row: 1 / 3; align-self: center; }
+    :is(.campos-grid, .row-grid) > .field > .input-wrap { grid-column: 2; grid-row: 1 / 3; align-self: center; }
+    :is(.campos-grid, .row-grid) > .field > .hint { grid-column: 1; align-self: start; font-size: 12px; }
+    :is(.campos-grid, .row-grid) > .field > .hint.vazia { display: none; }
+    :is(.campos-grid, .row-grid) > .field > .cot-salto { grid-column: 1 / -1; }
+    :is(.campos-grid, .row-grid) .input-wrap input { min-height: 44px; }
+    .acoes-elenco .add:not(:first-child) { padding-left: 10px; padding-right: 10px; } .acoes-elenco .add:first-child { flex-basis: 120px; padding-left: 8px; padding-right: 8px; }
+    /* area de toque */
+    .tab-ed, .tab-dup, .tab-x, .tab-grupo:not(.sel) .tab-op { display: none; }
+    .tab-op { width: 44px; padding: 0; background: transparent; border: 0; color: var(--accent); font-size: 20px; line-height: 1; cursor: pointer; }
+    .tab-grupo .tab { min-height: 42px; } .tab-grupo:not(.sel) .tab { padding-right: 12px !important; } .tab-mais.tem-txt { min-height: 44px; }
+    h2 > .dobra-bt, summary > .dobra-bt { width: 44px; height: 44px; }
+    .poke-cab .dobra-bt { width: 44px; height: 44px; margin: -6px -2px -6px -10px; }
+    .stepper .passo { flex-basis: 42px; min-height: 44px; }
+    .combate select, .combate input[type="number"] { min-height: 44px; padding-left: 6px; }
+    .rot-acoes .mini-add, .ritmo .mini-add, .grupo .mini-add, .rel-todos .mini-add, .add { min-height: 44px; }
+    .row-head .del { width: 44px; height: 44px; }
+    .panel[data-mod] > h2 > .ritmo { flex-wrap: nowrap; }
+  }
+  @media (max-width: 360px) {
+    .faixa-params .combate .f-runa { grid-column: 1 / -1; }
+    .estilos button { letter-spacing: -.03em; }
+    [data-mod="elenco"] > h2 .mini-add { padding: 4px 8px; }
+    [data-mod="elenco"] > h2 .bt-mais { width: 40px; padding: 0; }
+    .barra-elenco .bar-add { white-space: nowrap; }
+    .sk-edit .sk-grip { display: none; }
+    .sk.sk-edit { grid-template-columns: minmax(0, 1fr) 98px 32px; padding-left: 8px; }
+    .editando .pc-l:first-child { flex-wrap: wrap; } .editando .pc-l:first-child .txt { flex: 1 0 calc(100% - 50px); width: auto; } .editando .pc-l:first-child .sel-mini { flex: 1; }
+  }
 </style>
 </head>
 <body>
 <div class="wrap">
   <header class="topo">
-    <div class="marca"><img class="marca-ic" src="data:image/png;base64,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" alt="" width="48" height="48"><h1>Hagarmofis</h1> <span class="selo">v152.1.1</span><span class="salvo" id="salvo" role="status" aria-live="polite"><span class="gira" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span><svg class="ok-ic" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3.2 3.2L13 4.8"/></svg><span class="txt"></span></span></div>
+    <div class="marca"><img class="marca-ic" src="data:image/png;base64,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" alt="" width="48" height="48"><h1>Hagarmofis</h1> <span class="selo">v153.1.0</span><span class="salvo" id="salvo" role="status" aria-live="polite"><span class="gira" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span><svg class="ok-ic" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3.2 3.2L13 4.8"/></svg><span class="txt"></span></span></div>
     <!-- v139.1.0: no celular (ate 720 px) abas e botoes viram um menu que abre pelo botao de tres riscos -->
     <button type="button" class="btn-menu" id="btn-menu" aria-label="Abrir o menu" aria-expanded="false" aria-controls="menu-topo"><span class="menu-atual" id="menu-atual"></span><span class="menu-ic" aria-hidden="true"><i></i><i></i><i></i></span></button>
     <div class="menu-topo" id="menu-topo">
@@ -1506,8 +1712,9 @@
             <option value="int">Intervalo</option><option value="ult">Últimas</option><option value="tudo">Tudo</option>
           </select>
           <button type="button" class="rel-seta" id="rel-ant" aria-label="Período anterior">&lsaquo;</button>
-          <b id="rel-per">—</b>
+          <span class="rel-perw"><b id="rel-per">—</b><small class="so-cel" id="rel-perh"></small></span>
           <button type="button" class="rel-seta" id="rel-prox" aria-label="Próximo período">&rsaquo;</button>
+          <button type="button" class="mini-add so-cel" id="rel-filtrar" aria-expanded="false">Filtrar</button>
         </div>
         <div class="rel-extra" id="rel-f-int" hidden>
           <label for="rel-de">De</label><input type="date" id="rel-de"><label for="rel-ate">até</label><input type="date" id="rel-ate">
@@ -1645,12 +1852,12 @@
         </div>
         <section class="panel" style="margin-top:16px">
           <h2>
-            <span>Teto de balls por raridade</span>
+            <span>Teto de balls<span class="so-pc"> por raridade</span></span>
             <span class="ritmo"><label for="ritmo">aparecem</label>
               <span class="input-wrap"><input type="number" id="ritmo" value="40" min="1" step="5"><span class="unit">shinies/h</span></span>
             </span>
           </h2>
-          <div class="tbl-scroll">
+          <div class="tbl-scroll teto-lista">
             <table>
               <thead><tr><th>Raridade</th><th>Teto de balls</th><th>Tempo</th><th>Balls</th><th>Boost</th><th>Piso de venda</th><th>Suas capturas</th></tr></thead>
               <tbody id="tab-rar"></tbody>
@@ -1696,6 +1903,7 @@
     <div class="cols cols-dano mod-padrao">
       <div class="col-elenco">
       <section class="panel faixa-params" data-mod="par" aria-label="Parâmetros do combate">
+        <button type="button" class="par-linha so-cel" id="@P@-par-linha" aria-expanded="false"><span class="pl-t"></span><span class="pl-m">Mudar</span></button>
         <div class="cfg-grupo">
           <span class="cfg-tit">Parâmetros</span>
           <div class="combate">
@@ -1748,7 +1956,18 @@
     <button type="button" class="mod-grip" title="Arraste para mudar o quadro de lugar (ou use as setas do teclado)" aria-label="Mover este quadro"></button>
       </section>
         <section class="panel" data-mod="elenco">
-          <h2><span class="h2-esq">Elenco <button type="button" class="mini-add btn-tira-berry" id="@P@-tira-berry" hidden title="Desmarca a Brute Berry de todos os pokémons desta aba">Tirar Brute Berry</button></span><span class="ritmo"><button type="button" class="mini-add" id="@P@-abre-todos">Recolher todos</button><button type="button" class="mini-add" id="@P@-editar" aria-pressed="false">Editar elenco</button></span><button type="button" class="mod-grip" title="Arraste para mudar o quadro de lugar (ou use as setas do teclado)" aria-label="Mover este quadro"></button></h2>
+          <h2><span class="h2-esq">Elenco <button type="button" class="mini-add btn-tira-berry" id="@P@-tira-berry" hidden title="Desmarca a Brute Berry de todos os pokémons desta aba">Tirar Brute Berry</button></span><span class="ritmo"><button type="button" class="mini-add" id="@P@-abre-todos">Recolher todos</button><button type="button" class="mini-add" id="@P@-editar" aria-pressed="false">Editar elenco</button><button type="button" class="mini-add bt-mais so-cel" id="@P@-mais-bt" aria-haspopup="menu" aria-expanded="false" aria-controls="@P@-mais" aria-label="Mais opções do elenco">&#8943;</button></span>
+            <div class="pop menu-lista cascata" id="@P@-mais" role="menu" hidden>
+              <button type="button" role="menuitem" style="--i:0" data-via="abre-todos">Abrir todos</button>
+              <button type="button" role="menuitem" style="--i:1" data-via="tira-berry" class="ambar">Tirar Brute Berry</button>
+              <hr style="--i:2">
+              <button type="button" role="menuitem" style="--i:3" data-via="duplicar">Duplicar esta aba</button>
+              <button type="button" role="menuitem" style="--i:4" data-troca="exportar">Exportar aba</button>
+              <button type="button" role="menuitem" style="--i:5" data-troca="importar">Importar aba</button>
+              <hr style="--i:6">
+              <button type="button" role="menuitem" style="--i:7" data-troca="exportar-base">Exportar base</button>
+              <button type="button" role="menuitem" style="--i:8" data-troca="importar-base">Importar base</button>
+            </div><button type="button" class="mod-grip" title="Arraste para mudar o quadro de lugar (ou use as setas do teclado)" aria-label="Mover este quadro"></button></h2>
           <!-- v121.1.0: as acoes do editor ficam no topo, numa barra que gruda no alto enquanto se rola os cartoes -->
           <div class="barra-elenco" id="@P@-acoes" hidden>
             <button type="button" class="mini-add bar-add" id="@P@-add-poke">+ Pokémon</button>
@@ -1773,18 +1992,22 @@
           <div class="troca troca-elenco" data-troca-painel hidden>
             <p class="hint" data-troca-dica></p>
             <textarea class="troca-txt" data-troca-txt rows="6" spellcheck="false" aria-label="Texto da aba exportada"></textarea>
+            <div class="troca-res" data-troca-res hidden></div>
             <div class="troca-acoes">
               <button type="button" class="mini-add" data-troca="copiar" data-so="exp">Copiar</button>
               <button type="button" class="mini-add" data-troca="baixar" data-so="exp">Baixar arquivo</button>
-              <label class="mini-add" data-so="imp">Abrir arquivo <input type="file" accept=".json,.txt,application/json,text/plain" data-troca-arq hidden></label>
-              <button type="button" class="mini-add" data-troca="aplicar" data-so="imp">Importar para esta aba</button>
+              <label class="mini-add" data-so="imp" data-troca-abrir>Abrir arquivo <input type="file" accept=".json,.txt,application/json,text/plain" data-troca-arq hidden></label>
+              <button type="button" class="usar" data-troca="aba-nova" data-so="imp">Abrir em aba nova</button>
+              <button type="button" class="mini-add" data-troca="aplicar" data-so="imp">Substituir esta aba</button>
               <button type="button" class="mini-add" data-troca="fechar">Fechar</button>
               <span class="hint" data-troca-msg></span>
             </div>
           </div>
           <p class="hint ambar aviso-dano" id="@P@-aviso-dano" role="status" hidden></p>
           <div class="berry-geral hint ambar pergunta" id="@P@-berry-geral" hidden></div>
+          <div class="ed-nav so-cel" id="@P@-ed-nav" hidden></div>
           <div class="elenco" id="@P@-roster"></div>
+          <div class="ed-pe so-cel" id="@P@-ed-pe" hidden></div>
         </section>
       </div>
 
@@ -1795,6 +2018,7 @@
             <span class="tag" id="@P@-veredito-tag">&mdash;</span>
             <p class="big zero" id="@P@-veredito">&mdash;</p>
             <p class="big-sub" id="@P@-veredito-sub">&mdash;</p>
+            <p class="so-cel precisa-res">Cada box precisa de <span id="@P@-precisa-res"></span></p>
             <p class="hint nivel nivel-atencao" id="@P@-veredito-aviso" hidden>Há danos com problema no elenco (vazio, sem vírgula ou ilegível): confira antes de confiar neste resultado.</p>
             <div class="conta-com" id="@P@-conta-com" aria-label="Configurações usadas nesta conta"></div>
             <!-- v152.1.0: o que fazer quando nao fecha (medalha, hazard, outro estilo) -->
@@ -1829,7 +2053,7 @@
     </div>
 
     <details class="panel duplas-rec">
-      <summary><span class="dobra-bt" title="Abrir ou recolher"></span><span class="tit">Duplas válidas</span><span class="ritmo">kit cheio, sem reuso &middot; <span id="@P@-contagem">&mdash;</span></span></summary>
+      <summary><span class="dobra-bt" title="Abrir ou recolher"></span><span class="tit">Duplas válidas</span><span class="ritmo"><span class="so-pc">kit cheio, sem reuso &middot; </span><span id="@P@-contagem">&mdash;</span></span></summary>
         <div class="tbl-scroll">
           <table>
             <thead><tr><th>Tank + apoio</th><th>Dano na box</th><th>Sobra</th><th>Hazard máx</th><th>Skills</th></tr></thead>
@@ -1852,7 +2076,9 @@
   </div>
   </template>
 
-  <button type="button" id="barra-veredito" aria-label="Veredito da aba aberta: toque para ir ao resumo"><span class="bv-rot"></span><span class="bv-val zero"></span></button>
+  <div id="barra-pe"><button type="button" id="barra-veredito" aria-label="Veredito da aba aberta: toque para ir ao resumo"><span class="bv-rot"></span><span class="bv-val zero"></span></button><span class="bv-hz" role="group" aria-label="Hazard" hidden><button type="button" data-bvhz="-1" aria-label="Diminuir o hazard">&minus;</button><b aria-live="polite"></b><button type="button" data-bvhz="1" aria-label="Aumentar o hazard">+</button></span></div>
+  <div id="barra-dano" hidden><span></span><button type="button">Próxima skill</button></div>
+  <dialog id="caca" aria-label="Modo caça"></dialog>
 </div>
 
 <script>
@@ -2236,6 +2462,7 @@
         }
       }
       var tr = document.createElement('tr');
+      tr.className = (b ? '' : 'sem-teto ') + (d && d.n > 0 ? '' : 'sem-cap');
       tr.innerHTML =
         '<td><span class="rar-tag r-' + r.id + '"><i></i>' + r.nome + '</span></td>' +
         '<td class="n">' + (b ? n0.format(b) : 'sem teto') + '</td>' +
@@ -2459,20 +2686,30 @@
   function atualizaBarra() {
     var b = el('barra-veredito');
     if (!b) { return; }
+    // v153.1.0: dica vazia nao ocupa linha no celular
+    Array.prototype.forEach.call(document.querySelectorAll('.campos-grid > .field > .hint, .row-grid > .field > .hint'), function (h) { h.classList.toggle('vazia', !h.textContent.trim()); });
     var semVeredito = abaAtual === 'cot' || abaAtual === 'hunts' || abaAtual === 'merito' || abaAtual === 'rel';
-    b.style.display = semVeredito ? 'none' : '';
+    el('barra-pe').style.display = semVeredito ? 'none' : '';
     if (semVeredito) { return; }
     var rot, origem;
     if (abaAtual === 'shiny') { rot = 'Lucro '; origem = el('s-lucro'); }
     else if (PREFIXO[abaAtual]) {
       var p = PREFIXO[abaAtual];
-      rot = el(p + '-veredito-tag').textContent + ' · '; origem = el(p + '-veredito');
+      rot = el(p + '-veredito-tag').textContent.replace(/ no hazard.*/, ''); origem = el(p + '-veredito');
     } else { rot = 'Saldo '; origem = el('h-saldo'); }
     var cls = ['up', 'down', 'zero'].filter(function (c) { return origem.classList.contains(c); })[0] || 'zero';
     b.querySelector('.bv-rot').textContent = rot;
     var v = b.querySelector('.bv-val');
-    v.textContent = origem.textContent;
+    v.textContent = origem.textContent.replace(/^Não fecha · f/, 'F');
     v.className = 'bv-val ' + cls;
+    // v153.1.0: nas hunts, o hazard muda daqui, sem subir ate os Parametros
+    var hz = b.parentNode.querySelector('.bv-hz'), ph = PREFIXO[abaAtual];
+    hz.hidden = !ph;
+    if (ph) {
+      var nh = Math.round(num(el(ph + '-hazard').value));
+      hz.querySelector('b').textContent = 'H' + nh;
+      hz.querySelector('[data-bvhz="-1"]').disabled = nh <= 0; hz.querySelector('[data-bvhz="1"]').disabled = nh >= 25;
+    }
   }
 
   // ---------- eventos ----------
@@ -2854,6 +3091,15 @@
     // Medalha: so quando o dummy foi lido sem ela. Runa: age so no monstro, o dummy nunca mostra.
     // v106: "Conta com": o que entrou na conta, logo abaixo do veredito. Cada item leva ao campo; o que espera
     // resposta fica ambar. Pega a suposicao esquecida (medalha de outra hunt, berry que ficou marcada).
+    var parIni = false;
+    function abrePar(abre) {
+      var sec = eld('par-linha').closest('section');
+      sec.classList.toggle('par-ab', abre);
+      if (abre && sec.classList.contains('fechado')) { alternaDobra(sec); }
+      eld('par-linha').setAttribute('aria-expanded', abre ? 'true' : 'false');
+      eld('par-linha').querySelector('.pl-m').textContent = abre ? 'Fechar' : 'Mudar';
+    }
+    eld('par-linha').addEventListener('click', function () { abrePar(this.getAttribute('aria-expanded') !== 'true'); });
     function contaCom(m) {
       var itens = [];
       var item = function (ir, txt, pend) {
@@ -2882,6 +3128,14 @@
       var obrig = POKES.filter(function (pk) { return pk.obriga && pk.papel !== 'apoio'; }).length;
       if (obrig) { item('obriga', obrig + ' precisa' + (obrig === 1 ? '' : 'm') + ' tankar'); }
       if (eld('cadeia').value === 'sim') { item('cadeia', eld('rotacao').value === '222' ? 'Encadear ligado (não vale no 2-2-2)' : 'Encadear ligado'); }
+      // v153.1.0: no celular os Parametros sao uma linha com o que esta valendo; hunt sem dano nasce com os campos abertos
+      if (!parIni) { parIni = true; if (!POKES.some(temDano)) { abrePar(true); } }
+      var pend = itens.filter(function (t) { return /pendente/.test(t) && !/data-ir="berry"/.test(t); }), limpo = function (t) { return t.replace(/<[^>]+>/g, ''); };
+      var nBer = comB.length, dum = itens.filter(function (t) { return /data-ir="dummy"/.test(t); }).map(limpo)[0];
+      eld('par-linha').classList.toggle('pend', pend.length > 0);
+      eld('par-linha').querySelector('.pl-t').innerHTML = '<b>H' + m.hz + ' · Runa ' + colRuna() + ' · ' + (medD > 0 ? 'medalha ' + n1.format(medD) + '%' : 'sem medalha') + '</b><small>' +
+        (pend.length ? pend.map(limpo).join(' · ') : [dum, eld('modo').value === 'minimo' ? 'skills no mínimo' : 'todas as skills'].concat(nBer ? [nBer + (nBer === 1 ? ' berry' : ' berries')] : [],
+          obrig ? [obrig + ' precisa' + (obrig === 1 ? '' : 'm') + ' tankar'] : []).join(' · ')) + '</small>';
       // v136.1.2: "Configuracoes" em cima, as opcoes numa linha abaixo
       eld('conta-com').innerHTML = itens.join('<span class="sep" aria-hidden="true"> · </span>');
     }
@@ -3036,6 +3290,7 @@
 
       eld('hazard-hint').textContent = m.hz === 0 ? 'Sem aumento.' : '+' + n0.format(m.aumento * 100) + '% de dano necessário' + (m.hz > HZ_REAL ? ' (estimado).' : '.');
       eld('precisa').textContent = dk(alvo);
+      eld('precisa-res').textContent = dk(alvo);
       // v99: so cita o que de fato entrou (a medalha pode estar esperando a resposta "testei com ou sem")
       var nRuna = colRuna();
       // v121.1.0: o H0 e o multiplicador (so leitura) viram a linha pequena embaixo do "Cada box precisa"
@@ -3103,7 +3358,7 @@
           : '';
         tr.className = (topo ? 'top1' : '') + (seqTxt ? ' tem-seq' : '');
         tr.innerHTML =
-          '<td class="quebra"><b>' + r.tank.nome + '</b> + ' + r.apoio.nome + '</td>' +
+          '<td class="quebra"><span class="so-cel dp-ic">' + iconeHtml(r.tank.nome) + iconeHtml(r.apoio.nome) + '</span><b>' + r.tank.nome + '</b> + ' + r.apoio.nome + '</td>' +
           '<td class="n">' + dk(r.real) + '</td>' +
           '<td class="n ' + (r.real >= alvo ? 'bom' : 'ruim') + '">' + (r.real >= alvo ? '+' : '') + dk(r.real - alvo) + '</td>' +
           '<td class="n">' + (r.hzMax >= 0 ? r.hzMax : '—') + '</td>' +
@@ -3200,13 +3455,14 @@
           }
         }
         var fechamNo = est.filter(function (x) { return x !== escolhido && !motivoEstilo(x, alvo, m.hz); }).map(function (x) { return x.nome; });
+        eld('saida').classList.toggle('so-info', !saida);
         saida += '<small>Sem mudar o elenco: ' + escolhido.nome + (typeof escolhido.teto === 'number' ? ' até o hazard ' + escolhido.teto : ' não fecha em nenhum hazard') +
           (fechamNo.length ? '. No ' + m.hz + ' fecha' + (fechamNo.length > 1 ? 'm ' : ' ') + fechamNo.join(', ').replace(/, ([^,]*)$/, ' e $1') : '') + '.</small>';
       }
       eld('saida').innerHTML = saida;
       eld('saida').hidden = !saida;
       eld('veredito-tag').textContent = escolhido.nome + ' no hazard ' + m.hz;
-      eld('veredito').textContent = vTxt;
+      eld('veredito').innerHTML = vTxt.replace(/^Não fecha · /, '<span class="so-pc">Não fecha · </span>');
       eld('veredito').className = 'big ' + vCls;
       eld('veredito-sub').textContent = vSub;
       eld('veredito-sub').hidden = !!(rEsc.topo && rEsc.topo.length);   // v152.1.0: a box mais apertada ja vem marcada na rotacao
@@ -3960,6 +4216,11 @@
         '<p class="fila-acao"><button type="button" class="mini-add" data-testar-fila>Pôr na tela</button> <span class="rot-nota" data-fila-msg></span></p>';
       return d;
     }
+    var cacaRots = [];
+    eld('rotacao-box').addEventListener('click', function (e) {
+      var b = e.target.closest ? e.target.closest('[data-caca]') : null, rot = b && cacaRots[+b.getAttribute('data-caca')];
+      if (rot) { abreCaca(rot.boxes, 'H' + num(eld('hazard').value), danoSk); }
+    });
     eld('rotacao-box').addEventListener('change', function (e) {
       var fb = e.target.getAttribute && e.target.getAttribute('data-fbox');
       if (fb === null || fb === undefined) { return; }
@@ -4198,7 +4459,9 @@
       // rotacoes postas na tela a partir de "Ver outras" (v64), recalculadas a cada mudanca
       var estilo = eld('rotacao').value;
       var naTela = (fixadas[estilo] || []).filter(function (s) { return s !== melhor.assin; });
-      function cabRot(tit, rot, botao) {
+      cacaRots = [];
+      function cabRot(tit, rot, botao, k) {
+        if (rot) { cacaRots[k] = rot; botao = '<button type="button" class="mini-add bt-caca" data-caca="' + k + '">Modo caça</button>' + (botao || ''); }
         var grip = ordem.length > 1 ? '<span class="rot-grip" aria-hidden="true" title="Arraste para mudar a ordem">&#10303;</span>' : '';
         return '<div class="rot-cab">' + grip + '<h3>' + tit + '</h3>' + (rot
           ? (rot.todas ? '<span class="pill ok">fecha</span><span class="folga-txt">folga ' + dk(rot.folga) + '</span>'
@@ -4220,7 +4483,7 @@
       }
       var iSug = ordem.indexOf(null);
       var cabSug = cabRot('Rotação ' + (iSug + 1) + ' · sugerida', melhor, setas(iSug) +
-        '<button type="button" class="mini-add" data-sugerida="' + (oculta ? 'mostrar">Expandir' : 'ocultar">Minimizar') + '</button>');
+        '<button type="button" class="mini-add" data-sugerida="' + (oculta ? 'mostrar">Expandir' : 'ocultar">Minimizar') + '</button>', iSug);
       var blkSug = document.createElement('div');
       blkSug.className = 'rot-blk' + (ordem.length > 1 ? ' movel' : '');
       blkSug.setAttribute('data-i', iSug);
@@ -4284,7 +4547,7 @@
         bloco.className = 'rot-blk' + (ordem.length > 1 ? ' movel' : '') + (ehFila ? ' blk-fila' : '');
         bloco.setAttribute('data-i', k);
         // v113: a fila testada tem nome proprio, em destaque, para nao se confundir com a sugerida
-        bloco.innerHTML = cabRot(ehFila ? '<span class="fila-selo">Fila testada</span> Rotação ' + (k + 1) : 'Rotação ' + (k + 1), rot, setas(k) + botaoTirar(s)) +
+        bloco.innerHTML = cabRot(ehFila ? '<span class="fila-selo">Fila testada</span> Rotação ' + (k + 1) : 'Rotação ' + (k + 1), rot, setas(k) + botaoTirar(s), k) +
           (rot ? '' : ehFila
             ? '<p class="rot-nota nivel nivel-erro">' + (ehBoxes ? 'Boxes ' : 'Fila ') + filaTxt + ': não dá para montar. ' + porQueFila(s, qtd) + '</p>'
             : '<p class="rot-nota">' + s + ': não dá mais para montar essa rotação (um pokémon saiu do elenco, mudou de nome ou de papel).</p>');
@@ -4536,7 +4799,31 @@
     }
     // v141.1.2: o botao "Limpar dano" do cartao so aparece editando o elenco (v141.1.4) e com algum dano digitado
     function temDano(pk) { return pk.skills.some(function (sk) { return sk.ruim !== undefined || String(sk.d === undefined || sk.d === null ? '' : sk.d) !== ''; }); }
+    // v153.1.0: no celular a edicao mostra um pokemon por vez (edUm), com anterior e proximo
+    var edUm = 0, edTam = 0;
+    function pintaEdNav() {
+      var nav = eld('ed-nav'), pe = eld('ed-pe'), n = POKES.length, pk = POKES[edUm];
+      nav.hidden = pe.hidden = !editando || !n;
+      if (nav.hidden) { return; }
+      var rev = function (p) { return p.skills.some(function (sk) { return !!estadoDano(sk); }); };
+      var marca = function (d) { return POKES.some(function (p, i) { return (i - edUm) * d > 0 && rev(p); }) ? ' rev' : ''; };
+      nav.innerHTML = '<button type="button" class="ed-seta' + marca(-1) + '" data-ed="-1"' + (edUm ? '' : ' disabled') + ' aria-label="Pokémon anterior' + (marca(-1) ? ' (há dano para revisar)' : '') + '">&lsaquo;</button>' +
+        '<span>' + iconeHtml(pk.nome) + '<span><b>' + pk.nome + '</b><small>' + (edUm + 1) + ' de ' + n + '</small></span></span>' +
+        '<button type="button" class="ed-seta' + marca(1) + '" data-ed="1"' + (edUm < n - 1 ? '' : ' disabled') + ' aria-label="Próximo pokémon' + (marca(1) ? ' (há dano para revisar)' : '') + '">&rsaquo;</button>';
+      pe.innerHTML = edUm < n - 1 ? '<button type="button" class="usar" data-ed="1">Próximo: ' + POKES[edUm + 1].nome + '</button>' : '<button type="button" class="usar" data-ed="fim">Concluir edição</button>';
+    }
+    [eld('ed-nav'), eld('ed-pe')].forEach(function (cx) {
+      cx.addEventListener('click', function (e) {
+        var b = e.target.closest ? e.target.closest('[data-ed]') : null, d = b && b.getAttribute('data-ed');
+        if (!b) { return; }
+        if (d === 'fim') { eld('editar').click(); }
+        else { edUm = Math.max(0, Math.min(POKES.length - 1, edUm + +d)); renderRoster(); }
+        if (cx === eld('ed-pe')) { eld('ed-nav').closest('section').scrollIntoView({ block: 'start' }); }
+      });
+    });
     function renderRoster() {
+      if (POKES.length > edTam && edTam) { edUm = POKES.length - 1; }
+      edTam = POKES.length; edUm = Math.max(0, Math.min(edUm, edTam - 1));
       marcaFator();
       if (cfg.editavel) {
         // v133.1.1: elenco cheio trava o "+ Pokemon" e o "Trazer da base"
@@ -4585,7 +4872,7 @@
         var semStunPk = pk.papel !== 'apoio' && !pk.skills.some(function (sk) { return sk.stun; });
         var linhas = pk.skills.map(function (sk, si) {
           var est = estadoDano(sk);
-          var dano = '<input type="text" inputmode="decimal" autocomplete="off" pattern="[0-9,]*" class="mini dano' + (est ? ' ' + est : '') + '" data-p="' + pi + '" data-s="' + si +
+          var dano = '<input type="text" inputmode="decimal" enterkeyhint="next" autocomplete="off" pattern="[0-9,]*" class="mini dano' + (est ? ' ' + est : '') + '" data-p="' + pi + '" data-s="' + si +
             '" value="' + esc(sk.ruim !== undefined ? sk.ruim : campoDano(sk.d)) + '" placeholder="' + (est === 'sem-dano' ? 'vazio' : 'dano') + '" aria-label="Dano de ' + sk.n + '"' +
             (est ? ' title="' + TITULO_DANO[est] + '"' : '') + '>';
           var bTxt = bonusSk(pk, sk);
@@ -4608,17 +4895,18 @@
             (cdSk(sk) ? '<span class="sk-cd" title="cooldown">cd ' + seg(num(sk.cd)) + '</span>' : '') + '</span>' + dano + avH + '</div>';
         }).join('');
         var card = document.createElement('div');
-        card.className = 'poke' + (pokeAberto(pk) ? '' : ' fechado');
+        card.className = 'poke' + (pokeAberto(pk) ? '' : ' fechado') + (editando && pi !== edUm ? ' ed-fora' : '');
         entraCard(pk, card);
         var total = '<span class="total" title="Kit inteiro, com os bônus de dano (medalha e Brute Berry)' + (Math.abs(fatorDe(pk) - 1) > 1e-9 ? '. ' + esc(tituloBonus(pk)) : '') + '">' + dk3(soma) + '</span>';
         card.innerHTML = '<div class="poke-cab">' + cab.replace('@TOTAL@', function () { return total; }) +
           '<button type="button" class="mini-add limpa-dano" data-acao="limpa-dano" data-p="' + pi + '"' + (editando && temDano(pk) ? '' : ' hidden') +
           ' title="Apaga os danos deste pokémon; as skills ficam" aria-label="Limpar os danos de ' + pk.nome + '">Limpar dano</button>' + (editando ? total : '') + '</div></div>' +
           (editando ? '<div class="base-sug" data-sug>' + sugestoesBase(pi) + '</div>' : '') +
-          pergBerry + (pokeAberto(pk) ? linhas : '') + (editando ? '<div class="poke-add"><button type="button" class="mini-add" data-acao="add-skill" data-p="' + pi + '"' + (pk.skills.length >= MAX_SKILLS ? ' disabled title="No máximo ' + MAX_SKILLS + ' skills por pokémon"' : '') + '>+ skill</button>' + (pk.skills.length >= MAX_SKILLS ? '' : doJogo(pk, pi)) + '</div>' : '');
+          pergBerry + (pokeAberto(pk) ? linhas : '') + (!editando && pokeAberto(pk) ? '<div class="poke-add so-cel"><button type="button" class="mini-add" data-acao="ed-poke" data-p="' + pi + '">Editar ' + pk.nome + '</button></div>' : '') + (editando ? '<div class="poke-add"><button type="button" class="mini-add" data-acao="add-skill" data-p="' + pi + '"' + (pk.skills.length >= MAX_SKILLS ? ' disabled title="No máximo ' + MAX_SKILLS + ' skills por pokémon"' : '') + '>+ skill</button>' + (pk.skills.length >= MAX_SKILLS ? '' : doJogo(pk, pi)) + '</div>' : '');
         tb.appendChild(card);
       });
       devolveFoco(tb, foco);
+      pintaEdNav();
       // v152.1.0: a pergunta unica da Brute Berry e o Abrir / Recolher todos
       var pend = berryPend(), bg = eld('berry-geral'), at = eld('abre-todos');
       if (!pend.length) { berryCada = false; }
@@ -4782,6 +5070,7 @@
         if (pokeAberto(pk)) { abreCascata(cardA); }
         return;
       }
+      if (acao === 'ed-poke') { edUm = pi; eld('editar').click(); eld('ed-nav').closest('section').scrollIntoView({ block: 'start' }); return; }
       if (acao === 'abre-skill') {
         var skA = pk.skills[+b.getAttribute('data-s')], abrS = b.getAttribute('aria-expanded') !== 'true';
         skAb.set(skA, abrS); b.setAttribute('aria-expanded', abrS); b.closest('.sk').classList.toggle('sk-ab', abrS);
@@ -4981,7 +5270,7 @@
       listaBase();
     }
     function fechaBase() { eld('base-lista').hidden = true; eld('base-busca').setAttribute('aria-expanded', 'false'); }
-    function fechaMenu() { eld('menu').hidden = true; eld('menu-bt').setAttribute('aria-expanded', 'false'); }
+    function fechaMenu() { ['menu', 'mais'].forEach(function (k) { eld(k).hidden = true; eld(k + '-bt').setAttribute('aria-expanded', 'false'); }); }
     function fechaPops() { fechaBase(); fechaMenu(); }
     // os itens so descem em cascata ao abrir (nao a cada letra digitada)
     function cascata(caixa) {
@@ -5022,6 +5311,24 @@
         if (abrir) { var p1 = eld('menu').querySelector('button'); if (p1) { p1.focus(); } }
       });
       eld('menu').addEventListener('click', function (e) { if (e.target.closest && e.target.closest('[data-troca]')) { fechaMenu(); } });
+      // v153.1.0: no celular, um menu so no titulo do Elenco (vale tambem sem entrar na edicao)
+      eld('mais-bt').addEventListener('click', function () {
+        var abrir = eld('mais').hidden;
+        fechaBase(); fechaMenu();
+        if (!abrir) { return; }
+        ['abre-todos', 'tira-berry', 'duplicar'].forEach(function (k) {
+          var o = eld(k), v = eld('mais').querySelector('[data-via="' + k + '"]');
+          v.hidden = o.hidden; v.disabled = o.disabled; v.textContent = o.textContent;
+        });
+        eld('mais').hidden = false; this.setAttribute('aria-expanded', 'true'); cascata(eld('mais')); eld('mais').scrollIntoView({ block: 'nearest' });
+      });
+      eld('mais').addEventListener('click', function (e) {
+        var b = e.target.closest ? e.target.closest('button') : null, via = b && b.getAttribute('data-via');
+        if (!b) { return; }
+        fechaMenu();
+        if (via) { eld(via).click(); }
+      });
+      eld('mais').addEventListener('keydown', function (e) { if (e.key === 'Escape') { e.preventDefault(); fechaMenu(); eld('mais-bt').focus(); } });
       eld('menu').addEventListener('keydown', function (e) {
         var itens = Array.prototype.slice.call(eld('menu').querySelectorAll('button:not(:disabled)')), i = itens.indexOf(document.activeElement);
         if (e.key === 'ArrowDown' || e.key === 'ArrowUp') {
@@ -5075,7 +5382,7 @@
         // (antes, depois de fechar uma aba de hunt, todo clique na pagina dava erro no console)
         if (!e.target.closest || !eld('acoes')) { return; }
         if (!e.target.closest('#' + cfg.pre + '-acoes .busca-base')) { fechaBase(); }
-        if (!e.target.closest('#' + cfg.pre + '-acoes .menu-aba')) { fechaMenu(); }
+        if (!e.target.closest('#' + cfg.pre + '-acoes .menu-aba, #' + cfg.pre + '-mais, #' + cfg.pre + '-mais-bt')) { fechaMenu(); }
       });
     }
 
@@ -5153,7 +5460,7 @@
       var r = b.getAttribute('data-med');
       // v152.1.0: a trava da sugestao: medalha em 0, danos lidos com ou sem?
       if (r === 'zero-sem' || r === 'zero-com' || r === 'zero-mudar') { gravaZero(r === 'zero-mudar' ? '' : r.slice(5)); }
-      if (r === 'zero-com' || r === 'zero-ir') { eld('medalhas').scrollIntoView({ block: 'center' }); eld('medalhas').focus({ preventScroll: true }); eld('medalhas').select(); }
+      if (r === 'zero-com' || r === 'zero-ir') { abrePar(true); eld('medalhas').scrollIntoView({ block: 'center' }); eld('medalhas').focus({ preventScroll: true }); eld('medalhas').select(); }
       if (/^zero-/.test(r)) { return; }
       if (r === 'x100') {
         eld('medalhas').value = Math.round(num(eld('medalhas').value) * 100 * 10) / 10;
@@ -5368,7 +5675,8 @@
   // 114 = rotacao "box por box" na tela ("boxes:A>B|B>C|...").
   // 145 = medalha 'outra' (lida com uma, hunt com outra); so quem usa isso exporta com esse numero.
   var VERSAO_EXPORT = 145;
-  function aplicaPacote(chave, pac) {
+  // v153.1.0: a conferencia do texto vem antes, sozinha: o painel mostra o resumo dela sem mudar nada
+  function conferePacote(pac) {
     if (!pac || typeof pac !== 'object' || !Array.isArray(pac.elenco) || !pac.config || typeof pac.config !== 'object') {
       return 'Esse texto não é uma aba exportada do Hagarmofis.';
     }
@@ -5391,6 +5699,40 @@
     if (pac.elenco.length > MAX_ELENCO) {
       return 'Esse elenco tem ' + pac.elenco.length + ' pokémons, e o máximo é ' + MAX_ELENCO + '. Peça para tirar ' + (pac.elenco.length - MAX_ELENCO) + ' e exportar de novo; nada foi mudado.';
     }
+    return '';
+  }
+  function limpaResumo(painel) {
+    painel.removeAttribute('data-lido');
+    var res = painel.querySelector('[data-troca-res]'); res.hidden = true; res.innerHTML = '';
+  }
+  function leTroca(vista) {
+    var painel = vista.querySelector('[data-troca-painel]'), msg = painel.querySelector('[data-troca-msg]'), res = painel.querySelector('[data-troca-res]');
+    var bruto = painel.querySelector('[data-troca-txt]').value.trim(), pac = null, erro;
+    try { pac = JSON.parse(bruto); } catch (e) { pac = null; }
+    if (pac && pac.hagarmofisBase) { erro = 'Esse arquivo é uma base de pokémons: use Importar base.'; }
+    else if (!pac) { erro = /^\{\s*"hagarmofis"/.test(bruto) ? 'O texto parece cortado (faltou o fim). Copie tudo de novo.' : 'Esse texto não é uma aba exportada do Hagarmofis.'; }
+    else {
+      erro = conferePacote(pac);
+      if (!erro && !pac.elenco.every(function (pk) { return pk && typeof pk.nome === 'string' && Array.isArray(pk.skills); })) { erro = 'O elenco desse texto está com defeito; nada foi mudado.'; }
+    }
+    limpaResumo(painel);
+    if (erro) { msg.textContent = erro; return null; }
+    msg.textContent = '';
+    var c = pac.config, rn = parseFloat(c.runa) || 0, runa = rn % 2 ? rn : rn / 2, md = parseFloat(c.medalhas) || 0, n = pac.elenco.length;
+    var est = { '33': '3-3', '222': '2-2-2', '4rot': '4 rotações', '5rot': '5 rotações' }[c.rotacao];
+    res.innerHTML = '<b>' + esc(limpaTexto(String(pac.aba || 'Aba importada'))) + '</b><p>' + [n + (n === 1 ? ' pokémon' : ' pokémons'), 'hazard ' + (parseInt(c.hazard, 10) || 0), 'Runa ' + runa,
+      md > 0 ? 'medalha ' + n1.format(md) + '%' : 'sem medalha', est].filter(Boolean).join(' · ') + '</p><ul>' +
+      pac.elenco.map(function (pk) { var nm = limpaTexto(pk.nome); return '<li>' + iconeHtml(nm) + '<span>' + esc(nm) + '</span></li>'; }).join('') + '</ul><button type="button" class="mini-add" data-troca="outro">Trocar arquivo</button>';
+    res.hidden = false;
+    painel.setAttribute('data-lido', '1');
+    var nova = painel.querySelector('[data-troca="aba-nova"]');
+    nova.disabled = abasSalvas.extras.length >= MAX_EXTRAS;
+    nova.title = nova.disabled ? 'Limite de ' + MAX_EXTRAS + ' abas abertas por você: feche uma, ou substitua esta' : '';
+    return pac;
+  }
+  function aplicaPacote(chave, pac) {
+    var errado = conferePacote(pac);
+    if (errado) { return errado; }
     var d = HUNTS[chave], antes, teste = [];
     try {
       antes = localStorage.getItem(d.chaveRoster);
@@ -5443,8 +5785,11 @@
     var painel = vista.querySelector('[data-troca-painel]'), txt = vista.querySelector('[data-troca-txt]');
     var dica = vista.querySelector('[data-troca-dica]'), msg = vista.querySelector('[data-troca-msg]');
     var acao = b.getAttribute('data-troca'), aplicar = vista.querySelector('[data-troca="aplicar"]');
-    function voltaAplicar() { aplicar.classList.remove('conf'); aplicar.textContent = painel.getAttribute('data-modo') === 'impb' ? 'Importar para a base' : 'Importar para esta aba'; }
+    function voltaAplicar() { aplicar.classList.remove('conf'); aplicar.textContent = painel.getAttribute('data-modo') === 'impb' ? 'Importar para a base' : 'Substituir esta aba'; }
     // v112: exportar e importar a base de pokemons (nao a aba): nome, papel, skills com stun, cd e "so finalizando"
+    // v153.1.0: a cada abertura, sem resumo; o quadro do Elenco recolhido abre para mostrar o painel
+    if (/^(im|ex)portar/.test(acao)) { limpaResumo(painel); var secT = painel.closest('.dobra'); if (secT && secT.classList.contains('fechado')) { alternaDobra(secT); } }
+    if (acao === 'outro') { limpaResumo(painel); txt.value = ''; msg.textContent = ''; return; }
     if (acao === 'fechar') { painel.hidden = true; return; }
     if (acao === 'exportar-base') {
       var lista = Object.keys(BASE).map(function (k) { return BASE[k]; }).sort(function (a, c) { return a.nome.localeCompare(c.nome, 'pt'); });
@@ -5486,16 +5831,28 @@
         (validos.length < vindos.length ? ' ' + (vindos.length - validos.length) + ' ignorado(s) por estarem incompletos.' : '');
       return;
     }
+    if (acao === 'aba-nova') {
+      var pacN = leTroca(vista);
+      if (!pacN || abasSalvas.extras.length >= MAX_EXTRAS) { return; }
+      var xN = { id: 'x' + abasSalvas.prox++, nome: limpaTexto(String(pacN.aba || '')).trim().slice(0, 24) || 'Importada' };
+      abasSalvas.extras.push(xN);
+      salvarAbas();
+      criarAbaHunt(huntExtra(xN));
+      atualizaMais();
+      var erroN = aplicaPacote(xN.id, pacN);   // grava e recarrega ja na aba nova
+      if (erroN) { apagarAba(xN.id); mostrar(chave); msg.textContent = erroN; }
+      return;
+    }
     if (acao === 'exportar') {
       painel.hidden = false; painel.setAttribute('data-modo', 'exp'); msg.textContent = '';
       txt.readOnly = true;
       txt.value = JSON.stringify(pacoteAba(chave));
-      dica.textContent = 'Copie este texto (ou baixe o arquivo) e mande para quem vai usar. Lá: Editar elenco → Aba e base → Importar aba → colar → Importar para esta aba.';
+      dica.textContent = 'Copie este texto (ou baixe o arquivo) e mande para quem vai usar. Lá: Importar aba → abrir o arquivo (ou colar) → Abrir em aba nova.';
       txt.focus(); txt.select();
     } else if (acao === 'importar') {
       painel.hidden = false; painel.setAttribute('data-modo', 'imp'); msg.textContent = '';
       txt.readOnly = false; txt.value = ''; voltaAplicar();
-      dica.textContent = 'Cole aqui o texto exportado (ou abra o arquivo). O elenco e a configuração desta aba serão substituídos; o nome da aba fica.';
+      dica.textContent = 'Abra o arquivo que você recebeu ou cole o texto dele aqui.';
       txt.focus();
     } else if (acao === 'copiar') {
       txt.focus(); txt.select();
@@ -5512,14 +5869,14 @@
     } else if (acao === 'aplicar') {
       // dois cliques: o primeiro pede confirmacao no proprio botao
       if (!b.classList.contains('conf')) {
-        b.classList.add('conf'); b.textContent = 'Substituir esta aba?';
+        b.classList.add('conf'); b.textContent = 'Apagar o elenco daqui e trocar?';
         setTimeout(voltaAplicar, 3000);
         return;
       }
       voltaAplicar();
       var pac;
       var bruto = txt.value.trim();
-      if (!bruto) { msg.textContent = 'Cole aqui o texto exportado (ou abra o arquivo) e toque de novo em Importar.'; return; }
+      if (!bruto) { msg.textContent = 'Cole aqui o texto exportado (ou abra o arquivo) para importar.'; return; }
       try { pac = JSON.parse(bruto); } catch (er) {
         // v101: comeca como um texto do Hagarmofis mas nao fecha: quase sempre a copia veio pela metade
         msg.textContent = /^\{\s*"hagarmofis"/.test(bruto)
@@ -5531,11 +5888,18 @@
       if (erro) { msg.textContent = erro; }
     }
   });
+  document.addEventListener('input', function (e) {
+    var t = e.target, painel = t.hasAttribute && t.hasAttribute('data-troca-txt') ? t.closest('[data-troca-painel]') : null;
+    if (painel && painel.getAttribute('data-modo') === 'imp' && t.value.trim()) { leTroca(t.closest('[role="tabpanel"]')); }
+  });
   document.addEventListener('change', function (e) {
     var arq = e.target;
     if (!arq.hasAttribute || !arq.hasAttribute('data-troca-arq') || !arq.files || !arq.files[0]) { return; }
     var vista = arq.closest('[role="tabpanel"]'), leitor = new FileReader();
-    leitor.onload = function () { vista.querySelector('[data-troca-txt]').value = String(leitor.result || ''); };
+    leitor.onload = function () {
+      vista.querySelector('[data-troca-txt]').value = String(leitor.result || '');
+      if (vista.querySelector('[data-troca-painel]').getAttribute('data-modo') === 'imp') { leTroca(vista); }
+    };
     leitor.readAsText(arq.files[0]);
     arq.value = '';
   });
@@ -6328,10 +6692,119 @@
     salvaModulos(vista); e.target.focus();
   });
 
+  // v153.1.0: celular: digitando um dano, uma barra acima do teclado leva ao campo seguinte (o teclado de numeros nao tem essa tecla)
+  var CEL = window.matchMedia ? window.matchMedia('(max-width: 600px)') : { matches: false };
+  (function () {
+    var bar = el('barra-dano'), campo = null, vv = window.visualViewport;
+    var lista = function () { return Array.prototype.filter.call(campo.closest('.elenco').querySelectorAll('input.dano'), function (i) { return i.offsetParent; }); };
+    function proxPoke() { var b = campo.closest('section').querySelector('.ed-pe [data-ed="1"]'); return b && b.offsetParent ? b : null; }
+    function onde() { bar.style.bottom = (vv ? Math.max(0, window.innerHeight - vv.height - vv.offsetTop) : 0) + 'px'; }
+    function mostra(c) {
+      campo = c;
+      bar.hidden = !c;
+      document.body.classList.toggle('digitando', !!c);
+      if (!c) { return; }
+      var l = lista(), i = l.indexOf(c), nome = c.closest('.poke').querySelector('input[data-campo="nome"], .nome'), daqui = Array.prototype.filter.call(c.closest('.poke').querySelectorAll('input.dano'), function (x) { return x.offsetParent; });
+      bar.firstChild.textContent = (nome ? nome.value || nome.textContent : '') + ' · ' + (daqui.indexOf(c) + 1) + ' de ' + daqui.length;
+      bar.lastChild.textContent = i < l.length - 1 ? 'Próxima skill' : proxPoke() ? 'Próximo pokémon' : 'Pronto';
+      onde();
+    }
+    function avanca() {
+      var l = lista(), n = l[l.indexOf(campo) + 1], b;
+      if (!n && (b = proxPoke())) {
+        var ros = campo.closest('.elenco');
+        b.click();
+        n = Array.prototype.filter.call(ros.querySelectorAll('input.dano'), function (i) { return i.offsetParent; })[0];
+      }
+      if (n) { n.focus(); n.select(); n.scrollIntoView({ block: 'center' }); } else { campo.blur(); mostra(null); }
+    }
+    document.addEventListener('focusin', function (e) { mostra(CEL.matches && e.target.matches && e.target.matches('.elenco input.dano') ? e.target : null); });
+    document.addEventListener('focusout', function () { setTimeout(function () { var a = document.activeElement; if (!a || !a.matches('.elenco input.dano')) { mostra(null); } }, 0); });
+    document.addEventListener('keydown', function (e) { if (e.key === 'Enter' && campo && e.target === campo) { e.preventDefault(); avanca(); } });
+    bar.addEventListener('pointerdown', function (e) { e.preventDefault(); });
+    bar.addEventListener('mousedown', function (e) { e.preventDefault(); });
+    bar.lastChild.addEventListener('click', function () { if (campo) { avanca(); } });
+    if (vv) { vv.addEventListener('resize', onde); vv.addEventListener('scroll', onde); }
+  })();
+
+  // v153.1.0: celular: lapis, copiar e x da aba viram um menu
+  function fechaMenuAba() { var m = el('menu-aba-cel'); if (m) { m.parentNode.removeChild(m); } }
+  function abreMenuAba(chave, bt) {
+    var ja = el('menu-aba-cel');
+    fechaMenuAba();
+    if (ja && ja.getAttribute('data-de') === chave) { return; }
+    var m = document.createElement('div'), r = bt.closest('.tabs').getBoundingClientRect(), cheio = abasSalvas.extras.length >= MAX_EXTRAS;
+    m.id = 'menu-aba-cel'; m.className = 'pop menu-lista cascata abrindo'; m.setAttribute('role', 'menu'); m.setAttribute('data-de', chave);
+    m.innerHTML = '<button type="button" role="menuitem" data-ma="ed" style="--i:0">Renomear e etiqueta</button><button type="button" role="menuitem" data-ma="dup" style="--i:1"' + (cheio ? ' disabled' : '') + '>Duplicar</button>' +
+      (extraDe(chave) ? '<button type="button" role="menuitem" data-ma="x" style="--i:2" class="perigo">Fechar esta hunt</button>' : '');
+    m.style.top = (r.bottom + window.scrollY + 6) + 'px';
+    document.body.appendChild(m);
+    m.addEventListener('click', function (e) {
+      var b = e.target.closest('button'), a = b && b.getAttribute('data-ma');
+      if (!b) { return; }
+      if (a === 'x' && !b.classList.contains('conf')) { b.classList.add('conf'); b.textContent = 'Apagar esta hunt e o elenco dela?'; return; }
+      fechaMenuAba();
+      if (a === 'ed') { abreEtiqueta(chave); } else if (a === 'dup') { duplicarAba(chave); } else { apagarAba(chave); }
+    });
+  }
+  document.addEventListener('pointerdown', function (e) { if (e.target.closest && !e.target.closest('#menu-aba-cel, .tab-op')) { fechaMenuAba(); } });
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape') { fechaMenuAba(); } });
+
+  // v153.1.0: modo caca: a rotacao em tela cheia, com letra grande. Todas as boxes na lista, cada uma numa cascata
+  // que abre pela seta; "Proxima box" fecha a atual e abre a seguinte. A tela fica acesa se o navegador deixar.
+  var cacaTrava = null, cacaAtual = 0;
+  function cacaAcesa() {
+    try { if (navigator.wakeLock) { navigator.wakeLock.request('screen').then(function (t) { if (el('caca').open) { cacaTrava = t; } else { t.release(); } }, function () { /* sem permissao */ }); } } catch (e) { /* o navegador nao tem */ }
+  }
+  function cacaBoxes() { return Array.prototype.slice.call(el('caca').querySelectorAll('.cc-box')); }
+  function cacaPoe(bx, abre) {
+    bx.classList.toggle('ab', abre);
+    var s = bx.querySelector('.dobra-bt'); s.setAttribute('aria-expanded', abre); s.setAttribute('aria-label', (abre ? 'Recolher' : 'Abrir') + ' a box');
+    if (abre) { abreCascata(bx.querySelector('.cc-corpo')); }
+    var todas = cacaBoxes().every(function (b) { return b.classList.contains('ab'); });
+    el('caca').querySelector('[data-cc="todas"]').textContent = todas ? 'Recolher todas' : 'Abrir todas';
+  }
+  function cacaVai(i) {
+    var bs = cacaBoxes(), todas = bs.every(function (b) { return b.classList.contains('ab'); });
+    cacaAtual = i;
+    bs.forEach(function (b, k) { b.classList.toggle('atual', k === i); if (!todas && b.classList.contains('ab') !== (k === i)) { cacaPoe(b, k === i); } });
+    el('caca').querySelector('[data-cc="prox"]').textContent = i < bs.length - 1 ? 'Próxima: box ' + (i + 2) : 'Recomeçar';
+    bs[i].scrollIntoView({ block: 'nearest', behavior: 'smooth' });
+  }
+  function abreCaca(boxes, hz, danoDe) {
+    var d = el('caca');
+    function poke(pk, arr, tanka) {
+      var ord = arr.filter(function (s) { return !s.stun; }).concat(arr.filter(function (s) { return !!s.stun; }));
+      return '<div class="cc-pk">' + iconeHtml(pk.nome) + '<div><b>' + esc(pk.nome) + '</b><small>' + (tanka ? 'tanka' : 'finaliza') + '</small>' + (ord.length ? '<ol>' + ord.map(function (s, k) {
+        var st = s.stun && tanka;
+        return '<li' + (st ? ' class="st"' : '') + '><i>' + (k + 1) + 'º</i><span>' + esc(s.n) + (st ? ' (stun)' : '') + '</span>' + (danoDe(s) > 0 ? '<small>' + dk(danoDe(s)) + '</small>' : '') + '</li>';
+      }).join('') + '</ol>' : '<p>não usa skill nesta box</p>') + '</div></div>';
+    }
+    d.innerHTML = '<div class="cc-topo"><b>' + boxes.length + ' boxes · ' + hz + '</b><button type="button" class="mini-add" data-cc="todas">Abrir todas</button><button type="button" class="mini-add" data-cc="sair">Sair</button></div>' +
+      '<div class="cc-lista">' + boxes.map(function (b, i) {
+        return '<section class="cc-box" data-b="' + i + '"><div class="cc-cab"><button type="button" class="dobra-bt" aria-expanded="false" aria-label="Abrir a box"></button><b class="cc-n">' + (i + 1) + '</b>' +
+          '<span class="cc-nomes">' + esc(b.tank.nome) + ' <i>+</i> ' + esc(b.apoio.nome) + '</span></div><div class="cc-corpo">' + poke(b.tank, b.usadasT, true) + poke(b.apoio, b.usadasA, false) + '</div></section>';
+      }).join('') + '</div><div class="cc-pe"><button type="button" class="usar" data-cc="prox"></button></div>';
+    if (d.showModal) { d.showModal(); } else { d.setAttribute('open', ''); }
+    d.querySelector('[data-cc="prox"]').focus();
+    cacaVai(0);
+    cacaAcesa();
+  }
+  el('caca').addEventListener('click', function (e) {
+    var t = e.target.closest ? e.target.closest('button') : null, a = t && t.getAttribute('data-cc'), bs = cacaBoxes();
+    if (!t) { return; }
+    if (a === 'sair') { if (this.close) { this.close(); } else { this.removeAttribute('open'); } }
+    else if (a === 'todas') { var ab = bs.some(function (b) { return !b.classList.contains('ab'); }); bs.forEach(function (b) { if (b.classList.contains('ab') !== ab) { cacaPoe(b, ab); } }); }
+    else if (a === 'prox') { cacaVai((cacaAtual + 1) % bs.length); }
+    else if (t.classList.contains('dobra-bt')) { var bx = t.closest('.cc-box'); cacaPoe(bx, !bx.classList.contains('ab')); }
+  });
+  el('caca').addEventListener('close', function () { if (cacaTrava) { cacaTrava.release(); cacaTrava = null; } });
+  document.addEventListener('visibilitychange', function () { if (document.visibilityState === 'visible' && el('caca').open) { cacaAcesa(); } });
+
   function criarAbaHunt(d) {
     var valores = { P: d.pre, K: d.chave, HAZARD: d.hazard };
     var html = el('tpl-hunt').innerHTML.replace(/@([A-Z0-9_]+)@/g, function (m, k) { return valores[k] !== undefined ? valores[k] : m; });
-    el('barra-veredito').insertAdjacentHTML('beforebegin', html);
+    el('barra-pe').insertAdjacentHTML('beforebegin', html);
     aplicaDobras(el('view-' + d.chave).parentNode);
     aplicaModulos(el('view-' + d.chave));
     // v136.1.2: os parametros nao ficam mais presos no alto (sem --par-h e sem o modo encolhido)
@@ -6344,7 +6817,8 @@
       '<span class="tab-grupo"' + (d.apos ? ' data-apos="' + d.apos + '"' : '') + '><button type="button" class="tab" role="tab" id="tab-' + d.chave + '" aria-selected="false" aria-controls="view-' + d.chave + '" title="' + DICA_ABA + '"><b></b><span class="tab-et" hidden></span><span class="tab-nota" hidden></span></button>' +
       '<button type="button" class="tab-ed" title="Nome, etiqueta e anotação da aba">' + ICONE_LAPIS + '</button>' +
       '<button type="button" class="tab-dup" id="tab-' + d.chave + '-duplicar" aria-label="Duplicar esta aba"><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="5" y="5" width="8.5" height="8.5" rx="1.5"/><path d="M3 10.5V4a1.5 1.5 0 0 1 1.5-1.5H11"/></svg></button>' +
-      (d.extra ? '<button type="button" class="tab-x" title="Fechar esta aba e apagar o elenco dela" aria-label="Fechar aba">&times;</button>' : '') + '</span>');
+      (d.extra ? '<button type="button" class="tab-x" title="Fechar esta aba e apagar o elenco dela" aria-label="Fechar aba">&times;</button>' : '') +
+      '<button type="button" class="tab-op so-cel" aria-haspopup="menu" aria-label="Opções desta aba">&#8943;</button></span>');
     var tab = el('tab-' + d.chave), grupo = tab.parentNode;
     tab.querySelector('b').textContent = nome;
     grupo.querySelector('.tab-ed').setAttribute('aria-label', 'Nome, etiqueta e anotação de ' + nome);
@@ -6355,6 +6829,7 @@
     grupo.querySelector('.tab-ed').addEventListener('click', function (e) { e.stopPropagation(); mostrar(d.chave); abreEtiqueta(d.chave); });
     // v136.1.0: duplicar direto no nome da aba
     grupo.querySelector('.tab-dup').addEventListener('click', function (e) { e.stopPropagation(); duplicarAba(d.chave); });
+    grupo.querySelector('.tab-op').addEventListener('click', function (e) { e.stopPropagation(); abreMenuAba(d.chave, this); });
     pintaEtiqueta(d.chave);
     var fechar = grupo.querySelector('.tab-x');
     if (fechar) {
@@ -6969,6 +7444,8 @@
     function atualiza() {
       var t = taxas(), S = filtrados(), A = soma(S, t);
       el('rel-per').textContent = janela().rot;
+      el('rel-perh').textContent = [R.f.ch, R.f.hunt].filter(Boolean).join(' · ') || 'Todas as hunts';
+      el('rel-perh').classList.toggle('on', !!(R.f.ch || R.f.hunt));
       atualizaPrecos(t);
       // resumo
       var big = el('rel-saldo');
@@ -7106,16 +7583,15 @@
             (ab ? '<tr><td class="det" colspan="7">' + detalhe(s, t) + '</td></tr>' : '');
         }).join('') + '</tbody></table></div>' +
         '<div class="rel-cards">' + LS.map(function (s) {
-          var d = new Date(s.ini * 1000), sd = saldoKK(s, t), mortes = mortesDe(s), id = s.ch + '|' + s.ini, sh = 0;
-          s.m.forEach(function (m) { if (/^shiny\s/i.test(m[0])) { sh += m[1]; } });
+          var varios = !R.f.ch && R.s.some(function (o) { return o.ch !== R.s[0].ch; });
+          var d = new Date(s.ini * 1000), sd = saldoKK(s, t), id = s.ch + '|' + s.ini;
           var nova = novas[id], ab = aberta === id;
           return '<div class="rel-card' + (nova ? ' nova' : '') + (ab ? ' aberta' : '') + '">' +
             '<span><b>' + SEM[d.getDay()] + ' ' + (d.getFullYear() === anoAgora ? dm(d) : dmy(d)) + '</b> · ' + d2(d.getHours()) + ':' + d2(d.getMinutes()) +
-            (nova ? '<span class="rel-nova">NOVA</span>' : '') + '</span><span class="mu">' + esc(s.ch) + '</span>' +
-            '<span>' + esc(s.h) + ' · ' + tempo(s.dur) + '</span><span class="' + cor(sd) + '"><b>' + brl.format(sd * t.kkBRL) + '</b></span>' +
-            '<span class="mu">' + n0.format(mortes) + ' mortes' + (sh ? ' · ' + n0.format(sh) + (sh === 1 ? ' shiny' : ' shinies') : '') + '</span>' +
+            (nova ? '<span class="rel-nova">NOVA</span>' : '') + '</span><span class="' + cor(sd) + '"><b>' + brl.format(sd * t.kkBRL) + '</b></span>' +
+            '<span class="mu">' + esc(s.h) + ' · ' + tempo(s.dur) + (varios ? ' · ' + esc(s.ch) : '') + '</span>' +
             '<span class="mu">' + (s.dur ? brl.format(sd / (s.dur / 3600) * t.kkBRL) + '/h' : '—') + '</span>' +
-            '<span class="mu">potions' + notaV(s, id) + '</span><span class="mu">' + potH(s) + '/h</span>' + setaSessao(id, ab) + '</div>' +
+            '<span class="mu nt">' + notaV(s, id) + '</span>' + setaSessao(id, ab) + '</div>' +
             (ab ? detalhe(s, t) : '');
         }).join('') + '</div>' +
         verTodos('sessoes', S.length) + (tudo.sessoes && S.length > MAX_LINHAS ? vazio('Mostrando as ' + MAX_LINHAS + ' mais recentes de ' + n0.format(S.length) + '.') : '');
@@ -7144,12 +7620,13 @@
     }
     // detalhe de uma sessao: o saldo dela, mortes e drops, e o apagar (que pede o segundo toque)
     function detalhe(s, t) {
-      var ext = extraKK(s, t), temZero = s.i.some(function (it) { return !(it[2] > 0); }), sd = saldoKK(s, t), id = s.ch + '|' + s.ini;
+      var ext = extraKK(s, t), temZero = s.i.some(function (it) { return !(it[2] > 0); }), sd = saldoKK(s, t), id = s.ch + '|' + s.ini, shinies = 0;
+      s.m.forEach(function (m) { if (/^shiny\s/i.test(m[0])) { shinies += m[1]; } });
       var h = '<div class="rel-det"><div><h3>Saldo</h3>' +
         linha('Loot do jogo', '', s.loot / GOLD_KK, t) + (temZero ? linha('Itens com o seu preço', '', ext, t) : '') +
         linha('Potions', '', s.gasto / GOLD_KK, t, '', s.gasto > 0 ? '−' : '') +
         (conta(s, 'b') ? linha('Boost', '', boostKK(s, t), t, '', '−') : '') + (conta(s, 'y') ? linha('Prey', '', preyKK(s, t), t, '', '−') : '') + linha('Saldo', '', sd, t, 'total') +
-        linhaTxt('XP', '', abrev(s.xp)) + '<div class="rel-desc"><span>Descontar nesta:</span>' +
+        linhaTxt('XP', '', abrev(s.xp)) + '<div class="so-cel">' + linhaTxt('Potions por hora', '', potH(s)) + linhaTxt('Mortes', shinies ? n0.format(shinies) + (shinies === 1 ? ' shiny' : ' shinies') : '', n0.format(mortesDe(s))) + '</div>' + '<div class="rel-desc"><span>Descontar nesta:</span>' +
         [['b', 'Boost'], ['y', 'Prey']].map(function (c) {
           return '<button type="button" class="rel-chip" data-custo-s="' + c[0] + '" data-id="' + esc(id) + '" aria-pressed="' + conta(s, c[0]) + '">' + c[1] + '</button>';
         }).join('') + '</div></div><div><h3>Mortes</h3>' +
@@ -7299,7 +7776,7 @@
           var d = new Date(x.g.s.ini * 1000), p = M[x.k] > 0 ? Math.round((x.g[x.k] - M[x.k]) / M[x.k] * 100) : 0;
           return '<button type="button" class="rel-top" data-ses="' + esc(x.g.id) + '"><span class="t">' + x.t + '</span><span class="v">' + x.v(x.g[x.k]) + ' <small>' + x.u + '</small></span>' +
             (p ? '<span class="rel-dif ' + (p > 0 === !x.menos ? 'up' : 'down') + '">' + (p > 0 ? '▲ ' : '▼ ') + Math.abs(p) + '% ' + (p > 0 ? 'acima' : 'abaixo') + ' da sua média</span>' : '<span class="rel-dif">na sua média</span>') +
-            '<span class="d">' + SEM[d.getDay()] + ' ' + dm(d) + ' ' + d2(d.getHours()) + ':' + d2(d.getMinutes()) + ' · ' + tempo(x.g.s.dur) + (R.f.ch ? '' : ' · ' + esc(x.g.s.ch)) + '</span>' + notaV(x.g.s, x.g.id) + '</button>';
+            '<span class="d">' + SEM[d.getDay()] + ' ' + dm(d) + ' ' + d2(d.getHours()) + ':' + d2(d.getMinutes()) + ' · ' + tempo(x.g.s.dur) + (R.f.ch ? '' : '<span class="so-pc"> · ' + esc(x.g.s.ch) + '</span>') + '</span>' + notaV(x.g.s, x.g.id) + '</button>';
         }).join('') + '</div>' +
         '<p class="rel-eixo">Saldo por hora. Cada ponto é uma sessão: quanto mais alto e à esquerda, melhor. As linhas são a sua média.</p>' +
         '<div class="rel-plot"><div class="rel-py">' + eixoY(exY, reais) + '</div><div class="rel-pa">' + grade(exY) +
@@ -7422,6 +7899,10 @@
         R.f.ate = iso(h); R.f.de = iso(new Date(h.getFullYear(), h.getMonth(), h.getDate() - 29));
       }
       salva(); controles(); atualiza();
+    });
+    el('rel-filtrar').addEventListener('click', function () {
+      var ab = el('rel-barrec').classList.toggle('f-ab');
+      this.setAttribute('aria-expanded', ab); this.textContent = ab ? 'Fechar' : 'Filtrar';
     });
     el('rel-ant').addEventListener('click', function () { off--; controles(); atualiza(); });
     el('rel-prox').addEventListener('click', function () { if (off < 0) { off++; } controles(); atualiza(); });
@@ -7643,6 +8124,10 @@
     var alvo = abaAtual === 'hunt' ? 'h-saldo' : abaAtual === 'shiny' ? 's-lucro' : PREFIXO[abaAtual] + '-veredito';
     var sec = el(alvo) && el(alvo).closest('section');
     if (sec) { sec.scrollIntoView({ block: 'start' }); }
+  });
+  el('barra-pe').addEventListener('click', function (e) {
+    var b = e.target.closest ? e.target.closest('[data-bvhz]') : null, p = PREFIXO[abaAtual];
+    if (b && p) { document.querySelector('.passo[data-alvo="' + p + '-hazard"][data-passo="' + b.getAttribute('data-bvhz') + '"]').click(); }
   });
   el('tab-hunts').addEventListener('click', abrirHunts);
   ['hunt', 'shiny', 'cot', 'merito', 'rel'].forEach(function (v) {
