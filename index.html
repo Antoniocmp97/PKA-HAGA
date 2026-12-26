@@ -106,7 +106,7 @@
   h1 { font-size: 20px; font-weight: 700; letter-spacing: -.01em; margin: 0; }
   /* v119.1.0: as cotacoes tem aba propria. No topo, a faixa com o valor de agora; embaixo, os campos */
   .faixa-cot { display: flex; flex-wrap: wrap; align-items: stretch; border-bottom: 1px solid var(--line-soft); }
-  .rate { flex: 1 1 140px; display: flex; flex-direction: column; gap: 2px; padding: 9px 14px; border-right: 1px solid var(--line-soft); }
+  .rate { flex: 1 1 124px; display: flex; flex-direction: column; gap: 2px; padding: 9px 14px; border-right: 1px solid var(--line-soft); }
   .rate .rt { font-size: 10px; letter-spacing: .1em; text-transform: uppercase; color: var(--muted); }
   .rate b { font-family: "IBM Plex Mono", ui-monospace, monospace; font-size: 13.5px; font-weight: 500; color: var(--ink); font-variant-numeric: tabular-nums; }
   .cot-dica { margin: 0; padding: 12px 16px 0; font-size: 12.5px; line-height: 1.5; color: var(--ink-2); }
@@ -141,6 +141,17 @@
   .mer-busca .mer-nome { width: 100%; }
   @media (max-width: 600px) { .mer-barra { margin-bottom: 14px; } .mer-row .row-head { flex-wrap: wrap; } .mer-busca.busca-base { flex: 1 1 calc(100% - 50px); } .mer-row .row-sum { margin-left: 0; margin-right: auto; } }
   .mer-row:focus-within { position: relative; z-index: 5; }
+  .mer-tres { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; margin: 0 16px 10px; } .mer-tres[hidden], .mer-soma[hidden] { display: none; }
+  .mer-tres div { padding: 8px 10px; background: var(--surface-2); border: 1px solid var(--line-soft); border-radius: 8px; min-width: 0; }
+  .mer-tres span, .mer-tres small { display: block; font-size: 12px; color: var(--ink-2); overflow-wrap: anywhere; } .mer-tres small { font-size: 11px; }
+  .mer-tres b { display: block; font-family: "Archivo", sans-serif; font-size: 20px; line-height: 1.3; color: var(--ink); } .mer-tres b.up { color: var(--pos); } .mer-tres b.ambar { color: var(--gold); }
+  .mer-soma { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: 0 16px 14px; font-size: 13px; } .mer-soma span { margin-right: auto; }
+  .sh-row:focus-within { position: relative; z-index: 5; } .sh-rar { flex: 0 1 150px; }
+  @media (max-width: 600px) { .sh-row .mer-busca.busca-base { flex: 1 1 calc(100% - 50px); } .mer-tres { margin-top: 12px; } }
+  #view-cot .field[hidden] { display: none !important; } .bst-lin[hidden] { display: none; }
+  .bst-lin { gap: 8px 16px; } .bst { display: inline-flex; align-items: center; gap: 8px; } .bst .rel-por { flex: 0 0 auto; } .bst .rel-por button { min-width: 48px; }
+  @media (max-width: 600px) { .bst-lin.rel-desc { gap: 6px 10px; } .bst.bst { gap: 6px; } .bst .rel-por button { min-width: 39px; } }
+  .bst-lin .rel-link { padding: 0; background: none; border: 0; color: var(--gold); font: inherit; text-decoration: underline; cursor: pointer; }
   .mer-custo { display: block; margin-top: 6px; }
   .mer-nome { flex: 1 1 0; min-width: 0; box-sizing: border-box; padding: 6px 10px; background: var(--surface-2); border: 1px solid var(--line);
     border-radius: 7px; color: var(--ink); font-family: "IBM Plex Sans", system-ui, sans-serif; font-size: 14.5px; font-weight: 600; }
@@ -588,7 +599,12 @@
     header.topo .tab b { font-size: 13px; letter-spacing: .04em; }
     header.topo .btn-topo { letter-spacing: .03em; }
   }
-  @media (max-width: 1180px) and (min-width: 1021px) { #mod-restaurar .bt-txt { display: none; } }
+  @media (min-width: 1021px) { #mod-restaurar .bt-txt, #abrir-busca .bt-txt { display: none; } #mod-restaurar { padding: 4px 9px; } }
+  /* v168.1.0: entrou a aba Inicio: um pouco mais juntas para caber numa linha */
+  @media (min-width: 1181px) { header.topo { gap: 12px 8px; } header.topo .tabs { gap: 2px 0; } header.topo .tab { padding: 8px 8px !important; } header.topo .tab b { font-size: 14px !important; letter-spacing: .04em !important; } }
+  @media (max-width: 1060px) and (min-width: 1021px) { header.topo .tabs .tab { padding: 8px 3px !important; } }
+  @media (min-width: 1021px) { #limpar-config { min-width: 0 !important; padding: 5px 9px !important; } .acoes-topo { gap: 2px !important; } }
+  @media (max-width: 1180px) and (min-width: 1021px) { header.topo .tab { padding: 8px 6px !important; } header.topo .tab b { letter-spacing: .01em !important; } }
   @media (max-width: 1180px) and (min-width: 1021px) { .marca { display: grid; grid-template-columns: auto auto 1fr; column-gap: 8px; row-gap: 1px; } .marca-ic { grid-row: 1 / 3; } .marca h1 { grid-column: 2 / 4; line-height: 1.1; } .marca .selo { grid-column: 2; grid-row: 2; justify-self: start; } .marca .salvo { grid-column: 3; grid-row: 2; } }
   header.topo .tab { position: relative; padding: 8px 10px; background: transparent; border: 0; border-radius: 0; }
   header.topo .tab b { font-size: 14.5px; font-weight: 600; letter-spacing: .07em; text-transform: uppercase; color: var(--ink); transition: color .15s; }  /* v136.1.1: caixa alta */  /* v135.1.2: maior; v135.1.3: branco */
@@ -650,6 +666,13 @@
   .tab-mais.tem-txt { padding: 8px 14px; font-size: 13px; }
   .hunts-vazio { padding: 28px 20px; text-align: center; }
   /* v158.1.0: "Todas": um cartao por hunt, com o resultado e o que ela rendeu nos Relatorios */
+  .ini-c .ini-t, .ini-av .ini-t { font-family: "Archivo", sans-serif; font-size: 12px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--ink); }
+  .ini-c .hc-v { display: flex; align-items: center; gap: 8px; min-height: 34px; color: var(--ink); overflow-wrap: anywhere; } .ini-c .hc-v.up { color: var(--pos); } .ini-c .hc-v.down { color: var(--neg); } .ini-c .hc-v.ambar { color: var(--gold); }
+  .ini-b { height: 8px; margin: 6px 0; border-radius: 4px; background: var(--surface-2); overflow: hidden; } .ini-b i { display: block; height: 100%; background: var(--pos); }
+  .ini-av { box-sizing: border-box; cursor: default; } .ini-av > div { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 7px 0; border-top: 1px solid var(--line-soft); font-size: 13px; } .ini-av > .ini-t + div { border-top: 0; }
+  .busca-geral { width: min(520px, calc(100vw - 24px)); padding: 12px; margin-top: 12vh; } .busca-geral .base-lista { position: static; margin-top: 8px; padding: 0; border: 0; box-shadow: none; max-height: min(56vh, 420px); } .busca-geral .busca-in { font-size: 16px; min-height: 44px; }
+  .busca-geral .base-usar small { padding-left: 34px; } .base-usar small.sf.sf { padding-left: 0; }
+  .busca-geral .busca-base::before, .busca-geral .busca-base::after { top: 22px; }
   .hunts-todas { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 330px), 1fr)); gap: 14px; }
   .hc { display: flex; flex-direction: column; justify-content: flex-start; width: 100%; padding: 14px 16px; background: var(--surface); border: 1px solid var(--line); border-radius: 12px; color: var(--ink); font-family: "IBM Plex Sans", sans-serif; font-size: 12.5px; line-height: 1.45; text-align: left; cursor: pointer; }
   .hc:hover { border-color: var(--accent); }
@@ -1673,19 +1696,21 @@
 <body>
 <div class="wrap">
   <header class="topo">
-    <div class="marca"><img class="marca-ic" src="data:image/png;base64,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" alt="" width="48" height="48"><h1>Hagarmofis</h1> <span class="selo">v167.1.0</span><span class="salvo" id="salvo" role="status" aria-live="polite"><span class="gira" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span><svg class="ok-ic" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3.2 3.2L13 4.8"/></svg><span class="txt"></span></span></div>
+    <div class="marca"><img class="marca-ic" src="data:image/png;base64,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" alt="" width="48" height="48"><h1>Hagarmofis</h1> <span class="selo">v168.1.0</span><span class="salvo" id="salvo" role="status" aria-live="polite"><span class="gira" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span><svg class="ok-ic" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3.2 3.2L13 4.8"/></svg><span class="txt"></span></span></div>
     <!-- v139.1.0: no celular (ate 720 px) abas e botoes viram um menu que abre pelo botao de tres riscos -->
     <button type="button" class="btn-menu" id="btn-menu" aria-label="Abrir o menu" aria-expanded="false" aria-controls="menu-topo"><span class="menu-atual" id="menu-atual"></span><span class="menu-ic" aria-hidden="true"><i></i><i></i><i></i></span></button>
     <div class="menu-topo" id="menu-topo">
     <div class="tabs" role="tablist">
       <button type="button" class="tab" role="tab" id="tab-hunt" hidden aria-selected="true" aria-controls="view-hunt" title="O que a sessão consome por hora e o que o loot devolve sozinho"><b>Custo da hunt</b></button>
+      <button type="button" class="tab" role="tab" id="tab-ini" aria-selected="false" aria-controls="view-ini" title="Resumo: melhor hunt, meta da semana, pedra mais perto e avisos"><b>Início</b></button>
       <button type="button" class="tab" role="tab" id="tab-shiny" aria-selected="false" aria-controls="view-shiny" title="O que cada captura custou em balls, sem depender de horas"><b>Custo do shiny</b></button>
-      <button type="button" class="tab" role="tab" id="tab-cot" aria-selected="false" aria-controls="view-cot" title="Quanto valem KK, Diamond, ball, prey, boost e Brute Berry: valem para todas as abas e para o conversor"><b>Cotações</b></button>
+      <button type="button" class="tab" role="tab" id="tab-cot" aria-selected="false" aria-controls="view-cot" title="Quanto valem KK, Diamond, ball, prey, boosts e Brute Berry: valem para todas as abas e para o conversor"><b>Cotações</b></button>
       <button type="button" class="tab" role="tab" id="tab-merito" aria-selected="false" aria-controls="view-merito" title="Quantas Sealed faltam para fechar o mérito de 12.000 megas de cada pedra"><b>Mérito</b></button>
       <button type="button" class="tab" role="tab" id="tab-rel" aria-selected="false" aria-controls="view-rel" title="Relatórios do Hunt Analyzer do jogo: dinheiro, mortes, XP e drops por semana, mês, ano ou intervalo"><b>Relatórios</b></button>
       <button type="button" class="tab" role="tab" id="tab-hunts" aria-selected="false" title="Os elencos montados: duplas, rotação e hazard de cada hunt"><b>Hunts<span class="tab-cont" id="hunts-cont">0</span></b></button>
     </div>
     <div class="acoes-topo" role="group" aria-label="Configuração das abas de hunt">
+      <button type="button" class="btn-topo btn-conv" id="abrir-busca" aria-label="Buscar no site" title="Buscar no site (Ctrl + K)"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5"/></svg><span class="bt-txt bt-menu-txt">Buscar</span></button>
       <button type="button" class="btn-topo btn-conv" id="abrir-conversor" aria-label="Conversor de KK, Diamond e reais" title="Conversor: KK, Diamond e reais"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 4 3 8l4 4"/><path d="M3 8h13"/><path d="m17 12 4 4-4 4"/><path d="M21 16H8"/></svg><span class="bt-txt bt-menu-txt">Conversor</span></button>
       <button type="button" class="btn-topo btn-conv" id="abrir-copia" aria-label="Cópia de segurança" title="Cópia de segurança: baixar ou restaurar tudo"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v11"/><path d="m8 10 4 4 4-4"/><path d="M4 17v3h16v-3"/></svg><span class="bt-txt bt-menu-txt">Cópia</span></button>
       <button type="button" class="btn-topo" id="mod-restaurar" title="Voltar os quadros de todas as abas ao lugar padrão" aria-label="Restaurar os quadros ao lugar padrão"><svg class="bt-ico" viewBox="0 0 24 24" width="15" height="15" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg><span class="bt-txt">Restaurar</span></button>
@@ -1702,6 +1727,9 @@
       <button type="button" class="tab-mais tem-txt" id="nova-hunt" title="Abrir outra aba de hunt, com os mesmos cálculos">+ Nova hunt</button>
     </div>
   </nav>
+  <!-- v168.1.0: inicio (resumo das outras abas) e busca geral -->
+  <div id="view-ini" role="tabpanel" aria-labelledby="tab-ini" hidden><div class="hunts-todas" id="ini"></div></div>
+  <dialog class="conversor busca-geral" id="busca-geral" aria-label="Buscar no site"><div class="bg-lin" data-i="0"><div class="busca-base"><input type="text" class="busca-in" id="bg-in" autocomplete="off" spellcheck="false" placeholder="Hunt, pokémon, pedra, cotação…" aria-label="Buscar no site" role="combobox" aria-expanded="false" aria-autocomplete="list" aria-controls="bg-lista"><div class="pop base-lista" id="bg-lista" role="listbox" aria-label="Resultados" hidden></div></div></div></dialog>
   <div id="view-hunts" role="tabpanel" aria-labelledby="tab-hunts" hidden>
     <div class="hunts-todas" id="hunts-todas"></div>
     <section class="panel hunts-vazio" id="hunts-vazio">
@@ -1751,21 +1779,36 @@
       <span class="rate"><span class="rt">1 Diamond</span><b id="r-dd">274k · R$ 0,69</b></span>
       <span class="rate"><span class="rt">1 Pokéball</span><b id="r-ball">0,04 DD</b></span>
       <span class="rate"><span class="rt">1 Prey</span><b id="r-prey">0,33 DD</b></span>
-      <span class="rate"><span class="rt">Boost 200%</span><b id="r-boost">3 KK / 2h</b></span>
+      <span class="rate"><span class="rt">Boost Shiny</span><b id="r-boost">3 KK / 2h</b></span>
+      <span class="rate"><span class="rt">Boost XP</span><b id="r-xp">sem preço</b></span>
       <span class="rate"><span class="rt">Brute Berry</span><b id="r-berry">1 KK / 1h</b></span>
     </div>
   </section>
   <section class="cotacoes panel" data-mod="mudar">
     <h2><span>Mudar as cotações</span></h2>
+    <div class="rel-desc bst-lin" data-bst></div>
+    <select id="p-boost-h" hidden aria-hidden="true" tabindex="-1"><option value="1">1</option><option value="2" selected>2</option></select><select id="p-xp-h" hidden aria-hidden="true" tabindex="-1"><option value="1">1</option><option value="2" selected>2</option></select>
     <p class="cot-dica">Valem para todas as abas: o custo da hunt, o custo do shiny, a Brute Berry das hunts e o conversor. Mudou o mercado, mude aqui; elas ficam salvas neste navegador.</p>
     <div class="panel-body campos-grid">
       <div class="field"><label for="p-kk">1 KK em reais</label><div class="input-wrap"><input type="number" id="p-kk" value="2.50" min="0" step="0.05"><span class="unit">R$</span></div><p class="hint">&nbsp;</p></div>
       <div class="field"><label for="p-ddgold">Diamond em gold</label><div class="input-wrap"><input type="number" id="p-ddgold" value="274" min="1" step="1"><span class="unit">k</span></div><p class="hint">&nbsp;</p></div>
       <div class="field"><label for="p-ddcash">Diamond em reais</label><div class="input-wrap"><input type="number" id="p-ddcash" value="0.70" min="0" step="0.01"><span class="unit">R$</span></div><p class="hint">&nbsp;</p></div>
-      <div class="field"><label for="p-boost">Boost 200% (2h)</label>
+      <div class="field"><label for="p-boost">Boost Shiny Charm de 2h</label>
         <div class="input-wrap tem-sel"><input type="number" id="p-boost" value="3" min="0" step="0.5">
-          <select class="unit-sel" id="p-boost-un" aria-label="Moeda do boost"><option value="kk" selected>KK</option><option value="dd">DD</option><option value="brl">R$</option></select></div>
+          <select class="unit-sel" id="p-boost-un" aria-label="Moeda do Boost Shiny Charm de 2h"><option value="kk" selected>KK</option><option value="dd">DD</option><option value="brl">R$</option></select></div>
         <p class="hint" id="p-boost-hint">&nbsp;</p></div>
+      <div class="field"><label for="p-boost1">Boost Shiny Charm de 1h</label>
+        <div class="input-wrap tem-sel"><input type="number" id="p-boost1" value="1.5" min="0" step="0.5">
+          <select class="unit-sel" id="p-boost1-un" aria-label="Moeda do Boost Shiny Charm de 1h"><option value="kk" selected>KK</option><option value="dd">DD</option><option value="brl">R$</option></select></div>
+        <p class="hint" id="p-boost1-hint">&nbsp;</p></div>
+      <div class="field"><label for="p-xp">Boost de XP de 2h</label>
+        <div class="input-wrap tem-sel"><input type="number" id="p-xp" value="0" min="0" step="0.5">
+          <select class="unit-sel" id="p-xp-un" aria-label="Moeda do Boost de XP de 2h"><option value="kk" selected>KK</option><option value="dd">DD</option><option value="brl">R$</option></select></div>
+        <p class="hint" id="p-xp-hint">&nbsp;</p></div>
+      <div class="field"><label for="p-xp1">Boost de XP de 1h</label>
+        <div class="input-wrap tem-sel"><input type="number" id="p-xp1" value="0" min="0" step="0.5">
+          <select class="unit-sel" id="p-xp1-un" aria-label="Moeda do Boost de XP de 1h"><option value="kk" selected>KK</option><option value="dd">DD</option><option value="brl">R$</option></select></div>
+        <p class="hint" id="p-xp1-hint">&nbsp;</p></div>
       <div class="field"><label for="p-berry">Brute Berry (1h, um pokémon)</label>
         <div class="input-wrap"><input type="number" id="p-berry" value="1" min="0" step="0.1"><span class="unit">KK</span></div>
         <p class="hint">Só se compra com KK.</p></div>
@@ -1938,9 +1981,10 @@
             <h2><span>Conta do saldo</span></h2>
             <div class="rel-desc" id="rel-desc" title="O jogo só conta potions. Os preços vêm da aba Cotações; no detalhe de cada sessão dá para mudar só nela.">
               <span>Descontar do saldo:</span>
-              <button type="button" class="rel-chip" data-custo="b" aria-pressed="false">Boost</button>
+              <button type="button" class="rel-chip" data-custo="b" aria-pressed="false" title="Shiny Charm e XP, sempre juntos">Boosts</button>
               <button type="button" class="rel-chip" data-custo="y" aria-pressed="false">Prey</button>
             </div>
+            <div class="rel-desc bst-lin" id="rel-bst" data-bst hidden></div>
             <details class="rel-sub rel-conta" id="rel-conta" hidden>
               <summary><span class="dobra-bt" title="Abrir ou recolher"></span><span>Ver a conta</span><span></span></summary>
               <div class="lines" id="rel-linhas"></div>
@@ -1993,7 +2037,7 @@
               <span><i style="background:var(--bar-prey)"></i>Preys</span>
               <span><i style="background:var(--bar-berry)"></i>Brute Berry</span>
             </div>
-            <div class="line"><span class="k">Boost 200%<small id="h-d-boost">0 blocos de 2h</small></span><span class="v" id="h-boost">0 KK<small>R$ 0,00</small></span></div>
+            <div class="line"><span class="k">Boost Shiny<small id="h-d-boost">0 blocos de 2h</small></span><span class="v" id="h-boost">0 KK<small>R$ 0,00</small></span></div>
             <div class="line"><span class="k">Pokéballs<small id="h-d-balls">0 balls</small></span><span class="v" id="h-balls">0 KK<small>R$ 0,00</small></span></div>
             <div class="line"><span class="k">Preys<small id="h-d-preys">0,00 preys</small><small>É o buff de 30% de dano das abas de hunt</small></span><span class="v" id="h-preys">0 KK<small>R$ 0,00</small></span></div>
             <div class="line"><span class="k">Brute Berry<small id="h-d-berry">0 berries</small><small>+5% de dano por pokémon, 1 hora cada</small></span><span class="v" id="h-berry">0 KK<small>R$ 0,00</small></span></div>
@@ -2353,7 +2397,7 @@
   });
   // v162.1.0: nos campos de dinheiro (KK, DD, R$), "1.500" digitado e mil e quinhentos. O campo numerico do navegador le o
   // ponto como decimal; a virgula continua sendo a casa ("1,125"), e "0.500" continua meio
-  var DINHEIRO = '#p-kk, #p-ddgold, #p-ddcash, #p-boost, #p-berry, #p-balls, #p-preys, [data-f="preco"], [data-f="loot"], [data-f="itens"], .mer-preco, .rel-pv';
+  var DINHEIRO = '#p-kk, #p-ddgold, #p-ddcash, #p-boost, #p-boost1, #p-xp, #p-xp1, #p-berry, #p-balls, #p-preys, [data-f="preco"], [data-f="loot"], [data-f="itens"], .mer-preco, .rel-pv';
   function ehDinheiro(c) { return !!(c && c.matches && c.type === 'number' && c.matches(DINHEIRO)); }
   document.addEventListener('focusin', function (e) { if (ehDinheiro(e.target)) { delete e.target.dataset.ponto; } });
   document.addEventListener('beforeinput', function (e) {
@@ -2568,11 +2612,14 @@
     var base = { kkBRL: kkBRL, ddKK: ddKK };
     var pacoteBalls = emKK(el('p-balls').value, el('p-balls-un').value, base);
     var pacotePreys = emKK(el('p-preys').value, el('p-preys-un').value, base);
+    // v168.1.0: Shiny Charm e XP, de 1h ou de 2h; o jogador diz qual usa e a conta usa so aquele (hora quebrada paga o boost inteiro)
+    var hB = el('p-boost-h').value === '1' ? 1 : 2, hX = el('p-xp-h').value === '1' ? 1 : 2, cB = hB === 1 ? 'p-boost1' : 'p-boost', cX = hX === 1 ? 'p-xp1' : 'p-xp';
     var t0 = {
       kkBRL: kkBRL, ddKK: ddKK, ddBRL: num(el('p-ddcash').value),
       ballKK: pacoteBalls / 1000,
       preyKK: pacotePreys / 30,
-      boostKK: emKK(el('p-boost').value, el('p-boost-un').value, base),
+      boostKK: emKK(el(cB).value, el(cB + '-un').value, base), boostH: hB,
+      xpKK: emKK(el(cX).value, el(cX + '-un').value, base), xpH: hX,
       berryKK: num(el('p-berry').value)
     };
     t0.ballDD = ddKK > 0 ? t0.ballKK / ddKK : 0;
@@ -2582,7 +2629,7 @@
 
   // ---------- estado ----------
   function huntVazia() { return { horas: 0, balls: 0, abates: 0, berries: 0, loot: 0, lootUn: 'kk', itens: 0, itensUn: 'kk' }; }
-  function shinyVazio() { return { raridade: 't1', balls: 0, preco: 0, precoUn: 'kk' }; }
+  function shinyVazio() { return { nome: '', raridade: 't1', balls: 0, preco: 0, precoUn: 'kk' }; }
   var hunts = [huntVazia()];
   var shinies = [shinyVazio()];
   // v143.1.1: as hunts e as capturas lancadas nas abas de custo ficam salvas neste navegador. Grava no fim de cada
@@ -2600,6 +2647,7 @@
         var o = vazia();
         Object.keys(o).forEach(function (f) {
           if (f === 'raridade') { if (RARIDADES.some(function (r) { return r.id === x[f]; })) { o[f] = x[f]; } }
+          else if (f === 'nome') { o[f] = typeof x[f] === 'string' ? x[f].slice(0, 40) : ''; }
           else if (/Un$/.test(f)) { if (uns.indexOf(x[f]) >= 0) { o[f] = x[f]; } }
           else { o[f] = num(x[f]); }
         });
@@ -2683,11 +2731,12 @@
         return '<option value="' + r.id + '"' + (r.id === s.raridade ? ' selected' : '') + '>' + r.nome + '</option>';
       }).join('');
       var art = document.createElement('article');
-      art.className = 'row';
+      art.className = 'row sh-row'; art.dataset.i = i;
       entraCard(s, art);
       art.innerHTML =
-        '<div class="row-head"><span class="row-n">Captura ' + (i + 1) + '</span>' +
-        '<span class="field" style="min-width:150px"><select data-i="' + i + '" data-f="raridade" aria-label="Raridade da captura ' + (i + 1) + '">' + opts + '</select></span>' +
+        '<div class="row-head"><span class="mer-foto" hidden></span><div class="busca-base mer-busca"><input type="text" class="mer-nome sh-nome" maxlength="40" autocomplete="off" spellcheck="false" data-i="' + i + '" data-f="nome" value="' + esc(s.nome || '') +
+        '" placeholder="Captura ' + (i + 1) + ': qual shiny?" aria-label="Shiny da captura ' + (i + 1) + '" role="combobox" aria-expanded="false" aria-autocomplete="list" aria-controls="sh-sug-' + i + '"><div class="pop base-lista" id="sh-sug-' + i + '" role="listbox" aria-label="Shinies" hidden></div></div>' +
+        '<span class="field sh-rar"><select data-i="' + i + '" data-f="raridade" aria-label="Raridade da captura ' + (i + 1) + '">' + opts + '</select></span>' +
         '<span class="row-sum zero" id="ssum-' + i + '">—</span>' +
         '<button type="button" class="del" data-del="' + i + '" aria-label="Remover captura ' + (i + 1) + '">×</button></div>' +
         '<div class="row-grid">' +
@@ -2696,7 +2745,91 @@
         '</div>';
       box.appendChild(art);
     });
+    fotosShiny();
   }
+  // v168.1.0: a foto do shiny (a base do jogo chega depois da pagina)
+  function fotosShiny() {
+    Array.prototype.forEach.call(el('shinies').children, function (d) {
+      var s = shinies[+d.dataset.i], f = d.querySelector('.mer-foto'), h = fabPronta && s && s.nome && FAB[chaveBase(s.nome)] ? iconeHtml(s.nome) : '';
+      if (f.innerHTML !== h) { f.innerHTML = h; }
+      f.hidden = !h;
+    });
+  }
+  // v168.1.0: campo com sugestoes, o mesmo do Elenco, para as Sealed (Merito) e as capturas (Custo do shiny).
+  // Ao entrar no campo nada fica marcado: Enter so escolhe depois de digitar ou usar as setas
+  function ligaBusca(lista, cfg) {
+    var ativo = 0, ks = [];
+    function fecha() {
+      Array.prototype.forEach.call(lista.querySelectorAll('.base-lista'), function (s) { s.hidden = true; s.previousElementSibling.setAttribute('aria-expanded', 'false'); s.previousElementSibling.removeAttribute('aria-activedescendant'); });
+    }
+    function abre(d, tudo) {
+      var inp = d.querySelector('.' + cfg.cls), cx = d.querySelector('.base-lista'), i = d.dataset.i, q = tudo ? '' : inp.value.trim(), mais = 0;
+      ks = cfg.opcoes(d, q);
+      if (ks.length > 60) { mais = ks.length - 60; ks = ks.slice(0, 60); }
+      ativo = q ? 0 : -1;
+      if (cx.hidden) { fecha(); }
+      cx.innerHTML = ks.length ? ks.map(function (p, k) {
+        return '<div class="base-item' + (k === ativo ? ' ativo' : '') + '"><button type="button" tabindex="-1" class="base-usar" role="option" id="' + cfg.id + '-' + i + '-' + k + '" data-op="' + k + '" aria-selected="' + (k === ativo) + '"><span class="base-nome">' + (p.pk ? iconeHtml(p.pk) : '') + esc(p.n) + '</span>' +
+          '<small' + (p.pk && iconeHtml(p.pk) ? '' : ' class="sf"') + '>' + p.sub.filter(Boolean).map(esc).join(' · ') + '</small></button></div>';
+      }).join('') + (mais ? '<p class="pop-vazio">e mais ' + mais + ': continue digitando</p>' : '') : '<p class="pop-vazio">' + cfg.vazio + '</p>';
+      cx.hidden = false; cx.scrollTop = 0;
+      inp.setAttribute('aria-expanded', 'true');
+      if (ks.length && q) { inp.setAttribute('aria-activedescendant', cfg.id + '-' + i + '-0'); } else { inp.removeAttribute('aria-activedescendant'); }
+    }
+    function escolhe(d, k) { var p = ks[k]; if (p) { fecha(); cfg.escolhe(d, p); } }
+    function meu(e) { return e.target.classList && e.target.classList.contains(cfg.cls); }
+    lista.addEventListener('focusin', function (e) {
+      if (!meu(e)) { if (!e.target.closest('.base-lista')) { fecha(); } return; }
+      abre(e.target.closest(cfg.linha), true); e.target.select();
+    });
+    lista.addEventListener('input', function (e) { if (meu(e)) { abre(e.target.closest(cfg.linha)); } });
+    lista.addEventListener('click', function (e) {
+      var o = e.target.closest('[data-op]'), d = e.target.closest(cfg.linha);
+      if (o) { escolhe(d, +o.dataset.op); }
+      else if (meu(e) && d.querySelector('.base-lista').hidden) { abre(d, true); }
+    });
+    lista.addEventListener('keydown', function (e) {
+      if (!meu(e)) { return; }
+      var d = e.target.closest(cfg.linha), cx = d.querySelector('.base-lista');
+      if (e.key === 'ArrowDown' || e.key === 'ArrowUp') {
+        e.preventDefault();
+        if (cx.hidden) { abre(d, true); return; }
+        if (!ks.length) { return; }
+        ativo = e.key === 'ArrowDown' ? (ativo + 1) % ks.length : ativo <= 0 ? ks.length - 1 : ativo - 1;
+        Array.prototype.forEach.call(cx.querySelectorAll('.base-item'), function (it, k) {
+          var on = k === ativo;
+          it.classList.toggle('ativo', on); it.firstChild.setAttribute('aria-selected', on);
+          if (on) { it.scrollIntoView({ block: 'nearest' }); e.target.setAttribute('aria-activedescendant', it.firstChild.id); }
+        });
+      } else if (e.key === 'Enter' && !cx.hidden) { e.preventDefault(); if (ks[ativo]) { escolhe(d, ativo); } else { fecha(); } }
+      else if (e.key === 'Escape' || e.key === 'Tab') { fecha(); }
+    });
+    document.addEventListener('pointerdown', function (e) { if (!e.target.closest || !e.target.closest('.busca-base') || !lista.contains(e.target)) { fecha(); } });
+  }
+  // v168.1.0: qual boost o jogador usa (1h ou 2h), em Cotacoes e na Conta do saldo: os dois lugares mudam a mesma escolha
+  function pintaBst(t) {
+    Array.prototype.forEach.call(document.querySelectorAll('[data-bst]'), function (d) {
+      if (!d.firstChild) {
+        d.innerHTML = '<span>Boost<span class="so-pc"> que você usa</span>:</span>' + [['p-boost-h', 'Shiny'], ['p-xp-h', 'XP']].map(function (b) {
+          return '<span class="bst"><b>' + b[1] + '</b><span class="rel-por" role="group" aria-label="Duração do boost ' + b[1] + '">' + [1, 2].map(function (h) {
+            return '<button type="button" data-bst-c="' + b[0] + '" data-bst-v="' + h + '">' + h + 'h</button>';
+          }).join('') + '</span></span>';
+        }).join('') + '<button type="button" class="rel-link bst-falta" hidden>Boost de XP sem preço: definir</button>';
+      }
+      Array.prototype.forEach.call(d.querySelectorAll('[data-bst-c]'), function (b) { b.setAttribute('aria-pressed', el(b.dataset.bstC).value === b.dataset.bstV ? 'true' : 'false'); });
+      d.querySelector('.bst-falta').hidden = t.xpKK > 0 || d.id !== 'rel-bst';
+    });
+    // so o preco da duracao em uso fica na tela
+    [['p-boost', t.boostH === 2], ['p-boost1', t.boostH === 1], ['p-xp', t.xpH === 2], ['p-xp1', t.xpH === 1]].forEach(function (p) { el(p[0]).closest('.field').hidden = !p[1]; });
+  }
+  document.addEventListener('click', function (e) {
+    var b = e.target.closest ? e.target.closest('[data-bst-c], .bst-falta') : null, c;
+    if (!b) { return; }
+    if (b.classList.contains('bst-falta')) { el('tab-cot').click(); c = el(el('p-xp-h').value === '1' ? 'p-xp1' : 'p-xp'); c.focus(); c.select(); return; }
+    c = el(b.dataset.bstC);
+    if (c.value === b.dataset.bstV) { return; }
+    c.value = b.dataset.bstV; calc(); c.dispatchEvent(new Event('change', { bubbles: true }));
+  });
 
   function render() { renderHunts(); renderShinies(); calc(); }
 
@@ -2709,11 +2842,11 @@
       var q = num(s.balls), b = teto(s.raridade), r = RARIDADES.filter(function (x) { return x.id === s.raridade; })[0];
       if (!q) { return; }
       if (b) { max = Math.max(max, q / b * 100); }
-      L.push({ n: i + 1, r: r ? r.nome : '', q: q, b: b, p: b ? q / b * 100 : 0 });
+      L.push({ n: i + 1, nome: s.nome && s.nome.trim(), r: r ? r.nome : '', q: q, b: b, p: b ? q / b * 100 : 0 });
     });
     (sorteTudo ? L : L.slice(0, 6)).forEach(function (c) {
       var d = c.b ? c.b - c.q : 0;
-      h += '<div class="so-lin"><span>Captura ' + c.n + '<small>' + c.r + '</small></span>' +
+      h += '<div class="so-lin"><span>' + (c.nome ? esc(c.nome) : 'Captura ' + c.n) + '<small>' + c.r + '</small></span>' +
         (c.b ? '<span class="so-tr" aria-hidden="true"><i' + (d < 0 ? ' class="m"' : '') + ' style="width:' + (c.p / max * 100) + '%"></i><u style="left:' + (100 / max * 100) + '%"></u></span>' : '<span></span>') +
         '<span>' + (c.b ? '<b>' + n0.format(c.p) + '% do teto</b>' + (d < 0 ? 'passou ' + n0.format(-d) + ' balls' : d > 0 ? 'economizou ' + n0.format(d) + ' balls' : 'no teto') : '<b>sem teto</b>' + n0.format(c.q) + ' balls') + '</span></div>';
     });
@@ -2740,7 +2873,7 @@
       var b = teto(r.id);
       var cBalls = b ? b * t.ballKK : null;
       var horas = b ? b / ritmo : null;
-      var cBoost = b ? Math.ceil(horas / 2) * t.boostKK : null;
+      var cBoost = b ? Math.ceil(horas / t.boostH) * t.boostKK : null;
       var custo = b ? cBalls + cBoost : null;
       var tr = document.createElement('tr');
       tr.className = b ? '' : 'sem-teto';
@@ -2763,7 +2896,9 @@
     el('r-dd').textContent = n0.format(num(el('p-ddgold').value)) + 'k · ' + brl.format(t.ddBRL);
     el('r-ball').textContent = n2.format(t.ballDD) + ' DD · ' + brl.format(t.ballKK * t.kkBRL);
     el('r-prey').textContent = n2.format(t.preyDD) + ' DD · ' + brl.format(t.preyKK * t.kkBRL);
-    el('r-boost').textContent = gold(t.boostKK) + ' / 2h';
+    el('r-boost').textContent = gold(t.boostKK) + ' / ' + t.boostH + 'h';
+    el('r-xp').textContent = t.xpKK > 0 ? gold(t.xpKK) + ' / ' + t.xpH + 'h' : 'sem preço';
+    pintaBst(t);
     el('r-berry').textContent = gold(t.berryKK) + ' / 1h';
     // v127.1.5: sem Diamond em gold, o que e cotado em DD (balls, preys) sai de graca na conta: avisa
     // v134.1.2: KK vazio ou 0 a conta troca pelo padrao (R$ 2,50) sem dizer: agora diz
@@ -2773,7 +2908,10 @@
     var hDd = el('p-ddgold').closest('.field').querySelector('.hint');
     hDd.className = 'hint' + (t.ddKK > 0 ? '' : ' nivel nivel-atencao');
     hDd.textContent = t.ddKK > 0 ? '\u00a0' : 'Sem essa cotação, o que está em DD (balls, preys) entra na conta como 0.';
-    el('p-boost-hint').innerHTML = t.boostKK > 0 ? equiv(t.boostKK, el('p-boost-un').value, t) : '&nbsp;';
+    ['p-boost', 'p-boost1', 'p-xp', 'p-xp1'].forEach(function (id) {
+      var un = el(id + '-un').value, kk = emKK(el(id).value, un, t);
+      el(id + '-hint').innerHTML = kk > 0 ? equiv(kk, un, t) : id === (t.xpH === 1 ? 'p-xp1' : 'p-xp') ? 'Sem preço, não entra na conta.' : '&nbsp;';
+    });
     el('p-balls-hint').innerHTML = t.ballKK > 0 ? equiv(t.ballKK * 1000, el('p-balls-un').value, t) : '&nbsp;';
     el('p-preys-hint').innerHTML = t.preyKK > 0 ? equiv(t.preyKK * 30, el('p-preys-un').value, t) : '&nbsp;';
 
@@ -2782,7 +2920,7 @@
     // v143.1.0: loot por hora de cada hunt, para achar a moeda trocada (500 KK em vez de 500 K)
     var lootsH = hunts.map(function (h) { return num(h.horas) > 0 ? emKK(h.loot, h.lootUn, t) / num(h.horas) : 0; }), semHoras = 0;
     hunts.forEach(function (h, i) {
-      var blocos = Math.ceil(num(h.horas) / 2);
+      var blocos = Math.ceil(num(h.horas) / t.boostH);
       // a prey só conta pokemon normal; o shiny não entra
       var normais = num(h.horas) * num(h.abates);
       var preys = normais / 1000;
@@ -2837,7 +2975,7 @@
     setLine('h-loot', H.loot, t.kkBRL);
     setLine('h-itens', H.itens, t.kkBRL);
     setLine('h-receita', hReceita, t.kkBRL);
-    el('h-d-boost').textContent = H.blocos + (H.blocos === 1 ? ' bloco de 2h' : ' blocos de 2h');
+    el('h-d-boost').textContent = H.blocos + (H.blocos === 1 ? ' bloco de ' : ' blocos de ') + t.boostH + 'h';
     el('h-d-balls').textContent = n0.format(H.qBalls) + ' balls · ' + n1.format(H.qBalls * t.ballDD) + ' DD';
     el('h-d-preys').textContent = n2.format(H.qPreys) + ' preys · ' + n0.format(H.normais) + ' normais';
     el('h-d-mortos').textContent = H.mortos > 0
@@ -2888,7 +3026,7 @@
       var b = teto(s.raridade);
       var ritmoS = num(el('ritmo').value) || 40;
       var horasS = num(s.balls) / ritmoS;
-      var blocosS = Math.ceil(horasS / 2);
+      var blocosS = Math.ceil(horasS / t.boostH);
       var cBallsS = num(s.balls) * t.ballKK;
       var cBoostS = blocosS * t.boostKK;
       var custo = cBallsS + cBoostS;
@@ -2916,7 +3054,7 @@
       }
       var equivTxt = venda > 0 ? equiv(venda, s.precoUn || 'kk', t) : '';
       var piso = b
-        ? 'Piso: ' + brl.format((b * t.ballKK + Math.ceil((b / (num(el('ritmo').value) || 40)) / 2) * t.boostKK) * t.kkBRL)
+        ? 'Piso: ' + brl.format((b * t.ballKK + Math.ceil((b / (num(el('ritmo').value) || 40)) / t.boostH) * t.boostKK) * t.kkBRL)
         : 'Sem piso definido.';
       dica('preco', (equivTxt ? equivTxt + ' · ' : '') + piso);
     });
@@ -2928,7 +3066,7 @@
     var sVazio = S.n === 0;
     el('s-d-vendas').textContent = S.n > 0 ? S.n + (S.n === 1 ? ' captura' : ' capturas') : 'nenhuma captura';
     el('s-d-balls').textContent = n0.format(S.balls) + ' balls · ' + n1.format(S.balls * t.ballDD) + ' DD';
-    el('s-d-boost').textContent = S.blocos + (S.blocos === 1 ? ' bloco de 2h' : ' blocos de 2h');
+    el('s-d-boost').textContent = S.blocos + (S.blocos === 1 ? ' bloco de ' : ' blocos de ') + t.boostH + 'h';
     setLine('s-vendas', S.vendas, t.kkBRL);
     setLine('s-custo', S.cBalls, t.kkBRL);
     setLine('s-boost', S.boost, t.kkBRL);
@@ -2966,7 +3104,7 @@
     if (!b) { return; }
     // v153.1.0: dica vazia nao ocupa linha no celular
     Array.prototype.forEach.call(document.querySelectorAll('.campos-grid > .field > .hint, .row-grid > .field > .hint'), function (h) { h.classList.toggle('vazia', !h.textContent.trim()); });
-    var semVeredito = abaAtual === 'cot' || abaAtual === 'hunts' || abaAtual === 'merito' || abaAtual === 'rel';
+    var semVeredito = abaAtual === 'ini' || abaAtual === 'cot' || abaAtual === 'hunts' || abaAtual === 'merito' || abaAtual === 'rel';
     el('barra-pe').style.display = semVeredito ? 'none' : '';
     if (semVeredito) { return; }
     var rot, origem;
@@ -2992,6 +3130,10 @@
 
   // ---------- eventos ----------
   var relRitmo = null;   // v160.1.0: shinies por hora medidos nos Relatorios (a partir de 1 hora de hunt)
+  // v168.1.0: o que o Inicio e a busca geral pegam dos Relatorios e do Merito
+  var relInicio = function () { return { n: 0, hunts: [] }; }, relVai = function () {}, merResumo = function () { return { todas: [] }; };
+  function semAcentoG(x) { return String(x).normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase(); }
+  var relSealedBag = null;   // v168.1.0: Sealed dos Relatorios que ainda nao foram para a Sealed Bag
   var relSealedTot = null;   // v167.1.0: { nome da pedra: quantas cairam nos Relatorios }
   var relSealed = null, merAtualiza = function () {};   // v159.1.0: Sealed por hora de cada pedra, para o Merito
   var relHunt = null;   // v158.1.0: idem (o que a hunt rendeu nas sessoes do monstro que da nome a aba)
@@ -3046,6 +3188,24 @@
   });
   ligarLista('hunts', function () { return hunts; }, 'h');
   ligarLista('shinies', function () { return shinies; }, 's');
+  ligaBusca(el('shinies'), { linha: '.sh-row', cls: 'sh-nome', id: 'sh-op',
+    vazio: 'Nenhum shiny com esse nome. Pode deixar o que digitou: a conta vale igual.',
+    opcoes: function (d, txt) {
+      var q = chaveBase(txt).replace(/^shiny\s+/, ''), i = +d.dataset.i, ja = {};
+      shinies.forEach(function (s, x) { if (x !== i && s.nome) { var k = chaveBase(s.nome); ja[k] = (ja[k] || 0) + 1; } });
+      return Object.keys(FAB).filter(function (k) { return k.indexOf('shiny ') === 0 && k.indexOf(q) >= 0; }).sort(function (a, b) {
+        return (q ? (a.indexOf(q) === 6 ? 0 : 1) - (b.indexOf(q) === 6 ? 0 : 1) : 0) || (ja[b] || 0) - (ja[a] || 0) || a.localeCompare(b, 'pt');
+      }).map(function (k) { return { n: FAB[k].nome, pk: FAB[k].nome, sub: [ja[k] ? 'já lançado aqui' + (ja[k] > 1 ? ' ' + ja[k] + ' vezes' : '') : ''] }; });
+    },
+    escolhe: function (d, p) {
+      var i = +d.dataset.i, s = shinies[i], c = el('s' + i + '-balls'), igual = shinies.filter(function (x) { return x !== s && x.nome && chaveBase(x.nome) === chaveBase(p.n); })[0];
+      s.nome = p.n; d.querySelector('.sh-nome').value = p.n;
+      // captura ainda vazia: a raridade vem da ultima vez que esse shiny foi lancado
+      if (igual && !num(s.balls) && !num(s.preco)) { s.raridade = igual.raridade; d.querySelector('[data-f="raridade"]').value = igual.raridade; }
+      fotosShiny(); calc(); c.focus();
+    } });
+  el('shinies').addEventListener('input', function (e) { if (e.target.dataset.f === 'nome') { fotosShiny(); } });
+  setTimeout(function () { pedeFab(fotosShiny); }, 250);
 
   el('add-hunt').addEventListener('click', function () {
     hunts.push(huntVazia()); render();
@@ -3063,7 +3223,7 @@
   // v109: as cotacoes (e o ritmo de shinies) ficam salvas neste navegador, como a configuracao das hunts.
   // Carregam antes dos ouvintes abaixo, para o seletor de moeda ja nascer com a moeda salva.
   var CHAVE_COT = 'alliance-cotacoes';
-  var CAMPOS_COT = ['p-kk', 'p-ddgold', 'p-ddcash', 'p-boost', 'p-boost-un', 'p-berry', 'p-balls', 'p-balls-un', 'p-preys', 'p-preys-un', 'p-mitico', 'ritmo'];
+  var CAMPOS_COT = ['p-kk', 'p-ddgold', 'p-ddcash', 'p-boost', 'p-boost-un', 'p-boost1', 'p-boost1-un', 'p-boost-h', 'p-xp', 'p-xp-un', 'p-xp1', 'p-xp1-un', 'p-xp-h', 'p-berry', 'p-balls', 'p-balls-un', 'p-preys', 'p-preys-un', 'p-mitico', 'ritmo'];
   try {
     var cotSalva = JSON.parse(localStorage.getItem(CHAVE_COT));
     if (cotSalva && typeof cotSalva === 'object') {
@@ -3082,10 +3242,10 @@
     try { localStorage.setItem(CHAVE_COT, JSON.stringify(o)); } catch (e) { /* vale so nesta sessao */ }
   }
   // v109: o preco da Brute Berry tambem refaz a conta enquanto se digita (faltava nesta lista)
-  ['p-kk', 'p-ddgold', 'p-ddcash', 'p-boost', 'p-berry', 'p-balls', 'p-preys', 'p-mitico', 'ritmo'].forEach(function (id) {
+  ['p-kk', 'p-ddgold', 'p-ddcash', 'p-boost', 'p-boost1', 'p-xp', 'p-xp1', 'p-berry', 'p-balls', 'p-preys', 'p-mitico', 'ritmo'].forEach(function (id) {
     el(id).addEventListener('input', calc);
   });
-  [['p-boost-un', 'p-boost'], ['p-balls-un', 'p-balls'], ['p-preys-un', 'p-preys']].forEach(function (par) {
+  [['p-boost-un', 'p-boost'], ['p-boost1-un', 'p-boost1'], ['p-xp-un', 'p-xp'], ['p-xp1-un', 'p-xp1'], ['p-balls-un', 'p-balls'], ['p-preys-un', 'p-preys']].forEach(function (par) {
     var sel = el(par[0]), inp = el(par[1]);
     sel.setAttribute('data-un', sel.value);
     sel.addEventListener('change', function () {
@@ -3097,7 +3257,7 @@
     });
   });
   // v143.1.0: cotacao que muda mais de 3 vezes de uma vez (um zero a mais): avisa e oferece a anterior
-  var saltoRef = {}, SALTO = ['p-kk', 'p-ddgold', 'p-ddcash', 'p-boost', 'p-berry', 'p-balls', 'p-preys'];
+  var saltoRef = {}, SALTO = ['p-kk', 'p-ddgold', 'p-ddcash', 'p-boost', 'p-boost1', 'p-xp', 'p-xp1', 'p-berry', 'p-balls', 'p-preys'];
   function pintaSalto(id) {
     var c = el(id), r = num(saltoRef[id]), v = num(c.value), campo = c.closest('.field'), p = campo.querySelector('.cot-salto');
     var pulou = r > 0 && (v > r * 3 || v < r / 3), nr = String(arred(r)).replace('.', ',');
@@ -6583,7 +6743,7 @@
     });
     el('conv-compra').innerHTML = kk === null || kk <= 0 ? (lido.ruim ? 'Não deu para ler o número: use só algarismos e a vírgula.' : '&nbsp;')
       : 'Dá para comprar cerca de: ' + [qtdCompra(kk, t.ballKK, 'Pokéball', 'Pokéballs'), qtdCompra(kk, t.preyKK, 'prey', 'preys'),
-        qtdCompra(kk, t.boostKK, 'boost de 2h', 'boosts de 2h'), qtdCompra(kk, t.berryKK, 'Brute Berry', 'Brute Berries')].join(' · ');
+        qtdCompra(kk, t.boostKK, 'boost Shiny de ' + t.boostH + 'h', 'boosts Shiny de ' + t.boostH + 'h')].concat(t.xpKK > 0 ? [qtdCompra(kk, t.xpKK, 'boost de XP de ' + t.xpH + 'h', 'boosts de XP de ' + t.xpH + 'h')] : [], [ qtdCompra(kk, t.berryKK, 'Brute Berry', 'Brute Berries')]).join(' · ');
   }
   function convCotacoes() {
     var t = taxas();
@@ -7701,7 +7861,7 @@
           '" min="0" step="0.1" placeholder="0"><select class="unit-sel mer-preco-un" aria-label="Moeda do preço da Sealed">' +
           MOEDAS.map(function (mo) { return '<option value="' + mo[0] + '">' + mo[1] + '</option>'; }).join('') +
           '</select></div><p class="hint mer-preco-hint">&nbsp;</p></div>' +
-          '</div><p class="mer-res"></p>';
+          '</div><div class="mer-tres" hidden></div><p class="mer-res"></p><div class="mer-soma" hidden></div>';
         d.querySelector('.mer-nome').value = m.nome;
         d.querySelector('.mer-atual').value = m.atual ? mostraInt(m.atual) : '';
         d.querySelector('.mer-tem').value = m.tem ? mostraInt(m.tem) : '';
@@ -7726,61 +7886,26 @@
       if (f.innerHTML !== h) { f.innerHTML = h; }
       f.hidden = !h;
     }
-    var sugAtivo = 0, sugKs = [];
-    function fechaSug() {
-      Array.prototype.forEach.call(lista.querySelectorAll('.base-lista'), function (s) { s.hidden = true; s.previousElementSibling.setAttribute('aria-expanded', 'false'); s.previousElementSibling.removeAttribute('aria-activedescendant'); });
-    }
-    function abreSug(d, tudo) {
-      var inp = d.querySelector('.mer-nome'), cx = d.querySelector('.base-lista'), q = tudo ? '' : simples(inp.value), cai = relSealedTot ? relSealedTot() : {}, qtd = {}, i = +d.dataset.i;
-      Object.keys(cai).forEach(function (k) { qtd[simples(k)] = (qtd[simples(k)] || 0) + cai[k]; });
-      // pedra que caiu e nao esta na lista tambem aparece
-      var todas = PEDRAS.concat(Object.keys(cai).filter(function (k) { return !pedraDe(k); }).map(function (k) { return { n: k, pk: '' }; }));
-      function nota(p) { var a = simples(p.n), b = simples(p.pk); return a === q ? 0 : a.indexOf(q) === 0 || b.indexOf(q) === 0 ? 1 : 2; }
-      sugKs = todas.filter(function (p) { return !q || simples(p.n).indexOf(q) >= 0 || simples(p.pk).indexOf(q) >= 0; }).sort(function (a, b) {
-        return (q ? nota(a) - nota(b) : 0) || (qtd[simples(b.n)] || 0) - (qtd[simples(a.n)] || 0) || a.n.localeCompare(b.n, 'pt');
-      });
-      sugAtivo = q ? 0 : -1;   // so entrou no campo: nada marcado, Enter nao troca a pedra
-      if (cx.hidden) { fechaSug(); }
-      cx.innerHTML = sugKs.length ? sugKs.map(function (p, k) {
-        var c = qtd[simples(p.n)], ja = M.megas.some(function (m, x) { return x !== i && simples(m.nome) === simples(p.n); });
-        return '<div class="base-item' + (k === sugAtivo ? ' ativo' : '') + '"><button type="button" tabindex="-1" class="base-usar" role="option" id="mer-op-' + i + '-' + k + '" data-pedra="' + k + '" aria-selected="' + (k === sugAtivo) + '"><span class="base-nome">' + (p.pk ? iconeHtml(p.pk) : '') + esc(p.n) + '</span>' +
-          '<small>' + [p.pk, c ? (c === 1 ? 'caiu 1' : 'caíram ' + n0.format(c)) + ' nos seus relatórios' : '', ja ? 'já está na lista' : ''].filter(Boolean).map(esc).join(' · ') + '</small></button></div>';
-      }).join('') : '<p class="pop-vazio">Nenhuma pedra com esse nome. Pode deixar o que digitou: a conta vale igual.</p>';
-      cx.hidden = false; cx.scrollTop = 0;
-      inp.setAttribute('aria-expanded', 'true');
-      if (sugKs.length && q) { inp.setAttribute('aria-activedescendant', 'mer-op-' + i + '-0'); } else { inp.removeAttribute('aria-activedescendant'); }
-    }
-    function escolhePedra(d, k) {
-      var p = sugKs[k]; if (!p) { return; }
-      M.megas[+d.dataset.i].nome = p.n; d.querySelector('.mer-nome').value = p.n;
-      fechaSug(); pintaFoto(d); salva(); atualiza();
-      d.querySelector('.mer-atual').focus();
-    }
-    lista.addEventListener('focusin', function (e) {
-      if (!e.target.classList.contains('mer-nome')) { if (!e.target.closest('.base-lista')) { fechaSug(); } return; }
-      abreSug(e.target.closest('.mer-row'), true); e.target.select();
-    });
-    lista.addEventListener('click', function (e) {
-      var o = e.target.closest('[data-pedra]'), d = e.target.closest('.mer-row');
-      if (o) { escolhePedra(d, +o.dataset.pedra); }
-      else if (e.target.classList.contains('mer-nome') && d.querySelector('.base-lista').hidden) { abreSug(d, true); }
-    });
-    lista.addEventListener('keydown', function (e) {
-      if (!e.target.classList.contains('mer-nome')) { return; }
-      var d = e.target.closest('.mer-row'), cx = d.querySelector('.base-lista');
-      if (e.key === 'ArrowDown' || e.key === 'ArrowUp') {
-        e.preventDefault();
-        if (cx.hidden) { abreSug(d, true); return; }
-        if (!sugKs.length) { return; }
-        sugAtivo = e.key === 'ArrowDown' ? (sugAtivo + 1) % sugKs.length : sugAtivo <= 0 ? sugKs.length - 1 : sugAtivo - 1;
-        Array.prototype.forEach.call(cx.querySelectorAll('.base-item'), function (it, k) {
-          var on = k === sugAtivo;
-          it.classList.toggle('ativo', on); it.firstChild.setAttribute('aria-selected', on);
-          if (on) { it.scrollIntoView({ block: 'nearest' }); e.target.setAttribute('aria-activedescendant', it.firstChild.id); }
+    ligaBusca(lista, { linha: '.mer-row', cls: 'mer-nome', id: 'mer-op',
+      vazio: 'Nenhuma pedra com esse nome. Pode deixar o que digitou: a conta vale igual.',
+      opcoes: function (d, txt) {
+        var q = simples(txt), cai = relSealedTot ? relSealedTot() : {}, qtd = {}, i = +d.dataset.i;
+        Object.keys(cai).forEach(function (k) { qtd[simples(k)] = (qtd[simples(k)] || 0) + cai[k]; });
+        // pedra que caiu e nao esta na lista tambem aparece
+        var todas = PEDRAS.concat(Object.keys(cai).filter(function (k) { return !pedraDe(k); }).map(function (k) { return { n: k, pk: '' }; }));
+        function nota(p) { var a = simples(p.n), b = simples(p.pk); return a === q ? 0 : a.indexOf(q) === 0 || b.indexOf(q) === 0 ? 1 : 2; }
+        return todas.filter(function (p) { return !q || simples(p.n).indexOf(q) >= 0 || simples(p.pk).indexOf(q) >= 0; }).sort(function (a, b) {
+          return (q ? nota(a) - nota(b) : 0) || (qtd[simples(b.n)] || 0) - (qtd[simples(a.n)] || 0) || a.n.localeCompare(b.n, 'pt');
+        }).map(function (p) {
+          var c = qtd[simples(p.n)], ja = M.megas.some(function (m, x) { return x !== i && simples(m.nome) === simples(p.n); });
+          return { n: p.n, pk: p.pk, sub: [p.pk, c ? (c === 1 ? 'caiu 1' : 'caíram ' + n0.format(c)) + ' nos seus relatórios' : '', ja ? 'já está na lista' : ''] };
         });
-      } else if (e.key === 'Enter' && !cx.hidden) { e.preventDefault(); if (sugKs[sugAtivo]) { escolhePedra(d, sugAtivo); } else { fechaSug(); } }
-      else if (e.key === 'Escape' || e.key === 'Tab') { fechaSug(); }
-    });
+      },
+      escolhe: function (d, p) {
+        M.megas[+d.dataset.i].nome = p.n; d.querySelector('.mer-nome').value = p.n;
+        pintaFoto(d); salva(); atualiza();
+        d.querySelector('.mer-atual').focus();
+      } });
     // saiu com o nome do pokemon escrito e ele so tem uma pedra: vira o nome da pedra
     lista.addEventListener('change', function (e) {
       if (!e.target.classList.contains('mer-nome')) { return; }
@@ -7788,7 +7913,19 @@
       if (ps.length !== 1) { return; }
       M.megas[+d.dataset.i].nome = e.target.value = ps[0].n; pintaFoto(d); salva(); atualiza();
     });
-    document.addEventListener('pointerdown', function (e) { if (!e.target.closest || !e.target.closest('.mer-busca')) { fechaSug(); } });
+    merResumo = function () {
+      var meta = Math.max(1, Math.round(M.meta)), o = { todas: [], somar: 0, completas: 0 }, visto = {};
+      M.megas.forEach(function (m, i) {
+        var nome = m.nome.trim(), k = simples(nome), a = Math.min(Math.round(m.atual), meta), p = pedraDe(nome);
+        if (nome && relSealedBag && !visto[k]) { visto[k] = 1; o.somar += relSealedBag(nome).n; }
+        if (!nome && !a) { return; }
+        if (a >= meta) { o.completas++; }
+        o.todas.push({ nome: nome || 'Pedra ' + (i + 1), pk: p ? p.pk : '', foto: p ? iconeHtml(p.pk) : '', p: a / meta * 100, falta: Math.max(0, conta(meta - a).prov - Math.round(m.tem)),
+          foca: function () { var d = lista.children[i]; if (d) { d.scrollIntoView({ block: 'center' }); d.querySelector('.mer-atual').focus({ preventScroll: true }); } } });
+      });
+      o.perto = o.todas.filter(function (x) { return x.p < 100; }).sort(function (a, b) { return b.p - a.p; })[0];
+      return o;
+    };
     var recusa = {};
     function atualiza() {
       var t = taxas(), f = faixa(), media = (f[0] + f[1]) / 2, meta = Math.max(1, Math.round(M.meta));
@@ -7818,7 +7955,10 @@
         var soma = d.querySelector('.row-sum');
         soma.textContent = falta <= 0 ? 'Completo' : '≈ ' + n0.format(c.prov) + ' Sealed';
         soma.className = 'row-sum ' + (falta <= 0 ? 'up' : 'zero');
-        var res = d.querySelector('.mer-res');
+        var res = d.querySelector('.mer-res'), tres = d.querySelector('.mer-tres'), sm = d.querySelector('.mer-soma'), cai = relSealedBag ? relSealedBag(m.nome).n : 0;
+        tres.hidden = falta <= 0; sm.hidden = !cai;
+        var smH = !cai ? '' : '<span><b>' + n0.format(cai) + '</b> ' + (cai === 1 ? 'caiu' : 'caíram') + ' nos Relatórios</span><button type="button" class="mini-add" data-soma="1">Somar na Sealed Bag</button><button type="button" class="mini-add" data-soma="0" title="Já estão no número digitado: não perguntar de novo">Já contei</button>';
+        if (sm.innerHTML !== smH) { sm.innerHTML = smH; }
         if (falta <= 0) {
           res.innerHTML = '<span class="ok">Mérito completo:</span> a pedra já é sua.';
         } else {
@@ -7827,8 +7967,10 @@
             custo = '<span class="mer-custo">' + (comprar > 0 ? 'Gasto para comprar: ' + n0.format(comprar) + ' × ' + precoTxt(m, precoKK) + ' = <b>' + dinheiro(comprar * precoKK, t) + '</b>.' :
               'Nada a comprar.') + (tem > 0 ? ' Mérito inteiro, contando as ' + n0.format(tem) + ' da Sealed Bag: ' + dinheiro(c.prov * precoKK, t) + '.' : '') + '</span>';
           }
-          res.innerHTML = 'Faltam <b>' + n0.format(falta) + '</b> megas. Provável: <b>' + n0.format(c.prov) + '</b> Sealed; com folga (fecha em 95% dos casos), <b>' +
-            n0.format(c.folga) + '</b>. Na sorte máxima (' + f[1] + ' em todas), ' + n0.format(c.sorte) + '; no azar máximo (' + f[0] + ' em todas), ' + n0.format(c.azar) + '.' +
+          tres.innerHTML = [['Com sorte', c.sorte, f[1] + ' megas em todas', 'up'], ['Provável', c.prov, 'com folga: ' + n0.format(c.folga), ''], ['Com azar', c.azar, f[0] + ' megas em todas', 'ambar']].map(function (x) {
+            return '<div><span>' + x[0] + '</span><b class="' + x[3] + '">' + n0.format(x[1]) + '</b><small>' + x[2] + '</small></div>';
+          }).join('');
+          res.innerHTML = 'Faltam <b>' + n0.format(falta) + '</b> megas.' +
             (tem > 0 ? ' Com as ' + n0.format(tem) + ' da Sealed Bag, ' + (comprar > 0 ? 'faltam cerca de <b>' + n0.format(comprar) + '</b>.' : '<span class="ok">deve bastar.</span>') : '') + custo;
           abertas++;
           tot += c.prov; totComprar += comprar;
@@ -7874,7 +8016,7 @@
     lista.addEventListener('input', function (e) {
       var d = e.target.closest('.mer-row'); if (!d) { return; }
       var m = M.megas[+d.dataset.i];
-      if (e.target.classList.contains('mer-nome')) { m.nome = e.target.value; pintaFoto(d); abreSug(d); }
+      if (e.target.classList.contains('mer-nome')) { m.nome = e.target.value; pintaFoto(d); }
       else if (e.target.classList.contains('mer-atual')) { m.atual = num(vl(e.target)); }
       else if (e.target.classList.contains('mer-tem')) { m.tem = num(vl(e.target)); }
       else if (e.target.classList.contains('mer-preco')) { m.preco = num(e.target.value); }
@@ -7891,6 +8033,17 @@
       salva(); atualiza();
     });
     lista.addEventListener('click', function (e) {
+      var so = e.target.closest('[data-soma]');
+      if (so) {
+        var ds = so.closest('.mer-row'), ms = M.megas[+ds.dataset.i], x = relSealedBag(ms.nome, true), somou = so.dataset.soma === '1';
+        if (somou) { ms.tem = num(ms.tem) + x.n; ds.querySelector('.mer-tem').value = mostraInt(ms.tem); }
+        salva(); atualiza(); ds.querySelector('.mer-tem').focus({ preventScroll: true });
+        desfazer(n0.format(x.n) + ' Sealed ' + (somou ? 'na Sealed Bag.' : 'dadas por contadas.'), function () {
+          if (somou && M.megas.indexOf(ms) >= 0) { ms.tem = Math.max(0, num(ms.tem) - x.n); }
+          x.volta(); salva(); monta();
+        });
+        return;
+      }
       var b = e.target.closest('.del'); if (!b) { return; }
       var iM = +b.closest('.mer-row').dataset.i, tirada = M.megas.splice(iM, 1)[0];
       salva(); monta();
@@ -7975,6 +8128,7 @@
           R.s.forEach(function (s) {
             s.ch = String(s.ch); s.ini = +s.ini; s.h = String(s.h || 'Sem mortes'); s.i = lin(s.i); s.m = lin(s.m);
             ['dur', 'xp', 'loot', 'gasto', 'dano'].forEach(function (c) { s[c] = num(s[c]); });
+            if (s.bg !== undefined && (!s.bg || typeof s.bg !== 'object' || Array.isArray(s.bg))) { delete s.bg; }
             s.exp = num(s.exp) || s.ini; if (s.nota !== undefined) { s.nota = String(s.nota); }
           });
           R.s.forEach(function (s) { if (s.tm !== undefined && !/^x\d+$/.test(s.tm)) { delete s.tm; } });
@@ -8070,6 +8224,23 @@
       var hs = o.seg / 3600;
       return { nome: h, time: minhas.length > 0, mais: Object.keys(c).length - 1, falta: minhas.length ? falta : 0, outros: outros, tempo: tempo(o.seg), brl: brl.format(o.kk / hs * t.kkBRL), mortes: n0.format(o.mortes / hs), sh: o.sh ? '1/' + n0.format(o.mortes / o.sh) : '—' };
     };
+    relInicio = function (t) {
+      var g = {}, o = { n: R.s.length, meta: R.meta, semana: 0, semPreco: R.s.length ? soma(R.s, t).semPreco : 0, boosts: R.s.some(function (s) { return conta(s, 'b'); }) }, ini = segunda(new Date()).getTime() / 1000, sg = 0;
+      R.s.forEach(function (s) {
+        var h = g[s.h] || (g[s.h] = { h: s.h, seg: 0, kk: 0, n: 0 }), v = saldoKK(s, t);
+        h.seg += s.dur; h.kk += v; h.n++;
+        if (s.ini >= ini) { o.semana += v * t.kkBRL; sg += s.dur; }
+      });
+      o.tempo = tempo(sg);
+      o.hunts = Object.keys(g).map(function (k) { var h = g[k]; h.ph = h.seg ? h.kk / (h.seg / 3600) * t.kkBRL : 0; h.tempo = tempo(h.seg); return h; }).sort(function (a, b) { return b.ph - a.ph; });
+      o.melhor = o.hunts.filter(function (h) { return h.seg >= 3600; })[0];
+      return o;
+    };
+    relVai = function (o) {
+      if (o.ab) { R.f.ab = o.ab; }
+      if (o.hunt !== undefined) { R.f.hunt = o.hunt; R.f.ch = ''; R.f.rec = o.rec || 'tudo'; off = 0; }
+      salva(); montaFiltros(); controles(); atualiza(); mostraAba();
+    };
     relRitmo = function () {
       var seg = 0, q = 0;
       R.s.forEach(function (s) { seg += s.dur; q += shiniesDe(s); });
@@ -8082,6 +8253,22 @@
       R.s.forEach(function (s) { s.i.forEach(function (it) { if (/^sealed\s/i.test(it[0])) { var k = it[0].replace(/^sealed\s+/i, '').trim(); o[k] = (o[k] || 0) + it[1]; } }); });
       return o;
     };
+    // v168.1.0: Sealed que cairam e ainda nao foram para a Sealed Bag do Merito. Cada sessao guarda quanto ja foi
+    // (s.bg), entao importar mais relatorios, ou um mais longo, so traz a diferenca. marca = true: da por contadas
+    relSealedBag = function (nome, marca) {
+      var alvo = limSeal(nome), n = 0, antes = [];
+      if (!alvo) { return { n: 0 }; }
+      R.s.forEach(function (s) {
+        var q = 0, ja = s.bg ? num(s.bg[alvo]) : 0;
+        s.i.forEach(function (it) { if (/^sealed\s/i.test(it[0]) && limSeal(it[0]) === alvo) { q += it[1]; } });
+        if (q <= ja) { return; }
+        n += q - ja;
+        if (marca) { antes.push([s.ch + '|' + s.ini, ja]); s.bg = s.bg || {}; s.bg[alvo] = q; }
+      });
+      if (marca) { salva(); }
+      return { n: n, volta: function () { antes.forEach(function (a) { R.s.forEach(function (s) { if (s.ch + '|' + s.ini === a[0] && s.bg) { if (a[1]) { s.bg[alvo] = a[1]; } else { delete s.bg[alvo]; } } }); }); salva(); } };
+    };
+    function limSeal(x) { return String(x).normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/^\s*sealed\s+/, '').replace(/[^a-z0-9]+/g, ' ').trim(); }
     relSealed = function (nome) {
       function lim(x) { return String(x).normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/^\s*sealed\s+/, '').replace(/[^a-z0-9]+/g, ' ').trim(); }
       var alvo = lim(nome), g = {}, maior = 0, melhor = null, agora = Date.now() / 1000, seg28 = 0, velha = agora;
@@ -8183,7 +8370,7 @@
           var i = indice(s);
           if (i < 0) { R.s.push(s); novos++; entrou(s); }
           else if (s.dur > R.s[i].dur || (s.dur === R.s[i].dur && (s.exp > R.s[i].exp || JSON.stringify([s.i, s.m]).length > JSON.stringify([R.s[i].i, R.s[i].m]).length))) {
-            ['nota', 'cb', 'cy', 'tm'].forEach(function (k) { if (R.s[i][k] !== undefined) { s[k] = R.s[i][k]; } });
+            ['nota', 'cb', 'cy', 'tm', 'bg'].forEach(function (k) { if (R.s[i][k] !== undefined) { s[k] = R.s[i][k]; } });
             R.s[i] = s; maiores++; entrou(s);
           }
           else { repetidos++; }
@@ -8328,18 +8515,21 @@
     }
     // v150.1.0: o gasto do jogo e so potions. Boost (blocos de 2h) e prey (1 a cada 1.000 normais) como na aba de custo da hunt
     function conta(s, k) { return typeof s['c' + k] === 'boolean' ? s['c' + k] : R.c[k]; }
-    function boostKK(s, t) { return conta(s, 'b') ? Math.ceil(s.dur / 7200) * t.boostKK : 0; }
+    // v168.1.0: o boost de XP anda sempre junto do Shiny Charm (cada um com a sua duracao, 1h ou 2h)
+    function shinyKK(s, t) { return conta(s, 'b') ? Math.ceil(s.dur / 3600 / t.boostH) * t.boostKK : 0; }
+    function xpKK(s, t) { return conta(s, 'b') ? Math.ceil(s.dur / 3600 / t.xpH) * t.xpKK : 0; }
+    function boostKK(s, t) { return shinyKK(s, t) + xpKK(s, t); }
     function cartasDe(s) { var q = 0; s.m.forEach(function (m) { if (!/^shiny\s/i.test(m[0])) { q += m[1]; } }); return q / 1000; }
     function preyKK(s, t) { return conta(s, 'y') ? cartasDe(s) * t.preyKK : 0; }
     // v157.1.0: quantidade usada: conta em todas as sessoes, mesmo sem descontar do saldo; so fica fora a sessao desmarcada a mao
     function cartasUsadas(s) { return s.cy === false ? 0 : cartasDe(s); }
-    function boostsUsados(s) { return s.cb === false ? 0 : Math.ceil(s.dur / 7200); }
+    function boostsUsados(s, h) { return s.cb === false ? 0 : Math.ceil(s.dur / 3600 / h); }
     function saldoKK(s, t) { return (s.loot - s.gasto) / GOLD_KK + extraKK(s, t) - boostKK(s, t) - preyKK(s, t); }
     function soma(S, t) {
-      var A = { n: S.length, seg: 0, xp: 0, loot: 0, extra: 0, gasto: 0, boost: 0, prey: 0, nB: 0, nY: 0, dano: 0, mortes: 0, sh: 0, pk: {}, it: {}, temZero: false, semPreco: 0 };
+      var A = { n: S.length, seg: 0, xp: 0, loot: 0, extra: 0, gasto: 0, boost: 0, bxp: 0, prey: 0, nB: 0, nY: 0, dano: 0, mortes: 0, sh: 0, pk: {}, it: {}, temZero: false, semPreco: 0 };
       S.forEach(function (s) {
         A.seg += s.dur; A.xp += s.xp; A.loot += s.loot / GOLD_KK; A.gasto += s.gasto / GOLD_KK; A.dano += s.dano;
-        A.boost += boostKK(s, t); A.prey += preyKK(s, t); if (conta(s, 'b')) { A.nB++; } if (conta(s, 'y')) { A.nY++; }
+        A.boost += shinyKK(s, t); A.bxp += xpKK(s, t); A.prey += preyKK(s, t); if (conta(s, 'b')) { A.nB++; } if (conta(s, 'y')) { A.nY++; }
         s.m.forEach(function (m) {
           var o = A.pk[m[0]] || (A.pk[m[0]] = { k: 0, d: 0 });
           o.k += m[1]; o.d += m[2]; A.mortes += m[1];
@@ -8354,7 +8544,7 @@
       });
       Object.keys(A.it).forEach(function (k) { if (A.it[k].sem) { A.semPreco++; } });
       A.h = A.seg / 3600;
-      A.saldo = A.loot + A.extra - A.gasto - A.boost - A.prey;
+      A.saldo = A.loot + A.extra - A.gasto - A.boost - A.bxp - A.prey;
       return A;
     }
     // XP, dano e contagens grandes como o jogo escreve: 14,3kk, 510kk
@@ -8472,7 +8662,7 @@
         if (A.temZero) { ls += linha('Itens com o seu preço', A.semPreco ? 'sem preço: ' + A.semPreco + (A.semPreco === 1 ? ' item' : ' itens') : 'Medal Box, megas, orbs', A.extra, t); }
         var bruto = A.loot + A.extra, deN = function (n) { return n === A.n ? 'em todas as sessões' : n + ' de ' + A.n + ' sessões'; };
         ls += linha('Potions', bruto > 0 ? n1.format(A.gasto / bruto * 100) + '% do loot' : '', A.gasto, t, '', A.gasto > 0 ? '−' : '');
-        if (A.nB) { ls += linha('Boost', deN(A.nB), A.boost, t, '', A.boost > 0 ? '−' : ''); }
+        if (A.nB) { ls += linha('Boost Shiny', deN(A.nB), A.boost, t, '', A.boost > 0 ? '−' : '') + linha('Boost XP', t.xpKK > 0 ? deN(A.nB) : 'sem preço', A.bxp, t, '', A.bxp > 0 ? '−' : ''); }
         if (A.nY) { ls += linha('Prey', deN(A.nY), A.prey, t, '', A.prey > 0 ? '−' : ''); }
         ls += linha('Saldo', '', A.saldo, t, 'total');
         ls += linhaTxt('XP', '', abrev(A.xp));
@@ -8482,12 +8672,12 @@
       el('rel-conta').hidden = el('rel-conta-sec').hidden = !A.n;
       el('rel-tres').hidden = !A.n;
       el('rel-tres').innerHTML = !A.n ? '' : (function () {
-        var c = 0, b = 0;
-        S.forEach(function (s) { c += cartasUsadas(s); b += boostsUsados(s); });
+        var c = 0, b = 0, x = 0;
+        S.forEach(function (s) { c += cartasUsadas(s); b += boostsUsados(s, t.boostH); x += boostsUsados(s, t.xpH); });
         return [['Por hora', A.h ? brl.format(porHora(A.saldo, A) * t.kkBRL) : '—', A.h ? gold(porHora(A.saldo, A)) : ''], ['Tempo de hunt', tempo(A.seg), n0.format(A.n) + (A.n === 1 ? ' sessão' : ' sessões')],
-          ['Preys', n1.format(c), gold(c * t.preyKK)], ['Boosts de 2h', n0.format(b), gold(b * t.boostKK)], ['Shinies', n0.format(A.sh), A.sh ? '1 a cada ' + n0.format(A.mortes / A.sh) : '']];
+          ['Preys', n1.format(c), gold(c * t.preyKK)], t.xpKK > 0 ? ['Boosts Shiny e XP', n0.format(b) + ' + ' + n0.format(x), gold(b * t.boostKK + x * t.xpKK)] : ['Boosts de ' + t.boostH + 'h', n0.format(b), gold(b * t.boostKK)], ['Shinies', n0.format(A.sh), A.sh ? '1 a cada ' + n0.format(A.mortes / A.sh) : '']];
       })().map(function (x) { return '<div><dt>' + x[0] + '</dt><dd>' + x[1] + '</dd><small>' + x[2] + '</small></div>'; }).join('');
-      el('rel-desc').hidden = !A.n;
+      el('rel-desc').hidden = !A.n; el('rel-bst').hidden = !A.n || !A.nB;
       Array.prototype.forEach.call(el('rel-desc').querySelectorAll('[data-custo]'), function (b) { b.setAttribute('aria-pressed', R.c[b.dataset.custo] ? 'true' : 'false'); });
       var sph = porHora(A.saldo, A), med = A.n ? A.saldo / A.n : 0;
       // v131.1.0: cada numero ao lado do periodo anterior (semana, mes, ano ou intervalo do mesmo tamanho)
@@ -8644,9 +8834,9 @@
       var h = '<div class="rel-det"><div><h3>Saldo</h3>' +
         linha('Loot do jogo', '', s.loot / GOLD_KK, t) + (temZero ? linha('Itens com o seu preço', '', ext, t) : '') +
         linha('Potions', '', s.gasto / GOLD_KK, t, '', s.gasto > 0 ? '−' : '') +
-        (conta(s, 'b') ? linha('Boost', '', boostKK(s, t), t, '', '−') : '') + (conta(s, 'y') ? linha('Prey', '', preyKK(s, t), t, '', '−') : '') + linha('Saldo', '', sd, t, 'total') +
+        (conta(s, 'b') ? linha('Boost Shiny', '', shinyKK(s, t), t, '', '−') + (t.xpKK > 0 ? linha('Boost XP', '', xpKK(s, t), t, '', '−') : '') : '') + (conta(s, 'y') ? linha('Prey', '', preyKK(s, t), t, '', '−') : '') + linha('Saldo', '', sd, t, 'total') +
         linhaTxt('XP', '', abrev(s.xp)) + '<div class="so-cel">' + linhaTxt('Potions por hora', '', potH(s)) + linhaTxt('Mortes', shinies ? n0.format(shinies) + (shinies === 1 ? ' shiny' : ' shinies') : '', n0.format(mortesDe(s))) + '</div>' + '<div class="rel-desc"><span>Descontar nesta:</span>' +
-        [['b', 'Boost'], ['y', 'Prey']].map(function (c) {
+        [['b', 'Boosts'], ['y', 'Prey']].map(function (c) {
           return '<button type="button" class="rel-chip" data-custo-s="' + c[0] + '" data-id="' + esc(id) + '" aria-pressed="' + conta(s, c[0]) + '">' + c[1] + '</button>';
         }).join('') + '</div></div><div><h3>Mortes</h3>' +
         s.m.slice().sort(function (a, b) { return b[1] - a[1]; }).map(function (m) { return linhaTxt(esc(m[0]), '', n0.format(m[1])); }).join('') +
@@ -8877,7 +9067,7 @@
       if (N.length > 1) {
         // de onde vem a diferenca: ritmo + loot por morte + potions + boost e prey; soma exata do saldo por hora
         var o = N.slice().sort(function (a, b) { return a.kk - b.kk; }), a = o[0], b = o[o.length - 1], K = t.kkBRL / GOLD_KK;
-        var P = [['Mortes por hora', (b.mortes - a.mortes) * a.vm * K], ['Loot por morte', (b.vm - a.vm) * b.mortes * K], ['Potions', (a.pot - b.pot) * K], ['Boost e prey', a.custo - b.custo]]
+        var P = [['Mortes por hora', (b.mortes - a.mortes) * a.vm * K], ['Loot por morte', (b.vm - a.vm) * b.mortes * K], ['Potions', (a.pot - b.pot) * K], ['Boosts e prey', a.custo - b.custo]]
           .filter(function (p) { return Math.abs(p[1]) >= 0.005; }).sort(function (x, y) { return Math.abs(y[1]) - Math.abs(x[1]); });
         if (P.length && a.mortes && b.mortes) {
           h += '<div class="cmp-pq"><h3>Por que ' + diaHora(new Date(b.s.ini * 1000)) + ' rendeu ' + brl.format(b.kk - a.kk) + ' a mais por hora' + (N.length > 2 ? ' que ' + diaHora(new Date(a.s.ini * 1000)) : '') + '</h3>' + P.map(function (p) {
@@ -9360,6 +9550,7 @@
     var ks = ordemHunts().filter(function (k) { return motores[k]; });   // a hunt que ainda esta sendo criada entra logo depois
     el('tab-todas').hidden = !ks.length;
     el('hunts-vazio').hidden = ks.length > 0;
+    if (abaAtual === 'ini') { pintaInicio(); }
     if (abaAtual !== 'hunts') { return; }
     if (!fabPronta && !pintaTodas.espera) { pintaTodas.espera = true; pedeFab(pintaTodas); }   // as fotos chegam junto com a base do jogo
     el('hunts-todas').innerHTML = ks.map(function (k) {
@@ -9372,6 +9563,89 @@
         '<span class="hc-r">' + (r && r.vazio ? 'Nenhuma sessão marcada para este time.' + faltaTime(r) : r ? (r.time ? 'Com este time: ' : 'Nos Relatórios: ') + esc(r.nome) + (r.mais > 0 ? ' e mais ' + r.mais + (r.mais === 1 ? ' monstro' : ' monstros') : '') + ', ' + r.tempo + '<span class="hc-n"><span>Por hora<b>' + r.brl + '</b></span><span>Mortes/h<b>' + r.mortes + '</b></span><span>Shiny<b>' + r.sh + '</b></span></span>' + (r.outros ? '<span class="hc-o">Soma de todos os seus times de ' + esc(r.nome) + '.</span>' : faltaTime(r)) : 'Sem relatório com o nome desta hunt.') + '</span></button>';
     }).join('');
   }
+  // v168.1.0: inicio. So junta o que as outras abas ja calculam; cada cartao abre a aba de onde veio
+  function nomeHunt(k) { return el('tab-' + k).querySelector('b').textContent; }
+  function vereditoHunt(k) {
+    var v = el(PREFIXO[k] + '-veredito');
+    return motores[k].pokemons.length ? { t: v.textContent.replace(/^Não fecha · f/, 'F'), c: ['up', 'ambar', 'down'].filter(function (c) { return v.classList.contains(c); })[0] || '' } : { t: 'Elenco vazio', c: '' };
+  }
+  function pintaInicio() {
+    if (!fabPronta && !pintaInicio.espera) { pintaInicio.espera = true; pedeFab(function () { if (abaAtual === 'ini') { pintaInicio(); } }); }
+    var t = taxas(), r = relInicio(t), m = merResumo(), ks = ordemHunts().filter(function (k) { return motores[k]; }), h = '', av = [];
+    function barra(p) { return '<span class="ini-b" aria-hidden="true"><i style="width:' + Math.max(0, Math.min(100, p)) + '%"></i></span>'; }
+    function card(vai, tit, foto, big, cls, txt, bar) {
+      return '<button type="button" class="hc ini-c" data-vai="' + vai + '"><span class="ini-t">' + tit + '</span><span class="hc-v ' + cls + '">' + foto + big + '</span>' + (bar || '') + '<span>' + txt + '</span></button>';
+    }
+    h += r.melhor ? card('melhor', r.melhor.ph < 0 ? 'Hunt com menos prejuízo' : 'Melhor hunt sua', iconeHtml(r.melhor.h), esc(r.melhor.h), '', '<b>' + brl.format(r.melhor.ph) + '</b> por hora, em ' + r.melhor.tempo) :
+      card('rel', 'Melhor hunt sua', '', r.n ? 'Falta tempo de hunt' : 'Importe um relatório', '', r.n ? 'Aparece com 1 hora na mesma hunt.' : 'O site lê o arquivo do Hunt Analyzer do jogo.');
+    if (r.n) {
+      h += card('meta', 'Esta semana', '', brl.format(r.semana), r.semana < 0 ? 'down' : r.semana > 0 ? 'up' : '', r.meta ? (r.semana >= r.meta ? 'Meta de ' + brl.format(r.meta) + ' batida.' : n0.format(Math.max(0, r.semana / r.meta * 100)) + '% da meta de ' + brl.format(r.meta) + '.') : r.tempo + ' de hunt. Toque para definir uma meta.', r.meta ? barra(r.semana / r.meta * 100) : '');
+    }
+    h += m.perto ? card('merito', 'Pedra mais perto', m.perto.foto, esc(m.perto.nome), '', n0.format(m.perto.p) + '% do mérito · faltam cerca de ' + n0.format(m.perto.falta) + ' Sealed', barra(m.perto.p)) :
+      card('merito', 'Pedra mais perto', '', m.completas ? 'Mérito completo' : 'Escolha uma pedra', '', m.completas ? 'Nenhuma pedra em aberto.' : 'O site diz quantas Sealed faltam.');
+    ks.slice(0, 6).forEach(function (k) { var v = vereditoHunt(k); h += card('h:' + k, esc(nomeHunt(k)) + ' · H' + Math.round(num(el(PREFIXO[k] + '-hazard').value)), fotoDaHunt(k, ((relHunt && relHunt(nomeHunt(k), k)) || {}).nome), esc(v.t), v.c, 'Abrir a hunt'); });
+    if (!ks.length) { h += card('nova', 'Hunts', '', 'Monte a primeira', '', 'Veja se o seu elenco fecha a box.'); }
+    if (r.semPreco) { av.push(['drops', r.semPreco + (r.semPreco === 1 ? ' item sem preço' : ' itens sem preço'), 'Definir']); }
+    if (r.boosts && !(t.xpKK > 0)) { av.push(['xp', 'Boost de XP sem preço', 'Definir']); }
+    if (m.somar) { av.push(['merito', n0.format(m.somar) + ' Sealed dos Relatórios para somar', 'Ver']); }
+    if (av.length) {
+      h += '<div class="hc ini-av"><span class="ini-t">Avisos</span>' + av.map(function (a) { return '<div><span>' + a[1] + '</span><button type="button" class="mini-add" data-vai="' + a[0] + '">' + a[2] + '</button></div>'; }).join('') + '</div>';
+    }
+    if (el('ini').innerHTML !== h) { el('ini').innerHTML = h; }
+  }
+  function focaCot(id) { mostrar('cot'); var c = el(id), q = c.closest('[data-mod]'), b = q && q.classList.contains('fechado') && q.querySelector('.dobra-bt'); if (b) { b.click(); } c.focus(); if (c.select) { c.select(); } c.scrollIntoView({ block: 'center' }); }
+  function vaiInicio(q) {
+    var r;
+    if (q.indexOf('h:') === 0) { mostrar(q.slice(2)); }
+    else if (q === 'nova') { mostrar('hunts'); }
+    else if (q === 'merito') { mostrar('merito'); }
+    else if (q === 'xp') { focaCot(el('p-xp-h').value === '1' ? 'p-xp1' : 'p-xp'); return; }
+    else { r = relInicio(taxas()); mostrar('rel'); relVai(q === 'melhor' && r.melhor ? { hunt: r.melhor.h } : q === 'drops' ? { ab: 'drops', hunt: '' } : q === 'meta' ? { ab: 'geral', hunt: '', rec: 'semana' } : { ab: 'geral' }); if (q === 'meta') { el('rel-meta').scrollIntoView({ block: 'center' }); el('rel-meta').focus({ preventScroll: true }); return; } }
+    window.scrollTo(0, 0);
+  }
+  el('ini').addEventListener('click', function (e) { var b = e.target.closest('[data-vai]'); if (b) { vaiInicio(b.dataset.vai); } });
+  // v168.1.0: busca geral (lupa ou Ctrl + K): abas, hunts, relatorios, pedras, cotacoes e pokemons
+  (function () {
+    var d = el('busca-geral'), inp = el('bg-in');
+    function fecha() { if (d.open) { d.close(); } }
+    function abre() {
+      if (document.querySelector('dialog[open]')) { return; }
+      pedeFab(); inp.value = ''; inp.placeholder = 'Hunt, pokémon, pedra, cotação…';
+      if (d.showModal) { d.showModal(); } else { d.setAttribute('open', ''); }
+      inp.focus();
+    }
+    function lim(x) { return semAcentoG(x).replace(/[^a-z0-9]+/g, ' ').trim(); }
+    ligaBusca(d, { linha: '.bg-lin', cls: 'busca-in', id: 'bg-op', vazio: 'Nada com esse nome no site.',
+      opcoes: function (x, txt) {
+        var q = lim(txt), L = [], t = taxas(), ks = ordemHunts().filter(function (k) { return motores[k]; }), alvo = PREFIXO[ultimaHunt] && motores[ultimaHunt] ? ultimaHunt : ks[0];
+        ks.forEach(function (k) { var r = relHunt && relHunt(nomeHunt(k), k); L.push({ hunt: 1, n: nomeHunt(k), pk: r ? r.nome : '', sub: ['abrir a hunt', vereditoHunt(k).t], vai: function () { mostrar(k); } }); });
+        relInicio(t).hunts.forEach(function (o) { L.push({ n: o.h + ' nos Relatórios', pk: o.h, sub: [o.n + (o.n === 1 ? ' sessão' : ' sessões'), brl.format(o.ph) + ' por hora'], vai: function () { mostrar('rel'); relVai({ hunt: o.h, ab: 'geral' }); } }); });
+        merResumo().todas.forEach(function (m) { L.push({ n: m.nome, pk: m.pk, alt: m.pk, sub: ['Mérito', n0.format(m.p) + '%'], vai: function () { mostrar('merito'); m.foca(); } }); });
+        [['ini', 'Início'], ['shiny', 'Custo do shiny'], ['cot', 'Cotações'], ['merito', 'Mérito'], ['rel', 'Relatórios'], ['hunts', 'Hunts']].forEach(function (a) { L.push({ n: a[1], sub: ['aba'], vai: function () { el('tab-' + a[0]).click(); } }); });
+        L.push({ n: 'Conversor', alt: 'KK Diamond reais', sub: ['KK, Diamond e reais'], vai: function () { el('abrir-conversor').click(); } }, { n: 'Cópia de segurança', alt: 'backup baixar restaurar', sub: ['baixar ou restaurar tudo'], vai: function () { el('abrir-copia').click(); } });
+        if (q) {
+          Array.prototype.forEach.call(document.querySelectorAll('#view-cot .field:not([hidden]) > label'), function (l) { L.push({ n: l.textContent, alt: 'preço', sub: ['Cotações'], vai: function () { focaCot(l.htmlFor); } }); });
+          if (q.length > 1 && alvo) {
+            chavesBase().forEach(function (k) { L.push({ n: nomeBase(k), pk: nomeBase(k), poke: 1, sub: ['procurar para o elenco de ' + nomeHunt(alvo)], vai: function () {
+              var p = PREFIXO[alvo], b = el(p + '-base-busca');
+              mostrar(alvo);
+              if (!b.offsetParent) { el(p + '-editar').click(); }
+              b = el(p + '-base-busca');
+              if (b.disabled) { return; }
+              b.focus(); b.value = nomeBase(k); b.dispatchEvent(new Event('input', { bubbles: true })); b.scrollIntoView({ block: 'center' });
+            } }); });
+          }
+        }
+        function nota(o) { var a = lim(o.n), b = lim(o.alt || ''); return (a === q ? 0 : a.indexOf(q) === 0 ? 1 : (' ' + a).indexOf(' ' + q) >= 0 ? 2 : b && (' ' + b).indexOf(' ' + q) >= 0 ? 3 : 4) + (o.poke ? 5 : 0) - (o.hunt ? 2 : 0); }
+        return !q ? L : L.filter(function (o) { return lim(o.n).indexOf(q) >= 0 || (o.alt && lim(o.alt).indexOf(q) >= 0); }).map(function (o, i) { return [nota(o), i, o]; }).sort(function (a, b) { return a[0] - b[0] || a[1] - b[1]; }).map(function (a) { return a[2]; });
+      },
+      escolhe: function (x, o) { fecha(); window.scrollTo(0, 0); o.vai(); } });
+    el('abrir-busca').addEventListener('click', abre);
+    d.addEventListener('click', function (e) { if (e.target === d) { fecha(); } });
+    document.addEventListener('keydown', function (e) {
+      if ((e.ctrlKey || e.metaKey) && !e.altKey && !e.shiftKey && (e.key === 'k' || e.key === 'K')) { e.preventDefault(); if (d.open) { fecha(); } else { abre(); } }
+    });
+  })();
   el('tab-todas').addEventListener('click', function () { mostrar('hunts'); });
   el('hunts-todas').addEventListener('click', function (e) {
     var b = e.target.closest('[data-hunt]'); if (b) { mostrar(b.dataset.hunt); window.scrollTo(0, 0); }
@@ -9405,7 +9679,7 @@
     // v127.1.2: a tela que entra ganha o fade (so quando muda de fato de tela)
     var vNova = el('view-' + qual), trocou = vNova && vNova.hidden;
     abaAtual = qual;
-    ['hunt', 'shiny', 'cot', 'merito', 'rel', 'hunts'].concat(Object.keys(PREFIXO)).forEach(function (v) {
+    ['ini', 'hunt', 'shiny', 'cot', 'merito', 'rel', 'hunts'].concat(Object.keys(PREFIXO)).forEach(function (v) {
       el('view-' + v).hidden = v !== qual;
       var tab = el('tab-' + v);
       tab.setAttribute('aria-selected', v === qual ? 'true' : 'false');
@@ -9452,7 +9726,7 @@
     if (b && p) { document.querySelector('.passo[data-alvo="' + p + '-hazard"][data-passo="' + b.getAttribute('data-bvhz') + '"]').click(); }
   });
   el('tab-hunts').addEventListener('click', abrirHunts);
-  ['hunt', 'shiny', 'cot', 'merito', 'rel'].forEach(function (v) {
+  ['ini', 'hunt', 'shiny', 'cot', 'merito', 'rel'].forEach(function (v) {
     el('tab-' + v).addEventListener('click', function () { mostrar(v); if (v === 'rel') { relAtualiza(); } });
   });
 
@@ -9615,7 +9889,7 @@
   atualizaLimpar();
   // v89: vindo de um Importar, abre na aba importada (o pedido vale uma vez so)
   // v134.1.0: aba "Custo da hunt" escondida (o conteudo e os dados ficam); a pagina abre no Custo do shiny
-  var abaInicial = 'shiny';
+  var abaInicial = 'ini';   // v168.1.0
   try {
     var pedida = localStorage.getItem('alliance-abrir-aba');
     if (pedida !== null) { localStorage.removeItem('alliance-abrir-aba'); if (HUNTS[pedida]) { abaInicial = pedida; } }
@@ -9624,7 +9898,7 @@
   try {   // v162.1.0: recarregou por causa de outra aba do navegador: volta para a mesma tela
     var volta = JSON.parse(sessionStorage.getItem('hagar-volta') || 'null');
     sessionStorage.removeItem('hagar-volta');
-    if (volta && (PREFIXO[volta.aba] || ['shiny', 'cot', 'merito', 'rel', 'hunts'].indexOf(volta.aba) >= 0)) {
+    if (volta && (PREFIXO[volta.aba] || ['ini', 'shiny', 'cot', 'merito', 'rel', 'hunts'].indexOf(volta.aba) >= 0)) {
       mostrar(volta.aba); if (volta.aba === 'rel') { relAtualiza(); }
       window.scrollTo(0, num(volta.y));
       desfazer(volta.perdeu ? 'O site estava aberto em outra aba e esta atualizou. O último ajuste feito aqui não entrou: refaça.' : 'Atualizado com o que mudou na outra aba do navegador.');
